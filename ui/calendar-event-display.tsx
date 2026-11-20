@@ -193,7 +193,6 @@ export default function CalendarEventDisplay({
               mode="edit"
               eventId={id}
               initialDate={date}
-              initialDayOfWeek={dayOfWeek}
               initialTime={time}
               initialCost={cost}
               initialVenueName={venueName}
@@ -225,10 +224,7 @@ export default function CalendarEventDisplay({
             <CalendarEventForm
               mode="create"
               eventId=""
-              // initialTitle={title}
               initialDate={date}
-              // initialEndDate={endDate}
-              initialDayOfWeek={dayOfWeek}
               initialTime={time}
               initialCost={cost}
               initialVenueName={venueName}

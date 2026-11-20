@@ -63,7 +63,7 @@ export default function AdminCalendar({
         <CalendarEventForm
           mode="create"
           eventId=""
-          initialDayOfWeek=""
+          
           initialDate=""
           initialTime=""
           initialCost=""

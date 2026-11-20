@@ -23,7 +23,6 @@ import { getDayOfWeek } from "@/utils/utils";
 interface CalendarEventFormProps {
   mode: "create" | "edit";
   eventId: string;
-  initialDayOfWeek: string;
   initialDate: string;
   initialTime: string;
   initialCost: string;
@@ -45,7 +44,6 @@ interface CalendarEventFormProps {
 export default function CalendarEventForm({
   mode,
   eventId,
-  initialDayOfWeek,
   initialDate,
   initialTime,
   initialCost,
@@ -66,8 +64,8 @@ export default function CalendarEventForm({
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageUploadError, setImageUploadError] = useState("");
   // initialize state with initial props for editing, or empty/default for create ---
-  const [dayOfWeek, setDayOfWeek] = useState(initialDayOfWeek || "");
   const [date, setDate] = useState(initialDate || "");
+  const dayOfWeek = getDayOfWeek(date);
   const [time, setTime] = useState(initialTime || "");
   const [cost, setCost] = useState(initialCost || "");
   const [venueName, setVenueName] = useState(initialVenueName || "");
@@ -91,7 +89,6 @@ export default function CalendarEventForm({
 
   // update state if initial props change (for editing different events) ---
   useEffect(() => {
-    setDayOfWeek(initialDayOfWeek || "");
     setDate(initialDate || "");
     setTime(initialTime || "");
     setCost(initialCost || "");
@@ -110,7 +107,6 @@ export default function CalendarEventForm({
   }, [
     initialDate,
     initialTime,
-    initialDayOfWeek,
     initialCost,
     initialVenueName,
     initialVenueStreetAddress,
@@ -212,7 +208,7 @@ export default function CalendarEventForm({
           image: image,
           imagePublicId: imagePublicId,
         });
-        setDayOfWeek("");
+        
         setDate("");
         setTime("");
         setCost("");
