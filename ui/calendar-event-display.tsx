@@ -32,6 +32,7 @@ interface CalendarEventProps {
   venueState: string;
   venueZip: string;
   image?: string;
+  imagePublicId?: string;
   description?: string;
   ticketLink?: string;
   venueLink?: string;
@@ -53,6 +54,7 @@ export default function CalendarEventDisplay({
   venueZip,
   description,
   image,
+  imagePublicId,
   ticketLink,
   venueLink,
   eventLink,
@@ -64,9 +66,9 @@ export default function CalendarEventDisplay({
   const formattedTime = formatTime(time);
   const pathname = usePathname();
 
-  console.log("formattedDate:", formattedDate);
-  console.log("formattedTime:", formattedTime);
-  console.log("dayOfWeek:", dayOfWeek);
+  // console.log("formattedDate:", formattedDate);
+  // console.log("formattedTime:", formattedTime);
+  // console.log("dayOfWeek:", dayOfWeek);
 
   const handleDelete = async () => {
     if (confirm("Are you sure you want to delete this event?")) {
@@ -88,19 +90,30 @@ export default function CalendarEventDisplay({
   return (
     <>
       <section className="rainbow-gradient border-border-default border-2 shadow-white shadow-lg rounded-4xl w-full md:min-w-[20rem] text-center font-semibold">
-        <div className="w-full bg-black/50 rounded-4xl p-4 shadow-md shadow-white min-h-full flex flex-col items-center gap-1">
+        <div className="w-full bg-black/50 rounded-4xl p-4 shadow-md shadow-white min-h-full flex flex-col items-center gap-2">
           <Link
             href={`/calendar/events/${id}`}
             title={`View details for this event`}>
-            <Image
-              src={`${image}`}
-              alt="Show poster"
-              width={300}
-              height={425}
-              className="shadow-md shadow-white rounded-3xl border-2 border-border-default"
-            />
+            {image && (
+              <Image
+                src={`${image}`}
+                alt="Show poster"
+                width={300}
+                height={425}
+                className="shadow-md shadow-white rounded-3xl border-2 border-border-default"
+              />
+            )}
+            {!image && (
+              <Image
+                src={`/logos/cube-butterfly.png`}
+                alt="Show poster"
+                width={300}
+                height={425}
+                className="shadow-md shadow-white rounded-3xl border-2 border-border-default p-4"
+              />
+            )}
           </Link>
-          <div className="w-full flex flex-col items-center">
+          <div className="w-full flex flex-col items-center text-shadow-black-background-black">
             <p>{dayOfWeek}</p>
             <p>{formattedDate}</p>
             <p>{formattedTime}</p>
@@ -128,7 +141,6 @@ export default function CalendarEventDisplay({
               venueName
             )}
           </p>
-
           <GoogleMapsLink
             addressLineOne={venueStreetAddress}
             addressLineTwo={""}
@@ -154,6 +166,11 @@ export default function CalendarEventDisplay({
               className="text-shadow-black-background-black underline decoration-[#8b00ff]">
               More Info
             </a>
+          )}
+          {description && (
+            <p className="text-shadow-black-background-black md:text-lg">
+              {description}
+            </p>
           )}
 
           {/* if pathname includes "admin", show edit button and delete button */}
@@ -192,6 +209,8 @@ export default function CalendarEventDisplay({
             <CalendarEventForm
               mode="edit"
               eventId={id}
+              initialImage={image}
+              initialImagePublicId={imagePublicId}
               initialDate={date}
               initialTime={time}
               initialCost={cost}
@@ -201,7 +220,6 @@ export default function CalendarEventDisplay({
               initialVenueState={venueState}
               initialVenueZip={venueZip}
               initialDescription={description}
-              initialImage={image}
               initialTicketLink={ticketLink}
               initialEventLink={eventLink}
               initialVenueLink={venueLink}
@@ -224,6 +242,8 @@ export default function CalendarEventDisplay({
             <CalendarEventForm
               mode="create"
               eventId=""
+              initialImage=""
+              initialImagePublicId=""
               initialDate={date}
               initialTime={time}
               initialCost={cost}
@@ -233,7 +253,6 @@ export default function CalendarEventDisplay({
               initialVenueState={venueState}
               initialVenueZip={venueZip}
               initialDescription={description}
-              initialImage={image}
               initialTicketLink={ticketLink}
               initialEventLink={eventLink}
               initialVenueLink={venueLink}

@@ -30,9 +30,44 @@ export async function getCloudinaryUploadSignature() {
   };
 }
 
+// export async function removeCalendarEventImage(
+//   eventId: string | null,
+//   publicId: string,
+// ) {
+//   const session = await auth.getSession();
+
+//   if (!session?.data?.user?.id) {
+//     throw new Error("Unauthorized");
+//   }
+
+//   if (!publicId.startsWith("the-long-emergency/events/")) {
+//     throw new Error("Missing or invalid event image public ID");
+//   }
+
+//   const result = await cloudinary.uploader.destroy(publicId, {
+//     resource_type: "image",
+//     invalidate: true,
+//   });
+
+//   if (result.result !== "ok" && result.result !== "not found") {
+//     throw new Error(`Cloudinary deletion failed: ${result.result}`);
+//   }
+
+//   if (eventId) {
+//     const sql = neon(process.env.NEON_DATABASE_URL!);
+
+//     await sql`
+//       UPDATE calendar_events
+//       SET image = NULL, image_public_id = NULL
+//       WHERE id = ${eventId}
+//         AND image_public_id = ${publicId}
+//     `;
+//   }
+// }
+
 export async function removeCalendarEventImage(
-  eventId: string | null,
   publicId: string,
+  imageUrl: string,
 ) {
   const session = await auth.getSession();
 
@@ -40,8 +75,29 @@ export async function removeCalendarEventImage(
     throw new Error("Unauthorized");
   }
 
-  if (!publicId.startsWith("the-long-emergency/events/")) {
-    throw new Error("Missing or invalid event image public ID");
+  if (!publicId.startsWith("the-long-emergency/events/") || !imageUrl) {
+    throw new Error("Missing or invalid event image information");
+  }
+
+  const resource = await cloudinary.api.resource(publicId, {
+    resource_type: "image",
+  });
+
+  if (resource.secure_url !== imageUrl) {
+    throw new Error("Image URL does not match the Cloudinary asset");
+  }
+
+  const sql = neon(process.env.DATABASE_URL!);
+  const references = await sql`
+    SELECT id
+    FROM calendar_events
+    WHERE image_public_id = ${publicId}
+       OR image = ${imageUrl}
+    LIMIT 1
+  `;
+
+  if (references.length > 0) {
+    return "in-use";
   }
 
   const result = await cloudinary.uploader.destroy(publicId, {
@@ -53,14 +109,5 @@ export async function removeCalendarEventImage(
     throw new Error(`Cloudinary deletion failed: ${result.result}`);
   }
 
-  if (eventId) {
-    const sql = neon(process.env.NEON_DATABASE_URL!);
-
-    await sql`
-      UPDATE calendar_events
-      SET image = NULL, image_public_id = NULL
-      WHERE id = ${eventId}
-        AND image_public_id = ${publicId}
-    `;
-  }
+  return "deleted";
 }

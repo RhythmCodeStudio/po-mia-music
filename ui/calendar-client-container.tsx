@@ -34,7 +34,7 @@ export default function CalendarClientContainer({
       className={clsx(
         "w-full flex flex-col items-center",
         showViewToggle ? "p-6" : !isAdminPath && "p-8",
-        showViewToggle && isAdminPath && "pt-0"
+        showViewToggle && isAdminPath && "pt-0",
       )}>
       {showViewToggle && (
         <div className="flex flex-row justify-center items-center p-6 w-full gap-4">
@@ -67,34 +67,33 @@ export default function CalendarClientContainer({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8 w-full z-50">
         {view === "upcoming" ? (
           upComingEvents.length > 0 ? (
-            upComingEvents
-              .slice(0, numberOfEventsToShow)
-              .map((event) => (
-                <CalendarEventDisplay
-                  id={String(event.id)}
-                  key={event.id}
-                  // title={event.title}
-                  date={
-                    typeof event.date === "string"
-                      ? event.date
-                      : event.date?.toISOString().slice(0, 10)
-                  }
-                  dayOfWeek={event.dayOfWeek}
-                  time={event.time}
-                  cost={event.cost ?? ""}
-                  venueName={event.venueName}
-                  venueStreetAddress={event.venueStreetAddress}
-                  venueCity={event.venueCity}
-                  venueState={event.venueState}
-                  venueZip={event.venueZip}
-                  description={event.description}
-                  image={event.image}
-                  ticketLink={event.ticketLink}
-                  moreInfoLink={event.moreInfoLink}
-                  venueLink={event.venueLink}
-                  eventLink={event.eventLink}
-                />
-              ))
+            upComingEvents.slice(0, numberOfEventsToShow).map((event) => (
+              <CalendarEventDisplay
+                id={String(event.id)}
+                key={event.id}
+                image={event.image}
+                imagePublicId={event.imagePublicId}
+                // title={event.title}
+                date={
+                  typeof event.date === "string"
+                    ? event.date
+                    : event.date?.toISOString().slice(0, 10)
+                }
+                dayOfWeek={event.dayOfWeek}
+                time={event.time}
+                cost={event.cost ?? ""}
+                venueName={event.venueName}
+                venueStreetAddress={event.venueStreetAddress}
+                venueCity={event.venueCity}
+                venueState={event.venueState}
+                venueZip={event.venueZip}
+                description={event.description}
+                ticketLink={event.ticketLink}
+                moreInfoLink={event.moreInfoLink}
+                venueLink={event.venueLink}
+                eventLink={event.eventLink}
+              />
+            ))
           ) : (
             // no upcoming events
             <div className="col-span-full text-center text-shadow-black-background-black">
@@ -113,7 +112,8 @@ export default function CalendarClientContainer({
               <CalendarEventDisplay
                 id={String(event.id)}
                 key={event.id}
-                // title={event.title}
+                image={event.image}
+                imagePublicId={event.imagePublicId}
                 date={
                   typeof event.date === "string"
                     ? event.date
@@ -128,7 +128,6 @@ export default function CalendarClientContainer({
                 venueState={event.venueState}
                 venueZip={event.venueZip}
                 description={event.description}
-                image={event.image}
                 ticketLink={event.ticketLink}
                 moreInfoLink={event.moreInfoLink}
                 venueLink={event.venueLink}

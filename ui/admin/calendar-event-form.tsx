@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 // import from next
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 // import from cloudinary
 import { CldUploadWidget } from "next-cloudinary";
 import { removeCalendarEventImage } from "@/actions/cloudinary";
@@ -61,6 +62,7 @@ export default function CalendarEventForm({
   initialMoreInfoLink,
   onClose,
 }: CalendarEventFormProps) {
+  const router = useRouter();
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageUploadError, setImageUploadError] = useState("");
   // initialize state with initial props for editing, or empty/default for create ---
@@ -145,16 +147,16 @@ export default function CalendarEventForm({
     return newErrors;
   };
 
-  const handleRemoveImage = async () => {
-    try {
-      await removeCalendarEventImage(eventId, imagePublicId);
-      setImage("");
-      setImagePublicId("");
-    } catch (error) {
-      console.error("Image removal failed:", error);
-      setImageUploadError("Could not remove the image. Please try again.");
-    }
-  };
+  // const handleRemoveImage = async () => {
+  //   try {
+  //     await removeCalendarEventImage(eventId, imagePublicId);
+  //     setImage("");
+  //     setImagePublicId("");
+  //   } catch (error) {
+  //     console.error("Image removal failed:", error);
+  //     setImageUploadError("Could not remove the image. Please try again.");
+  //   }
+  // };
 
   const handleFormSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -187,8 +189,38 @@ export default function CalendarEventForm({
           image: image,
           imagePublicId: imagePublicId,
         });
+        if (initialImage && initialImage !== image) {
+          if (!initialImagePublicId) {
+            alert(
+              "Event saved, but the old image could not be cleaned up: its public ID is missing.",
+            );
+          } else {
+            try {
+              const result = await removeCalendarEventImage(
+                initialImagePublicId,
+                initialImage,
+              );
+
+              if (result === "in-use") {
+                console.info(
+                  "Old image retained because another event uses it.",
+                );
+              }
+            } catch (error) {
+              console.error("Old image cleanup failed:", error);
+              alert(
+                "Event saved, but the old image could not be removed from Cloudinary.",
+              );
+            }
+          }
+        }
+
         alert("Event updated successfully!");
         onClose();
+        router.refresh();
+        alert("Event updated successfully!");
+        onClose();
+        router.refresh();
       } else {
         await createCalendarEvent({
           date: new Date(date),
@@ -208,7 +240,6 @@ export default function CalendarEventForm({
           image: image,
           imagePublicId: imagePublicId,
         });
-        
         setDate("");
         setTime("");
         setCost("");
@@ -280,14 +311,29 @@ export default function CalendarEventForm({
               }
             }}>
             {({ open }) => (
-              <Button
-                type="button"
-                disabled={uploadingImage}
-                onClick={image ? handleRemoveImage : () => open()}
-                label={image ? "Remove Image" : "upload image"}
-                className="mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
-                labelClassName="text-shadow-black-background-black"
-              />
+              <div className="flex gap-4">
+                <Button
+                  type="button"
+                  disabled={uploadingImage}
+                  onClick={() => open()}
+                  label={image ? "Change Image" : "Upload Image"}
+                  className="mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
+                  labelClassName="text-shadow-black-background-black"
+                />
+                {image && (
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      setImage("");
+                      setImagePublicId("");
+                      setImageUploadError("");
+                    }}
+                    label="Remove Image"
+                    className="mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
+                    labelClassName="text-shadow-black-background-black"
+                  />
+                )}
+              </div>
             )}
           </CldUploadWidget>
         </div>
@@ -445,8 +491,8 @@ export default function CalendarEventForm({
         <div className="flex justify-center gap-6">
           <Button
             type="submit"
-            label={mode === "edit" ? "edit event" : "create event"}
-            ariaLabel={mode === "edit" ? "edit event" : "create event"}
+            label={mode === "edit" ? "update event" : "create event"}
+            ariaLabel={mode === "edit" ? "update event" : "create event"}
             className="w-30 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
             labelClassName="text-shadow-black-background-black"
           />
