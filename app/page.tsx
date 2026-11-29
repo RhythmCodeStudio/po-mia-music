@@ -13,20 +13,20 @@ import CalendarEventDisplay from "@/ui/calendar-event-display";
 import SlideInOnScroll from "@/ui/slide-in-on-scroll";
 import FadeInOnScroll from "@/ui/fade-in-on-scroll";
 import Heading from "@/ui/heading";
-import PhotoGallery from "@/ui/photo-gallery";
 import InstallAppButton from "@/ui/install-app-button";
-import RubiksCube from "@/ui/rubiks-cube";
 // import data
 import { poBio } from "../lib/po-data";
 import { releases } from "../lib/releases";
 // import actions
 import { getCalendarEvents } from "../actions/actions";
 import Link from "next/link";
+import { delayPageLoad } from "../utils/utils";
 
 export default async function Home() {
+  await delayPageLoad(3600);
   const events = await getCalendarEvents();
   const upComingEvents = events.filter(
-    (event) => new Date(event.start_date) >= new Date(),
+    (event) => new Date(event.date) >= new Date(),
   );
   const nextEvent = upComingEvents.length > 0 ? upComingEvents[0] : null;
 
@@ -111,34 +111,26 @@ export default async function Home() {
             <div className="w-full max-w-2xl px-8 mt-8 mx-auto flex justify-center items-center">
               <CalendarEventDisplay
                 id={nextEvent?.id}
-                title={nextEvent?.title}
+                image={nextEvent?.image}
+                imagePublicId={nextEvent?.imagePublicId}
                 date={
-                  typeof nextEvent?.start_date === "string"
-                    ? nextEvent?.start_date
-                    : nextEvent?.start_date?.toISOString().slice(0, 10)
+                  typeof nextEvent?.date === "string"
+                    ? nextEvent?.date
+                    : nextEvent?.date?.toISOString().slice(0, 10)
                 }
-                // endDate={
-                //   nextEvent?.end_date
-                //     ? typeof nextEvent?.end_date === "string"
-                //       ? nextEvent?.end_date
-                //       : nextEvent?.end_date?.toISOString().slice(0, 10)
-                //     : undefined
-                // }
-                startTime={nextEvent?.start_time}
-                endTime={nextEvent?.end_time}
-                allDay={nextEvent?.all_day}
-                cost={nextEvent?.cost}
-                venueName={nextEvent?.location_name}
-                venueStreetAddress={nextEvent?.location_street_address}
-                venueCity={nextEvent?.location_city}
-                venueState={nextEvent?.location_state}
-                venueZip={nextEvent?.location_zip}
+                dayOfWeek={nextEvent?.dayOfWeek}
+                time={nextEvent.time}
+                cost={nextEvent.cost ?? ""}
+                venueName={nextEvent?.venueName}
+                venueStreetAddress={nextEvent?.venueStreetAddress}
+                venueCity={nextEvent?.venueCity}
+                venueState={nextEvent?.venueState}
+                venueZip={nextEvent?.venueZip}
                 description={nextEvent?.description}
-                imageUrl={nextEvent?.image}
-                ticketLink={nextEvent?.ticket_link}
-                moreInfoLink={nextEvent?.more_info_link}
-                venueLink={nextEvent?.venue_link}
-                eventLink={nextEvent?.event_link}
+                ticketLink={nextEvent?.ticketLink}
+                moreInfoLink={nextEvent?.moreInfoLink}
+                venueLink={nextEvent?.venueLink}
+                eventLink={nextEvent?.eventLink}
               />
             </div>
 

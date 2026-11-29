@@ -50,7 +50,7 @@ export default function FadeInOnScroll({
     <div
       ref={elementRef}
       className={`w-full flex flex-col items-center ${className} ${
-        isVisible ? `animate-in fade-in  ${durationClass}` : "opacity-0"
+        isVisible ? `animate-in fade-in ${durationClass}` : "opacity-0"
       }`}>
       {children}
     </div>

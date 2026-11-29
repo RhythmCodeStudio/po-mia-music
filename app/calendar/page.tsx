@@ -8,7 +8,6 @@ import Toaster from "../../ui/toaster";
 import FadeInOnScroll from "../../ui/fade-in-on-scroll";
 // import data
 import { getCalendarEvents } from "../../actions/actions";
-
 // const calendarPageOgImgUrl = "https://www.pomiamusic.com/images/open-graph/calendar-og.png";
 
 export const metadata = {
@@ -91,13 +90,13 @@ export default async function Calendar() {
         </div>
       </FadeInOnScroll>
       <FadeInOnScroll>
-        <div className="px-8 w-full max-w-2xl h-auto">
+        <div className="px-8 pt-2 w-full max-w-2xl h-auto">
           <Image
             src="/images/po-hearts-25.webp"
             width={2102}
             height={1401}
             alt=""
-            className="rounded-4xl shadow-lg shadow-white mb-8 border-2 border-border-default"
+            className="rounded-4xl shadow-lg shadow-white my-4 border-2 border-border-default"
           />
         </div>
       </FadeInOnScroll>
@@ -105,7 +104,7 @@ export default async function Calendar() {
         message="Install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}
       /> */}
-      <Toaster toastId="default"/>
+      <Toaster toastId="default" />
     </div>
   );
 }

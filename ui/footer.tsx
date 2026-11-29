@@ -99,7 +99,7 @@ export default function Footer() {
 
   return (
     <FadeInOnScroll className="w-full">
-      <footer className="p-2 flex flex-col items-center justify-center space-y- max-w-7xl mx-auto w-full">
+      <footer className="p-2 pt-0 flex flex-col items-center justify-center space-y- max-w-7xl mx-auto w-full">
         {/* <ThreejsRubiksCube /> */}
         <CubeClientContainer />
         <div className="h-auto w-48 p-2 flex items-center justify-center">

@@ -253,6 +253,8 @@ export default function CalendarEventForm({
         setMoreInfoLink("");
         setErrors({});
         alert("Event created successfully!");
+        onClose();
+        router.refresh();
       }
     } catch (err) {
       console.error("Error saving calendar event:", err);
