@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { RxPlay, RxPause } from "react-icons/rx";
-import { Song } from "@/lib/definitions";
+import { Song } from "@/defintions/definitions";
 // import images
 import poLogo from "@/public/logos/pomia-horizontal-logo-black.png";
 

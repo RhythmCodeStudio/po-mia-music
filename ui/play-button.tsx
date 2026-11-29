@@ -1,7 +1,7 @@
 "use client";
-// import from react
+// import from react icons
 import { FiPlay } from "react-icons/fi";
-import { Song } from '../lib/definitions';
+import { Song } from "@/defintions/definitions";
 
 export default function PlayButton({ song, onPlay }: { song: Song, onPlay: (song: Song) => void }) {
   return (
