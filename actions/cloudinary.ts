@@ -75,7 +75,7 @@ export async function removeCalendarEventImage(
     throw new Error("Unauthorized");
   }
 
-  if (!publicId.startsWith("the-long-emergency/events/") || !imageUrl) {
+  if (!publicId.startsWith("pomiamusic.com/calendar-events/") || !imageUrl) {
     throw new Error("Missing or invalid event image information");
   }
 

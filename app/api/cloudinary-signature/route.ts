@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth/server";
 import { cloudinary } from "@/config/cloudinary-server";
 
-const eventFolder = "the-long-emergency/events";
+const eventFolder = "pomiamusic.com/calendar-events";
 
 export async function POST(request: Request) {
   const session = await auth.getSession();
