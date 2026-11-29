@@ -3,7 +3,7 @@
 export default function MusicManager() {
   return (
     <section>
-      Music Manager
+      Music Manager - Coming Soon!
     </section>
   );
 }

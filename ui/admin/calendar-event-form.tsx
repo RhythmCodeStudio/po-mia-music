@@ -158,6 +158,26 @@ export default function CalendarEventForm({
   //   }
   // };
 
+  const handleCancel = async () => {
+    if (image && image !== initialImage) {
+      if (!imagePublicId) {
+        alert("Cannot remove the uploaded image: its public ID is missing.");
+        return;
+      }
+
+      try {
+        const result = await removeCalendarEventImage(imagePublicId, image);
+        // console.log("Image cleanup result:", result);
+      } catch (error) {
+        console.error("Image cleanup failed:", error);
+        alert("Could not remove the uploaded image. Please try again.");
+        return;
+      }
+    }
+
+    onClose();
+  };
+
   const handleFormSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     const validationErrors = validate();
@@ -296,7 +316,7 @@ export default function CalendarEventForm({
                 .NEXT_PUBLIC_CLOUDINARY_CALENDAR_EVENT_IMAGE_UPLOAD_PRESET
             }
             options={{
-              folder: "the-long-emergency/events",
+              folder: "pomiamusic.com/calendar-events",
               clientAllowedFormats: ["jpg", "jpeg", "png", "webp"],
               maxFileSize: 10 * 1024 * 1024,
               multiple: false,
@@ -339,7 +359,6 @@ export default function CalendarEventForm({
         {imageUploadError && (
           <p className="text-sm text-red-500">{imageUploadError}</p>
         )}
-        {/* <div className="w-full grid grid-cols-1 md:grid-cols-3 md:gap-6"> */}
         <FormPickerInput
           type="date"
           label="date"
@@ -497,7 +516,7 @@ export default function CalendarEventForm({
           <Button
             type="button"
             label="cancel"
-            onClick={onClose}
+            onClick={handleCancel}
             ariaLabel="cancel"
             className="w-30 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
             labelClassName="text-shadow-black-background-black"
