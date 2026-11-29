@@ -172,7 +172,7 @@ export default function CalendarEventForm({
       if (mode === "edit") {
         await updateCalendarEvent({
           id: eventId,
-          date: new Date(date),
+          date: date,
           dayOfWeek,
           time: time,
           cost: cost,
@@ -214,16 +214,12 @@ export default function CalendarEventForm({
             }
           }
         }
-
-        alert("Event updated successfully!");
-        onClose();
-        router.refresh();
         alert("Event updated successfully!");
         onClose();
         router.refresh();
       } else {
         await createCalendarEvent({
-          date: new Date(date),
+          date: date,
           dayOfWeek,
           time: time,
           cost: cost,

@@ -45,7 +45,7 @@ export async function removeFromMailingList(email: string) {
 export async function createCalendarEvent(event: {
   // id: string;
   // title: string;
-  date: Date;
+  date: string;
   dayOfWeek: string;
   time: string;
   cost?: string;
@@ -166,7 +166,7 @@ export async function getCalendarEvents() {
 export async function updateCalendarEvent(event: {
   id: string;
   // title: string;
-  date: Date;
+  date: string;
   dayOfWeek: string;
   time: string;
   cost?: string;

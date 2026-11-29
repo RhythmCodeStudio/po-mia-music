@@ -2,8 +2,8 @@
 
 export default function MusicManager() {
   return (
-    <div>
+    <section>
       Music Manager
-    </div>
+    </section>
   );
 }
