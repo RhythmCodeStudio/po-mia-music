@@ -23,7 +23,7 @@ import Link from "next/link";
 import { delayPageLoad } from "../utils/utils";
 
 export default async function Home() {
-  await delayPageLoad(3600);
+  // await delayPageLoad(3600);
   const events = await getCalendarEvents();
   const upComingEvents = events.filter(
     (event) => new Date(event.date) >= new Date(),
