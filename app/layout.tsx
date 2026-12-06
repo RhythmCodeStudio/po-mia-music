@@ -1,8 +1,9 @@
-// import { stackClientApp } from "../stack/client";
+
 // import from vercel
 import { Analytics } from "@vercel/analytics/next";
 // import from next
 import type { Metadata } from "next";
+import Script from "next/script";
 // import fonts
 import { indieFlower, acme, rubik, agbalumo } from "@/fonts";
 // import components
@@ -74,6 +75,7 @@ export default async function RootLayout({
     <html lang="en">
       <body
         className={`flex flex-col min-h-screen antialiased rainbow-gradient relative ${indieFlower.variable} ${acme.variable} ${rubik.variable} ${agbalumo.variable}`}>
+        <Script src="/pwa-install-listener.js" strategy="beforeInteractive" />
         <StarrySky />
         <PushNotificationContextProvider>
           <DismissedToastsProvider>

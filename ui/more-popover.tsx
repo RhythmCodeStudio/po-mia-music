@@ -11,9 +11,10 @@ import { clsx } from "clsx";
 import PushNotificationSubscriptionManager from "./push-notification-subscription-manager";
 // import MailingListSignupModal from "./mailinglist-signup-modal";
 import Button from "./button";
-// import StarrySky from "./starry-sky";
 // import from react icons
 import { FiXCircle } from "react-icons/fi";
+// import from pwa-installer
+import { takeInstallPrompt } from "@/utils/pwa-install";
 
 interface MorePopoverProps {
   anchor?:
@@ -38,31 +39,23 @@ export default function MorePopover({
 }: MorePopoverProps) {
   const [isIOS, setIsIOS] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isIosModalOpen, setIsIosModalOpen] = useState(false);
 
   useEffect(() => {
     setIsIOS(
-      /iPad|iPhone|iPod/.test(navigator.userAgent) &&
-        !(window as Window & { MSStream?: unknown }).MSStream,
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
     );
     setIsStandalone(window.matchMedia("(display-mode: standalone)").matches);
 
-    window.addEventListener("appinstalled", () => {
+    function handleAppInstalled() {
       setIsStandalone(true);
-    });
-
-    function handleBeforeInstallPrompt(e: Event) {
-      e.preventDefault();
-      setDeferredPrompt(e);
     }
-    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+
+    window.addEventListener("appinstalled", handleAppInstalled);
 
     return () => {
-      window.removeEventListener(
-        "beforeinstallprompt",
-        handleBeforeInstallPrompt,
-      );
+      window.removeEventListener("appinstalled", handleAppInstalled);
     };
   }, []);
 
@@ -75,11 +68,19 @@ export default function MorePopover({
       setIsIosModalOpen(true);
       return;
     }
-    if (!deferredPrompt) return;
-    (deferredPrompt as any).prompt();
-    const { outcome } = await (deferredPrompt as any).userChoice;
-    setDeferredPrompt(null);
-    // console.log("User response to the install prompt:", outcome);
+
+    const prompt = takeInstallPrompt();
+    if (!prompt) {
+      alert("The install prompt is not currently available.");
+      return;
+    }
+
+    try {
+      await prompt.prompt();
+    } catch (error) {
+      console.error("Could not open the install prompt:", error);
+      alert("Could not open the install prompt. Please try again later.");
+    }
   }
 
   return (
@@ -167,7 +168,8 @@ export default function MorePopover({
                 This will add Po's app to your home screen for easy access.
               </p>
               <p className="italic">
-                Note: This option is only available in Safari on iOS.
+                If your browser doesn&apos;t offer Add to Home Screen, open this
+                page in Safari and try again.
               </p>
             </div>
           </div>
