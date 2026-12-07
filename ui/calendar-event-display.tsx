@@ -13,7 +13,7 @@ import GoogleMapsLink from "./google-maps-link";
 import Button from "./button";
 import CalendarEventForm from "./admin/calendar-event-form";
 // import from utils
-import { formatDate, formatTime } from "../utils/utils";
+import { formatDate, formatMonthDay, formatTime } from "../utils/utils";
 // import from react icons
 import { MdEdit } from "react-icons/md";
 import { MdDelete } from "react-icons/md";
@@ -65,7 +65,7 @@ export default function CalendarEventDisplay({
   const formattedDate = formatDate(date);
   const formattedTime = formatTime(time);
   const pathname = usePathname();
-
+  const isAdminPath = pathname.startsWith("/admin");
   // console.log("formattedDate:", formattedDate);
   // console.log("formattedTime:", formattedTime);
   // console.log("dayOfWeek:", dayOfWeek);
@@ -95,22 +95,32 @@ export default function CalendarEventDisplay({
             href={`/calendar/events/${id}`}
             title={`View details for this event`}>
             {image && (
-              <Image
-                src={`${image}`}
-                alt="Show poster"
-                width={300}
-                height={425}
-                className="shadow-md shadow-white rounded-3xl border-2 border-border-default"
-              />
+              <div className="relative">
+                <Image
+                  src={`${image}`}
+                  alt="Show poster"
+                  width={300}
+                  height={425}
+                  className="shadow-md shadow-white rounded-3xl border-2 border-border-default"
+                />
+                <span className="absolute top-4 left-4 rounded-md bg-black/40 px-2 py-1 text-2xl font-bold text-white">
+                  {formatMonthDay(date)}
+                </span>
+              </div>
             )}
             {!image && (
-              <Image
-                src={`/logos/cube-butterfly.png`}
-                alt="Show poster"
-                width={300}
-                height={425}
-                className="shadow-md shadow-white rounded-3xl border-2 border-border-default p-4"
-              />
+              <div className="relative">
+                <Image
+                  src={`/logos/cube-butterfly.png`}
+                  alt="Show poster"
+                  width={300}
+                  height={425}
+                  className="shadow-md shadow-white rounded-3xl border-2 border-border-default p-4"
+                />
+                <span className="absolute top-4 left-4 rounded-md bg-black/40 px-2 py-1 text-2xl font-bold text-white">
+                  {formatMonthDay(date)}
+                </span>
+              </div>
             )}
           </Link>
           <div className="w-full flex flex-col items-center text-shadow-black-background-black">
@@ -193,7 +203,13 @@ export default function CalendarEventDisplay({
               />
             </div>
           )}
-          {/* </div> */}
+          {!isAdminPath && (
+            <a
+              href={`/api/shows/${id}/calendar`}
+              className="inline-block underline hover:decoration-hoverBlue">
+              Add to calendar
+            </a>
+          )}
         </div>
       </section>
       {editModalOpen && (
