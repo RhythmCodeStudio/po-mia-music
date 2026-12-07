@@ -38,7 +38,7 @@ export function validateForm(
   name: string,
   email: string,
   phone: string,
-  message: string
+  message: string,
 ) {
   return (
     validateName(name) &&
@@ -52,7 +52,7 @@ export const formatDate = (date: Date | string | undefined) => {
   if (!date) {
     return "";
   }
-  
+
   // If it's already a Date, use it directly
   if (date instanceof Date) {
     return date.toLocaleDateString(undefined, {
@@ -61,7 +61,7 @@ export const formatDate = (date: Date | string | undefined) => {
       day: "numeric",
     });
   }
-  
+
   // If it's a string, parse it
   const [year, month, day] = date.split("-").map(Number);
   const dateObj = new Date(year, month - 1, day);
@@ -70,6 +70,14 @@ export const formatDate = (date: Date | string | undefined) => {
     month: "long",
     day: "numeric",
   });
+};
+
+export const formatMonthDay = (date: string | undefined) => {
+  if (!date) {
+    return "";
+  }
+  const [, month, day] = date.split("-");
+  return `${month}/${day}`;
 };
 
 export const formatTime = (time: string | undefined) => {
