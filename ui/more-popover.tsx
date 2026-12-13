@@ -1,6 +1,6 @@
 "use client";
 // import from react
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 // import from next
 import Link from "next/link";
 // import from headless ui
@@ -31,11 +31,13 @@ interface MorePopoverProps {
     | "left start"
     | "left end";
   onAnyAction?: () => void;
+  isListItem?: boolean;
 }
 
 export default function MorePopover({
   anchor = "bottom end",
   onAnyAction,
+  isListItem,
 }: MorePopoverProps) {
   const [isIOS, setIsIOS] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
@@ -83,8 +85,10 @@ export default function MorePopover({
     }
   }
 
+  const Wrapper = isListItem ? "li" : Fragment;
+
   return (
-    <>
+    <Wrapper>
       <Popover>
         <PopoverButton
           className={clsx(
@@ -175,6 +179,6 @@ export default function MorePopover({
           </div>
         </div>
       )}
-    </>
+    </Wrapper>
   );
 }

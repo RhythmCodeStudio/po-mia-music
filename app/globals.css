@@ -127,7 +127,7 @@ a, button {
 .rainbow-gradient {
   background: linear-gradient(
     135deg,
-    /* #ff4fa3, */
+    #ff4fa3,
     #ff0000,
     #ff7f00,
     #ffff00,

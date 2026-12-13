@@ -5,8 +5,9 @@ import Image from "next/image";
 // import definitions
 import { CalendarEvent } from "@/defintions/definitions";
 // import components
-// import CalendarEventDisplay from "../../../../ui/calendar-event-display";
+import CalendarEventDisplay from "../../../../ui/calendar-event-display";
 import Heading from "../../../../ui/heading";
+import FadeInOnScroll from "../../../../ui/fade-in-on-scroll";
 import GoogleMapsLink from "@/ui/google-maps-link";
 // import from utils
 import { formatTime, formatDate } from "../../../../utils/utils";
@@ -79,12 +80,12 @@ export default async function CalendarEventPage({
 
   return (
     <div className="flex flex-col justify-center items-center w-full">
-      <Heading
-        text={`po mia @ ${event.venueName}`}
+      {/* <Heading
+        text={`po mia @ ${event.venueName.toLowerCase()}`}
         headingLevel={2}
         className="text-4xl font-bold text-shadow-black-background-black"
-      />
-      <div className="px-8 w-full mx-auto flex flex-col justify-center items-center">
+      /> */}
+      {/* <div className="px-8 w-full mx-auto flex flex-col justify-center items-center">
         <div className="flex flex-col justify-center items-center p-8 gap-4 bg-black/50 rounded-4xl shadow-lg shadow-white border-2 border-border-default w-full max-w-xl my-8">
           {event.image && (
             <img
@@ -149,7 +150,34 @@ export default async function CalendarEventPage({
             </p>
           </div>
         </div>
-      </div>
+      </div> */}
+      <FadeInOnScroll>
+        <div className="w-full max-w-2xl px-8 mt-8 mx-auto flex justify-center items-center">
+          <CalendarEventDisplay
+            id={event?.id}
+            image={event?.image}
+            imagePublicId={event?.imagePublicId}
+            date={
+              typeof event?.date === "string"
+                ? event?.date
+                : event?.date?.toISOString().slice(0, 10)
+            }
+            dayOfWeek={event?.dayOfWeek}
+            time={event.time}
+            cost={event.cost ?? ""}
+            venueName={event?.venueName}
+            venueStreetAddress={event?.venueStreetAddress}
+            venueCity={event?.venueCity}
+            venueState={event?.venueState}
+            venueZip={event?.venueZip}
+            description={event?.description}
+            ticketLink={event?.ticketLink}
+            moreInfoLink={event?.moreInfoLink}
+            venueLink={event?.venueLink}
+            eventLink={event?.eventLink}
+          />
+        </div>
+      </FadeInOnScroll>
     </div>
   );
 }

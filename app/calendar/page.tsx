@@ -79,7 +79,7 @@ export default async function Calendar() {
       <Heading
         text="calendar"
         headingLevel={2}
-        className="font-bold text-4xl text-shadow-black-background-black font-indie-flower tracking-widest"
+        className="font-bold text-5xl text-shadow-black-background-black font-indie-flower tracking-widest"
       />
       <FadeInOnScroll>
         <div className="px-8">

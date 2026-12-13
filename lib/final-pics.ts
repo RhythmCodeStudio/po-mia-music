@@ -2,7 +2,7 @@ export const finalPics = [
   {
     id: 1,
     src: "/images/final-webp/free-4-all.webp",
-    alt: "po performing at Free 4 All",
+    alt: "po performing at Free 4 All 2025 in St. Louis, MO",
     width: 939,
     height: 939,
     orientation: "square",
@@ -10,7 +10,7 @@ export const finalPics = [
   {
     id: 2,
     src: "/images/final-webp/guitar-future-bright.webp",
-    alt: "",
+    alt: "po posing seated with their custom po mia rainbow guitar",
     width: 1708,
     height: 1366,
     orientation: "landscape",
@@ -18,7 +18,7 @@ export const finalPics = [
   {
     id: 8,
     src: "/images/final-webp/headshot.webp",
-    alt: "",
+    alt: "po mia headshot",
     width: 3998,
     height: 3998,
     orientation: "square",
@@ -26,7 +26,7 @@ export const finalPics = [
   {
     id: 3,
     src: "/images/final-webp/guitar-headstock.webp",
-    alt: "",
+    alt: "po mia posing with the headstock oftheir custom rainbow guitar pointed at the camera",
     width: 5454,
     height: 5454,
     orientation: "square",
@@ -34,7 +34,7 @@ export const finalPics = [
   {
     id: 9,
     src: "/images/final-webp/heavy-anchor.webp",
-    alt: "",
+    alt: "po mia performing at the Heavy Anchor in St. Louis, MO",
     width: 4344,
     height: 5784,
     orientation: "portrait",
@@ -42,7 +42,7 @@ export const finalPics = [
   {
     id: 4,
     src: "/images/final-webp/guitar-logo.webp",
-    alt: "",
+    alt: "po mia showing the back of their custom rainbow guitar with revealing the po mia logo",
     width: 5369,
     height: 5369,
     orientation: "square",
@@ -50,7 +50,7 @@ export const finalPics = [
   {
     id: 10,
     src: "/images/final-webp/kaleidoscope-po.webp",
-    alt: "",
+    alt: "po mia in a kaleidoscope effect photo",
     width: 2912,
     height: 4368,
     orientation: "portrait",
@@ -58,7 +58,7 @@ export const finalPics = [
   {
     id: 5,
     src: "/images/final-webp/guitar-playing.webp",
-    alt: "",
+    alt: "po mia playing their custom rainbow guitar",
     width: 5234,
     height: 7328,
     orientation: "portrait",
@@ -66,7 +66,7 @@ export const finalPics = [
   {
     id: 11,
     src: "/images/final-webp/po-slso.webp",
-    alt: "",
+    alt: "po mia seated and laughing",
     width: 1667,
     height: 2500,
     orientation: "portrait",
@@ -74,7 +74,7 @@ export const finalPics = [
   {
     id: 7,
     src: "/images/final-webp/guitar-smiling.webp",
-    alt: "",
+    alt: "po mia smiling while playing their custom rainbow guitar i front of a red background",
     width: 5101,
     height: 7142,
     orientation: "portrait",
@@ -82,7 +82,7 @@ export const finalPics = [
   {
     id: 12,
     src: "/images/final-webp/po-tiny-guitar.webp",
-    alt: "",
+    alt: "po mia seated playing a tiny guitar",
     width: 814,
     height: 1148,
     orientation: "portrait",
@@ -90,7 +90,7 @@ export const finalPics = [
   {
     id: 6,
     src: "/images/final-webp/guitar-pout.webp",
-    alt: "",
+    alt: "po mia posing seated and holding their custom rainbow guitar",
     width: 6830,
     height: 5464,
     orientation: "landscape",

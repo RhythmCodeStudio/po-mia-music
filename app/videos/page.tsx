@@ -48,6 +48,7 @@ export default async function Videos() {
               videoId={video.youTubeId}
               title={video.title}
               description={video.description}
+              coverImageAlt={video.coverImageAlt}
             />
           ))}
         </div>

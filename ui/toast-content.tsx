@@ -21,7 +21,7 @@ export default function ToastContent({
       <Button
         onClick={() => toast.dismiss()}
         className="absolute top-2 right-2 p-1"
-        aria-label="Close notification"
+        ariaLabel="Close notification"
         icon={<RiCloseCircleFill size={18} className="icon-shadow" />}
       />
 

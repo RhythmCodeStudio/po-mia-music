@@ -66,6 +66,7 @@ export default function CalendarEventDisplay({
   const formattedTime = formatTime(time);
   const pathname = usePathname();
   const isAdminPath = pathname.startsWith("/admin");
+  const isEventPage = pathname.startsWith("/calendar/events/");
   // console.log("formattedDate:", formattedDate);
   // console.log("formattedTime:", formattedTime);
   // console.log("dayOfWeek:", dayOfWeek);
@@ -87,49 +88,49 @@ export default function CalendarEventDisplay({
     setDuplicateModalOpen(!duplicateModalOpen);
   };
 
+  const poster = (
+    <div className="relative">
+      <Image
+        src={image || "/logos/cube-butterfly.png"}
+        alt={`Show poster for ${formatMonthDay(date)} at ${venueName}`}
+        width={300}
+        height={425}
+        className={`shadow-md shadow-white rounded-3xl border-2 border-border-default${image ? "" : " p-4"}`}
+      />
+      <span className="absolute top-4 left-4 rounded-md bg-black/40 px-2 py-1 text-2xl font-bold text-white">
+        {formatMonthDay(date)}
+      </span>
+    </div>
+  );
+
   return (
     <>
       <section className="rainbow-gradient border-border-default border-2 shadow-white shadow-lg rounded-4xl w-full md:min-w-[20rem] text-center font-semibold">
-        <div className="w-full bg-black/50 rounded-4xl p-4 shadow-md shadow-white min-h-full flex flex-col items-center gap-2">
-          <Link
-            href={`/calendar/events/${id}`}
-            title={`View details for this event`}>
-            {image && (
-              <div className="relative">
-                <Image
-                  src={`${image}`}
-                  alt="Show poster"
-                  width={300}
-                  height={425}
-                  className="shadow-md shadow-white rounded-3xl border-2 border-border-default"
-                />
-                <span className="absolute top-4 left-4 rounded-md bg-black/40 px-2 py-1 text-2xl font-bold text-white">
-                  {formatMonthDay(date)}
-                </span>
-              </div>
-            )}
-            {!image && (
-              <div className="relative">
-                <Image
-                  src={`/logos/cube-butterfly.png`}
-                  alt="Show poster"
-                  width={300}
-                  height={425}
-                  className="shadow-md shadow-white rounded-3xl border-2 border-border-default p-4"
-                />
-                <span className="absolute top-4 left-4 rounded-md bg-black/40 px-2 py-1 text-2xl font-bold text-white">
-                  {formatMonthDay(date)}
-                </span>
-              </div>
-            )}
-          </Link>
+        <div className="w-full bg-black/40 rounded-4xl p-4 shadow-md shadow-white min-h-full flex flex-col items-center gap-2">
+          {isEventPage && (
+            <Heading
+              text={`po mia @ ${venueName.toLowerCase()}`}
+              headingLevel={2}
+              className="text-4xl font-bold text-shadow-black-background-black"
+            />
+          )}
+
+          {isEventPage ? (
+            poster
+          ) : (
+            <Link
+              href={`/calendar/events/${id}`}
+              title={`View details for ${formatMonthDay(date)} at ${venueName}`}>
+              {poster}
+            </Link>
+          )}
           <div className="w-full flex flex-col items-center text-shadow-black-background-black">
-            <p>{dayOfWeek}</p>
-            <p>{formattedDate}</p>
+            <p>{`${dayOfWeek.toLowerCase()}`}</p>
+            <p>{`${formattedDate.toLowerCase()}`}</p>
             <p>{formattedTime}</p>
           </div>
           <p className="text-shadow-black-background-black">
-            {cost && cost.toLowerCase() !== "free" ? `${cost}` : "Free"}
+            {cost && cost.toLowerCase() !== "free" ? `${cost}` : "free"}
           </p>
           {/* <Heading
               text={title}
@@ -145,17 +146,17 @@ export default function CalendarEventDisplay({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline decoration-[#ff7f00]">
-                {venueName}
+                {venueName.toLowerCase()}
               </a>
             ) : (
-              venueName
+              venueName.toLowerCase()
             )}
           </p>
           <GoogleMapsLink
-            addressLineOne={venueStreetAddress}
+            addressLineOne={venueStreetAddress.toLowerCase()}
             addressLineTwo={""}
-            city={venueCity}
-            state={venueState}
+            city={venueCity.toLowerCase()}
+            state={venueState.toLowerCase()}
             zipCode={Number(venueZip)}
             className="text-shadow-black-background-black underline decoration-[#ffff00]"
           />
@@ -165,7 +166,7 @@ export default function CalendarEventDisplay({
               target="_blank"
               rel="noopener noreferrer"
               className="text-shadow-black-background-black underline decoration-[#00ff00]">
-              Tickets
+              tickets
             </a>
           )}
           {moreInfoLink && (
@@ -174,12 +175,12 @@ export default function CalendarEventDisplay({
               target="_blank"
               rel="noopener noreferrer"
               className="text-shadow-black-background-black underline decoration-[#8b00ff]">
-              More Info
+              more info
             </a>
           )}
           {description && (
             <p className="text-shadow-black-background-black md:text-lg">
-              {description}
+              {description.toLowerCase()}
             </p>
           )}
 
@@ -207,7 +208,7 @@ export default function CalendarEventDisplay({
             <a
               href={`/api/shows/${id}/calendar`}
               className="inline-block underline hover:decoration-hoverBlue">
-              Add to calendar
+              add to calendar
             </a>
           )}
         </div>
