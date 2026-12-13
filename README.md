@@ -1,10 +1,12 @@
 # Po Mia Music
 
-## Description
+## Developed by RhythmCodeStudio
+
+### Description
 
 The official web application for po mia. po is an eclectic, up-and-coming singer/songwriter based in St. Louis, MO. They are best known for their versatility of musical styles, colourful stylistic expression, as well as their ability to engage a crowd through their lyricism and captivating performances. Coming from a music therapy educational background, po mia's musical works often tackle themes of identity, love, fear, and navigating real life experiences.
 
-## Technologies Used
+### Technologies Used
 
 - React
 - Next.js
@@ -12,7 +14,7 @@ The official web application for po mia. po is an eclectic, up-and-coming singer
 - TypeScript
 - Vercel for deployment
 
-## Features
+### Features
 
 - Responsive design for optimal viewing on various devices
 - Dynamic content showcasing po mia's music, videos, and upcoming events
