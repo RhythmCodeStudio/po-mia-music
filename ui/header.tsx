@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 // import from react
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
 // import navList items
 import { navListItemData } from "@/lib/nav-list-item-data";
 // import components
@@ -61,7 +61,7 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
             </Link>
           )}
         </div> */}
-        <div className="hidden lg:flex items-center w-full justify-end font-indie-flower tracking-widest font-semibold text-xl">
+        <div className="hidden lg:flex items-center w-full justify-end font-indie-flower tracking-widest font-semibold text-xl pt-2">
           <DesktopNav navListItems={navListItemData} isAuthenticated={isAuthenticated} />
           {/* <PushNotificationSubscriptionManager renderedAs="icon" /> */}
         </div>
@@ -69,7 +69,7 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
           <MobileNav navListItems={navListItemData} isAuthenticated={isAuthenticated} />
         </div>
       </div>
-      <div className="relative w-64 lg:w-80 mx-auto mt-8">
+      <div className="relative w-64 lg:w-80 mx-auto mt-12">
         {/* Logo */}
         {isHome ? (
           <>
@@ -80,7 +80,7 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
               height={725}
               // priority
               // className="w-full h-auto pr-12 lg:pr-16"
-              className="w-full h-auto mb-8"
+              className="w-full h-auto mb-12"
               loading="eager"
             />
             {/* <div className="w-30 lg:w-36 h-auto absolute -top-18 lg:-top-20 -right-8 lg:-right-8">
@@ -94,7 +94,7 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
           </>
         ) : (
           <Link href="/" aria-label="Go to home">
-            <div className="w-full hover:scale-105 hover:-rotate-3 transition-transform duration-300 ease-in-out mt-8 lg:mt-24 mb-12">
+            <div className="w-full hover:scale-105 hover:-rotate-3 transition-transform duration-300 ease-in-out mt-8 lg:mt-24 mb-12 lg:mb-18">
               <Image
                 src="/logos/pomia-horizontal-logo-colorful.png"
                 alt="Po Mia Music Logo"

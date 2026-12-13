@@ -20,7 +20,7 @@ import { releases } from "../lib/releases";
 // import actions
 import { getCalendarEvents } from "../actions/actions";
 import Link from "next/link";
-import { delayPageLoad } from "../utils/utils";
+// import { delayPageLoad } from "../utils/utils";
 
 export default async function Home() {
   // await delayPageLoad(3600);
@@ -56,30 +56,6 @@ export default async function Home() {
 
   return (
     <div className=" flex flex-col grow items-center justify-center space-y-12">
-      {/* <div className="fixed top-20 left-0 w-full z-50">
-        <InstallPrompt />
-      </div> */}
-      {/* <div className="flex flex-col items-center w-full max-w-2xl mx-auto px-6 lg:px-0 relative">
-        <Image
-          fetchPriority="high"
-          // src="/images/final-pics/free-4-all-close-up-25.png"
-          // src="/images/final-pics/cut-outs/po-look.png"
-          // src="/images/final-pics/cut-outs/po-sits.png"
-          // src="/images/final-pics/cut-outs/po-plays-guitar.png"
-          src="/images/final-pics/cut-outs/po-guitar-crop.png"
-          alt="po with their custom branded guitar"
-          width={2664}
-          height={1902}
-          priority
-          className="rounded-4xl -mb-12 ml-24 w-[90%] md:w-3/4 "
-        />
-      </div>
-      <div className="bg-black/50 mx-6 lg:mx-auto py-4 rounded-4xl shadow-white shadow-lg max-w-2xl border-2 border-border-default px-6 lg:px-0 z-10">
-        <p className="lg:px-6 text-shadow-black-background-black w-full max-w-xl lg:max-w-2xl mx-auto font-acme tracking-widest md:text-lg ">
-          {poBio}
-        </p>
-      </div> */}
-
       <div className="grid w-full max-w-2xl px-8 mx-auto">
         <Image
           fetchPriority="high"

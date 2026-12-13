@@ -19,16 +19,6 @@ import { DismissedToastsProvider } from "@/context/dismissed-toasts-context-prov
 // import actions
 import { getSession } from "../actions/actions";
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
-
 export const metadata: Metadata = {
   title: {
     template: "%s | Po Mia | St. Louis, Missouri",
