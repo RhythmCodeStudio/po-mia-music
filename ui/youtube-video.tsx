@@ -11,6 +11,7 @@ interface YouTubeVideoProps {
   title: string;
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   description?: string;
+  coverImageAlt?: string;
 }
 
 export default function YouTubeVideo({
@@ -18,6 +19,7 @@ export default function YouTubeVideo({
   title,
   headingLevel = 3,
   description,
+  coverImageAlt,
 }: YouTubeVideoProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
@@ -45,7 +47,7 @@ export default function YouTubeVideo({
             <>
               <Image
                 src={thumbnailUrl}
-                alt="YouTube Video Thumbnail"
+                alt={coverImageAlt ?? `YouTube Video Thumbnail for ${title}`}
                 fill
                 className="object-cover border-border-default rounded-[calc(var(--card-radius)-var(--card-padding))]"
                 sizes="(max-width: 768px) 100vw, 640px"

@@ -9,6 +9,7 @@ export default function IconLink({
   showLabel,
   className,
   labelClassName,
+  title
 }: {
   href: string;
    icon: React.ComponentType<{ size?: number; className?: string }>;
@@ -17,6 +18,7 @@ export default function IconLink({
   showLabel?: boolean;
   className?: string;
   labelClassName?: string;
+  title?: string;
 }) {
   return (
     <a
@@ -27,9 +29,12 @@ export default function IconLink({
       aria-label={label}
       onClick={() => {
         track("contact icon link clicked", { name: `${label}` });
-      }}>
+      }}
+      title={title}
+    >
         <span className="absolute top-1/2 left-1/2 size-12 -translate-1/2 pointer-fine:hidden"></span>
       <Icon
+      aria-hidden="true"
         size={size}
         className={`${className} md:hover:scale-110 md:active:scale-95 transition transform duration-200 ease-in-out`}
       />
