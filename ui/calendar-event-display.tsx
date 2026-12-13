@@ -8,7 +8,7 @@ import Image from "next/image";
 // import actions
 import { deleteCalendarEvent } from "@/actions/actions";
 // import components
-import Heading from "./heading";
+// import Heading from "./heading";
 import GoogleMapsLink from "./google-maps-link";
 import Button from "./button";
 import CalendarEventForm from "./admin/calendar-event-form";

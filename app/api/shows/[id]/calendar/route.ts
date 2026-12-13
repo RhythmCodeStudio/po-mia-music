@@ -86,10 +86,10 @@ export async function GET(
   const calendarFile = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//The Long Emergency//Shows//EN",
+    "PRODID:-//po mia//Shows//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    `UID:show-${id}@thelongemergency.com`,
+    `UID:show-${id}@pomiamusic.com`,
     `DTSTAMP:${formatIcsDate(new Date())}`,
     `DTSTART:${formatIcsDate(start)}`,
     `DTEND:${formatIcsDate(end)}`,

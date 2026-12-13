@@ -41,7 +41,7 @@ export default async function Contact() {
       <Heading
         text="contact"
         headingLevel={2}
-        className="text-4xl font-semibold text-shadow-black-background-black font-indie-flower tracking-widest"
+        className="text-5xl font-semibold text-shadow-black-background-black font-indie-flower tracking-widest"
       />
       <div className="mt-2">
         <IconLinkGroupClientContainer
