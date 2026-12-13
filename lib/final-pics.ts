@@ -10,7 +10,7 @@ export const finalPics = [
   {
     id: 2,
     src: "/images/final-webp/guitar-future-bright.webp",
-    alt: "po posing seated with their custom po mia rainbow guitar",
+    alt: "po posing seated with their custom po mia rainbow guitar in front of a red background",
     width: 1708,
     height: 1366,
     orientation: "landscape",
@@ -26,7 +26,7 @@ export const finalPics = [
   {
     id: 3,
     src: "/images/final-webp/guitar-headstock.webp",
-    alt: "po mia posing with the headstock oftheir custom rainbow guitar pointed at the camera",
+    alt: "po mia posing in front of a red background with the headstock of their custom rainbow guitar pointed at the camera",
     width: 5454,
     height: 5454,
     orientation: "square",
@@ -42,7 +42,7 @@ export const finalPics = [
   {
     id: 4,
     src: "/images/final-webp/guitar-logo.webp",
-    alt: "po mia showing the back of their custom rainbow guitar with revealing the po mia logo",
+    alt: "po mia standing in front of a red background showing the back of their custom rainbow guitar revealing the po mia logo",
     width: 5369,
     height: 5369,
     orientation: "square",
@@ -58,7 +58,7 @@ export const finalPics = [
   {
     id: 5,
     src: "/images/final-webp/guitar-playing.webp",
-    alt: "po mia playing their custom rainbow guitar",
+    alt: "po mia playing their custom rainbow guitar in front of a red background",
     width: 5234,
     height: 7328,
     orientation: "portrait",
@@ -74,7 +74,7 @@ export const finalPics = [
   {
     id: 7,
     src: "/images/final-webp/guitar-smiling.webp",
-    alt: "po mia smiling while playing their custom rainbow guitar i front of a red background",
+    alt: "po mia smiling while playing their custom rainbow guitar in front of a red background",
     width: 5101,
     height: 7142,
     orientation: "portrait",
@@ -90,7 +90,7 @@ export const finalPics = [
   {
     id: 6,
     src: "/images/final-webp/guitar-pout.webp",
-    alt: "po mia posing seated and holding their custom rainbow guitar",
+    alt: "po mia posing seated and holding their custom rainbow guitar in front of a red background",
     width: 6830,
     height: 5464,
     orientation: "landscape",
