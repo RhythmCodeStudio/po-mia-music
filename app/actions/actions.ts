@@ -8,7 +8,7 @@ import { getSubscriptionsFromDB } from "@/lib/notification-subscriptions-db";
 webpush.setVapidDetails(
   "mailto:pomiamusic@gmail.com",
   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
-  process.env.VAPID_PRIVATE_KEY!
+  process.env.VAPID_PRIVATE_KEY!,
 );
 
 // let subscription: PushSubscription | null = null
@@ -36,22 +36,41 @@ export async function sendNotification(message: string, url?: string) {
     await Promise.all(
       subscriptions.map((row) => {
         // Convert Row to PushSubscription
+        const keys: unknown =
+          typeof row.keys === "string" ? JSON.parse(row.keys) : row.keys;
+
+        if (
+          typeof keys !== "object" ||
+          keys === null ||
+          !("auth" in keys) ||
+          typeof keys.auth !== "string" ||
+          keys.auth.length === 0 ||
+          !("p256dh" in keys) ||
+          typeof keys.p256dh !== "string" ||
+          keys.p256dh.length === 0
+        ) {
+          throw new Error("Stored push subscription has invalid keys");
+        }
+
         const subscription: PushSubscription = {
           endpoint: row.endpoint,
-          keys: JSON.parse(row.keys),
+          keys: {
+            auth: keys.auth,
+            p256dh: keys.p256dh,
+          },
         };
         return webpush.sendNotification(
           subscription,
           JSON.stringify({
-            title: "Notification from po mia",
+            title: "notification from po mia",
             body: message,
             icon: "/icons/web-app-manifest-192x192.png",
             data: {
               url: url || "https://pomiamusic.com/",
             },
-          })
+          }),
         );
-      })
+      }),
     );
     return { success: true };
   } catch (error) {

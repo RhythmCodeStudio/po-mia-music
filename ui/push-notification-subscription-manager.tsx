@@ -7,12 +7,18 @@ import { IoIosNotifications, IoIosNotificationsOff } from "react-icons/io";
 // import from context
 import { usePushNotification } from "../context/push-notification-context-provider";
 
-async function subscribeUser(sub: any) {
-  await fetch("/api/subscribe", {
+async function subscribeUser(sub: PushSubscriptionJSON) {
+  const response = await fetch("/api/subscribe", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(sub),
   });
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to save push subscription (HTTP ${response.status})`,
+    );
+  }
 }
 
 async function unsubscribeUser(endpoint: string) {
@@ -70,18 +76,27 @@ export default function PushNotificationSubscriptionManager({
   }
 
   async function subscribeToPush() {
-    const registration = await navigator.serviceWorker.ready;
-    const sub = await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(
-        process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
-      ),
-    });
-    setSubscription(sub);
-    setIsSubscribed(true);
-    const serializedSub = JSON.parse(JSON.stringify(sub));
-    // console.log("Subscribing to push notifications:", serializedSub);
-    await subscribeUser(serializedSub);
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      const existing = await registration.pushManager.getSubscription();
+
+      const sub =
+        existing ??
+        (await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(
+            process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+          ),
+        }));
+
+      await subscribeUser(sub.toJSON());
+
+      setSubscription(sub);
+      setIsSubscribed(true);
+    } catch (error) {
+      console.error("Failed to enable push notifications:", error);
+      alert("Could not enable push notifications. Please try again.");
+    }
   }
 
   async function unsubscribeFromPush() {
@@ -130,7 +145,10 @@ export default function PushNotificationSubscriptionManager({
       ) : subscription ? (
         <button
           onClick={unsubscribeFromPush}
-          className={buttonClassName || `cursor-pointer border-2 border-border-default p-1 px-4 rounded-full rainbow-gradient text-shadow-black-background-black w-full shadow-white shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#174054] transform transition-transform duration-200 active:scale-95`}>
+          className={
+            buttonClassName ||
+            `cursor-pointer border-2 border-border-default p-1 px-4 rounded-full rainbow-gradient text-shadow-black-background-black w-full shadow-white shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#174054] transform transition-transform duration-200 active:scale-95`
+          }>
           <span className=" font-medium tracking-wider z-50">
             unsubscribe from notifications
           </span>
@@ -138,7 +156,10 @@ export default function PushNotificationSubscriptionManager({
       ) : (
         <button
           onClick={subscribeToPush}
-          className={buttonClassName || `cursor-pointer border-2 border-border-default p-1 px-4 rounded-full rainbow-gradient text-shadow-black-background-black w-full shadow-white shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#174054] transform transition-transform duration-200 active:scale-95`}>
+          className={
+            buttonClassName ||
+            `cursor-pointer border-2 border-border-default p-1 px-4 rounded-full rainbow-gradient text-shadow-black-background-black w-full shadow-white shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#174054] transform transition-transform duration-200 active:scale-95`
+          }>
           <span className=" font-medium tracking-wider z-50">
             subscribe to notifications
           </span>
