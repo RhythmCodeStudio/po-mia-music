@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Po Mia Music",
-    short_name: "Po Mia Music",
-    description: "The official web application for Po Mia",
+    name: "po mia",
+    short_name: "po mia",
+    description: "the official web application for po mia",
     start_url: "/",
     display: "standalone",
     theme_color: "#000000",
