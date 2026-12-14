@@ -3,7 +3,10 @@
 import webpush from "web-push";
 import type { PushSubscription } from "web-push";
 // import { getSubscriptions, saveSubscription, removeSubscription } from "@/lib/push-notification-subscriptions";
-import { getSubscriptionsFromDB } from "@/lib/notification-subscriptions-db";
+import {
+  getSubscriptionsFromDB,
+  removeSubscriptionFromDB,
+} from "@/lib/notification-subscriptions-db";
 
 webpush.setVapidDetails(
   "mailto:pomiamusic@gmail.com",
@@ -29,12 +32,17 @@ export async function sendNotification(message: string, url?: string) {
   // const subscriptions = getSubscriptions();
   const subscriptions = await getSubscriptionsFromDB();
   if (subscriptions.length === 0) {
-    return { success: false, error: "No subscriptions available" };
+    return {
+      success: false,
+      sent: 0,
+      failed: 0,
+      error: "No subscriptions available",
+    };
   }
 
   try {
-    await Promise.all(
-      subscriptions.map((row) => {
+    const results = await Promise.allSettled(
+      subscriptions.map(async (row) => {
         // Convert Row to PushSubscription
         const keys: unknown =
           typeof row.keys === "string" ? JSON.parse(row.keys) : row.keys;
@@ -59,22 +67,60 @@ export async function sendNotification(message: string, url?: string) {
             p256dh: keys.p256dh,
           },
         };
-        return webpush.sendNotification(
-          subscription,
-          JSON.stringify({
-            title: "notification from po mia",
-            body: message,
-            icon: "/icons/web-app-manifest-192x192.png",
-            data: {
-              url: url || "https://pomiamusic.com/",
-            },
-          }),
-        );
+        try {
+          return await webpush.sendNotification(
+            subscription,
+            JSON.stringify({
+              title: "notification from po mia",
+              body: message,
+              icon: "/icons/web-app-manifest-192x192.png",
+              data: {
+                url: url || "https://pomiamusic.com/",
+              },
+            }),
+          );
+        } catch (error) {
+          if (
+            error instanceof Error &&
+            "statusCode" in error &&
+            (error.statusCode === 404 || error.statusCode === 410)
+          ) {
+            await removeSubscriptionFromDB(subscription.endpoint);
+          }
+
+          throw error;
+        }
       }),
     );
-    return { success: true };
+    let sent = 0;
+    let failed = 0;
+
+    for (const result of results) {
+      if (result.status === "fulfilled") {
+        sent++;
+      } else {
+        failed++;
+        console.error(
+          "Push delivery failed:",
+          result.reason instanceof Error
+            ? result.reason.message
+            : "Unknown delivery error",
+        );
+      }
+    }
+
+    return {
+      success: failed === 0,
+      sent,
+      failed,
+    };
   } catch (error) {
     console.error("Error sending push notification:", error);
-    return { success: false, error: "Failed to send notification" };
+    return {
+      success: false,
+      sent: 0,
+      failed: subscriptions.length,
+      error: "Failed to send notification",
+    };
   }
 }

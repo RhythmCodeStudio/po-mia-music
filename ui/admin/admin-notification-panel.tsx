@@ -14,9 +14,19 @@ export default function AdminNotificationPanel({
 
   async function handleSend() {
     const result = await sendNotification(message, url);
-    setStatus(
-      result && result.success ? "Notification sent!" : "Failed to send."
-    );
+    if (result.sent > 0) {
+      setStatus(
+        result.failed > 0
+          ? `Sent to ${result.sent} subscription(s); ${result.failed} failed.`
+          : `Sent to ${result.sent} subscription(s).`,
+      );
+    } else {
+      setStatus(
+        "error" in result
+          ? (result.error ?? "Failed to send notification.")
+          : `Failed to send to ${result.failed} subscription(s).`,
+      );
+    }
     setMessage("");
     setUrl("");
   }
@@ -51,7 +61,7 @@ export default function AdminNotificationPanel({
       <br />
       <button
         onClick={handleSend}
-        className="mt-2 px-4 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 border-1">
+        className="mt-2 px-4 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 border">
         send notification
       </button>
       {status && <p>{status}</p>}
