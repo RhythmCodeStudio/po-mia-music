@@ -97,7 +97,7 @@ export default function MobileNav({ navListItems, isAuthenticated }: MobileMenuP
             ) : (
               <Link href="/">
                 <div
-                  className="flex justify-center items-center mx-auto w-60 h-auto"
+                  className="flex justify-center items-center mx-auto w-52 h-auto"
                   onClick={toggleMenu}>
                   <Image
                     src="/logos/pomia-horizontal-logo-colorful.png"
