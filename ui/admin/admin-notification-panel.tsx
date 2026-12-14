@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { sendNotification } from "../../app/actions/actions";
 
 export default function AdminNotificationPanel({
@@ -11,6 +12,8 @@ export default function AdminNotificationPanel({
   const [message, setMessage] = useState("");
   const [url, setUrl] = useState("");
   const [status, setStatus] = useState<null | string>(null);
+
+  const router = useRouter();
 
   async function handleSend() {
     const result = await sendNotification(message, url);
@@ -29,6 +32,7 @@ export default function AdminNotificationPanel({
     }
     setMessage("");
     setUrl("");
+    router.refresh();
   }
 
   return (
