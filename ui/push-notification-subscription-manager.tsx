@@ -22,11 +22,17 @@ async function subscribeUser(sub: PushSubscriptionJSON) {
 }
 
 async function unsubscribeUser(endpoint: string) {
-  await fetch("/api/unsubscribe", {
+  const response = await fetch("/api/unsubscribe", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ endpoint }),
   });
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to remove push subscription (HTTP ${response.status})`,
+    );
+  }
 }
 
 // for generating keys
@@ -100,17 +106,19 @@ export default function PushNotificationSubscriptionManager({
   }
 
   async function unsubscribeFromPush() {
-    if (subscription) {
-      // console.log("Unsubscribing from push notifications:", subscription);
-      await subscription.unsubscribe();
-    }
+  if (!subscription) return;
+
+  try {
+    await unsubscribeUser(subscription.endpoint);
+    await subscription.unsubscribe();
+
     setSubscription(null);
     setIsSubscribed(false);
-    if (subscription) {
-      const serializedSub = JSON.parse(JSON.stringify(subscription));
-      await unsubscribeUser(serializedSub);
-    }
+  } catch (error) {
+    console.error("Failed to unsubscribe from notifications:", error);
+    alert("Could not finish unsubscribing. Please try again.");
   }
+}
 
   // async function sendTestNotification() {
   //   if (subscription) {

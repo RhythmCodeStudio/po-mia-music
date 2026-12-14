@@ -22,7 +22,11 @@ export async function getSubscriptionsFromDB() {
 }
 
 export async function removeSubscriptionFromDB(endpoint: string) {
-  await sql`
-    DELETE FROM push_subscriptions WHERE endpoint = ${endpoint}
+  const deletedRows = await sql`
+    DELETE FROM push_subscriptions
+    WHERE endpoint = ${endpoint}
+    RETURNING endpoint
   `;
+
+  return deletedRows.length;
 }
