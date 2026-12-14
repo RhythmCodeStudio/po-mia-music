@@ -73,7 +73,7 @@ self.addEventListener('push', function (event) {
       actions: [
         {
           action: 'explore',
-          title: 'Visit pomiamusic.com for details',
+          title: 'visit pomiamusic.com for details',
           icon: '/icons/96x96.png',
         },
       ],
