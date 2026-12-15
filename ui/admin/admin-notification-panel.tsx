@@ -9,6 +9,7 @@ export default function AdminNotificationPanel({
   numberOfSubscriptions?: number;
 }) {
   // console.log("numberOfSubscriptions in client:", numberOfSubscriptions);
+  const [title, setTitle] = useState(""); 
   const [message, setMessage] = useState("");
   const [url, setUrl] = useState("");
   const [status, setStatus] = useState<null | string>(null);
@@ -16,7 +17,7 @@ export default function AdminNotificationPanel({
   const router = useRouter();
 
   async function handleSend() {
-    const result = await sendNotification(message, url);
+    const result = await sendNotification(title, message, url);
     if (result.sent > 0) {
       setStatus(
         result.failed > 0
@@ -30,6 +31,7 @@ export default function AdminNotificationPanel({
           : `Failed to send to ${result.failed} subscription(s).`,
       );
     }
+    setTitle("");
     setMessage("");
     setUrl("");
     router.refresh();
@@ -47,6 +49,14 @@ export default function AdminNotificationPanel({
       </p>
       <br />
       <p>send a new notification:</p>
+      <input
+        type="text"
+        placeholder="enter notification title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        className="border p-1 rounded-md my-2 w-full max-w-md"
+      />
+      <br />
       <input
         type="text"
         placeholder="enter notification message"

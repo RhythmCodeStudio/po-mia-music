@@ -134,9 +134,9 @@ export default function ContactForm({
         // Send email via emailjs
         await emailjs.send(
           process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+          process.env.NEXT_PUBLIC_EMAILJS_CONTACT_FORM_TEMPLATE_ID!,
           emailTemplateParams,
-          process.env.NEXT_PUBLIC_EMAILJS_USER_ID,
+          process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
         );
         // .then((result) => {
         track("Contact form submission");
@@ -272,7 +272,8 @@ export default function ContactForm({
         <label
           htmlFor="mailing-list-signup"
           className="text-sm text-neutral-300 mx-2">
-          sign me up for the po mia mailing list! (i understand that i can unsubscribe at any time.)
+          sign me up for the po mia mailing list! (i understand that i can
+          unsubscribe at any time.)
         </label>
 
         <div className="flex justify-center items-center p-6 mt-4">
