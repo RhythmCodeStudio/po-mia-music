@@ -141,7 +141,7 @@ export default function ContactForm({
         // .then((result) => {
         track("Contact form submission");
         setButtonSubmitted(true);
-        setName;
+        setName("");
         // setFirstName("");
         // setLastName("");
         setEmail("");
@@ -155,13 +155,13 @@ export default function ContactForm({
         // });
       } catch (error) {
         setDeliveryErrorMessage(
-          "There was an error delivering your message. Please email me at kevinlong.dev@gmail.com. My apologies for the inconvenience.",
+          "There was an error delivering your message. Please email me at pomiamusic@gmail.com.",
         );
         toast.error(
           <div className="p-2">
             <p>
               there was an error delivering your message. please send me an
-              email.
+              email at pomiamusic@gmail.com.
             </p>
             <a
               href="mailto:pomiamusic@gmail.com"
