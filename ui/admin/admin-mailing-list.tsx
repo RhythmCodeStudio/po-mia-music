@@ -57,7 +57,7 @@
 //         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
 //         process.env.NEXT_PUBLIC_EMAILJS_MAILING_LIST_TEMPLATE_ID!,
 //         payload,
-//         process.env.NEXT_PUBLIC_EMAILJS_USER_ID,
+//         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
 //       );
 
 //       toast.success("Mailing list email sent.", {
@@ -162,8 +162,6 @@
 //   );
 // }
 
-
-
 "use client";
 // import from react
 import { useState } from "react";
@@ -218,16 +216,12 @@ export default function AdminMailingList({ rows }: MailingListProps) {
     // Validate and set error messages
     if (name === "subject") {
       setSubjectErrorMessage(
-        value && value.trim().length === 0
-          ? "Subject cannot be empty."
-          : "",
+        value && value.trim().length === 0 ? "Subject cannot be empty." : "",
       );
     }
     if (name === "body") {
       setBodyErrorMessage(
-        value && value.trim().length === 0
-          ? "Message cannot be empty."
-          : "",
+        value && value.trim().length === 0 ? "Message cannot be empty." : "",
       );
     }
   };
@@ -262,7 +256,7 @@ export default function AdminMailingList({ rows }: MailingListProps) {
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_MAILING_LIST_TEMPLATE_ID!,
         payload,
-        process.env.NEXT_PUBLIC_EMAILJS_USER_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
       );
 
       toast.success("Mailing list email sent.", {

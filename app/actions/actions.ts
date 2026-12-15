@@ -28,7 +28,7 @@ webpush.setVapidDetails(
 //   return { success: true };
 // }
 
-export async function sendNotification(message: string, url?: string) {
+export async function sendNotification(title: string, message: string, url?: string) {
   // const subscriptions = getSubscriptions();
   const subscriptions = await getSubscriptionsFromDB();
   if (subscriptions.length === 0) {
@@ -71,7 +71,7 @@ export async function sendNotification(message: string, url?: string) {
           return await webpush.sendNotification(
             subscription,
             JSON.stringify({
-              title: "notification from po mia",
+              title: title,
               body: message,
               icon: "/icons/web-app-manifest-192x192.png",
               data: {
