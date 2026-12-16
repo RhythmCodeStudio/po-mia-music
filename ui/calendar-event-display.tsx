@@ -139,7 +139,7 @@ export default function CalendarEventDisplay({
             /> */}
 
           {/* <div className="w-full"> */}
-          <p className="text-shadow-black-background-black md:text-lg">
+          <p className="text-shadow-black-background-black text-lg">
             {venueLink ? (
               <a
                 href={venueLink}
@@ -185,7 +185,7 @@ export default function CalendarEventDisplay({
             </a>
           )}
           {description && (
-            <p className="text-shadow-black-background-black md:text-lg">
+            <p className="text-shadow-black-background-black">
               {description.toLowerCase()}
             </p>
           )}
