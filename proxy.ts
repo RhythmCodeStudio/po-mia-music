@@ -50,7 +50,7 @@ export function proxy(request: NextRequest) {
     connect-src 'self' https://api.emailjs.com/ https://vercel.live https://vercel.com https://api.stack-auth.com https://api.stack-auth.com/ https://api.stack-auth.com/api/v1/projects/current https://api.stack-auth.com/health https://app.stack-auth.com https://app.stack-auth.com/ https://upload-widget.cloudinary.com/global/all.js https://res.cloudinary.com/;
     script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://va.vercel-scripts.com https://upload-widget.cloudinary.com/global/all.js;
     style-src 'self' 'unsafe-inline' https://vercel.live;
-    img-src 'self' data: blob: https://vercel.live https://vercel.com;
+    img-src 'self' data: blob: https://vercel.live https://vercel.com https://res.cloudinary.com/t53x7ri1/;
     font-src 'self' https://vercel.live https://assets.vercel.com https://fonts.gstatic.com;
     object-src 'none';
     base-uri 'self';

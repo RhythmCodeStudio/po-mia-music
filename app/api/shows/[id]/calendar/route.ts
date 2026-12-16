@@ -97,6 +97,7 @@ export async function GET(
     `LOCATION:${escapeIcsText(location)}`,
     "END:VEVENT",
     "END:VCALENDAR",
+    `SUMMARY:${escapeIcsText(`po mia at ${event.venueName}`)}`,
   ].join("\r\n");
 
   return new Response(calendarFile, {
