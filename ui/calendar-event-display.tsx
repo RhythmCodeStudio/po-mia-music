@@ -147,6 +147,7 @@ export default function CalendarEventDisplay({
                 rel="noopener noreferrer"
                 className="underline decoration-[#ff7f00]">
                 {venueName.toLowerCase()}
+                title={`Learn more about ${venueName}`}
               </a>
             ) : (
               venueName.toLowerCase()
@@ -165,7 +166,9 @@ export default function CalendarEventDisplay({
               href={ticketLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-shadow-black-background-black underline decoration-[#00ff00]">
+              className="text-shadow-black-background-black underline decoration-[#00ff00]"
+              title={`Get tickets for po mia at ${venueName}`}
+            >
               tickets
             </a>
           )}
@@ -174,7 +177,9 @@ export default function CalendarEventDisplay({
               href={moreInfoLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-shadow-black-background-black underline decoration-[#8b00ff]">
+              className="text-shadow-black-background-black underline decoration-[#8b00ff]"
+              title={`More info about po mia at ${venueName} on ${date}`}
+            >
               more info
             </a>
           )}
