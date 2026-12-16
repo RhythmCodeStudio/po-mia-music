@@ -34,11 +34,11 @@ export default function SignOutButton() {
     <button
       onClick={handleSignOut}
       className={clsx(
-        "w-full flex items-center justify-center font-semibold text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-2 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 whitespace-nowrap",
+         "rainbow-gradient p-1 rounded-full border-2 border-border-default shadow-white shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#174054] cursor-pointer w-full max-w-xs transform transition-transform duration-200 active:scale-95 text-shadow-black-background-black font-medium tracking-wider",
       )}>
       <span
         aria-label="Sign out of your account"
-        className="text-shadow-black-background-black lg:text-xl mb-0 lg:-mb-1">
+        className="text-shadow-black-background-black mb-0 lg:-mb-1">
         log out
       </span>
     </button>

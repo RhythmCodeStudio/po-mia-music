@@ -40,8 +40,8 @@ export default function DesktopNav({
                 className="active:scale-95 transition-transform duration-400 ease-in-out"
               />
             ))}
-          <MorePopover isListItem />
-          {isAuthenticated && <SignOutButton />}
+          <MorePopover isListItem isAuthenticated={isAuthenticated} />
+          {/* {isAuthenticated && <SignOutButton />} */}
         </ul>
       </nav>
       {/* <div className="relative w-72 mx-auto mt-24">

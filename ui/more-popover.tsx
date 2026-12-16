@@ -11,6 +11,7 @@ import { clsx } from "clsx";
 import PushNotificationSubscriptionManager from "./push-notification-subscription-manager";
 // import MailingListSignupModal from "./mailinglist-signup-modal";
 import Button from "./button";
+import SignOutButton from "./sign-out-button";
 // import from react icons
 import { FiXCircle } from "react-icons/fi";
 // import from pwa-installer
@@ -32,12 +33,14 @@ interface MorePopoverProps {
     | "left end";
   onAnyAction?: () => void;
   isListItem?: boolean;
+  isAuthenticated?: boolean;
 }
 
 export default function MorePopover({
   anchor = "bottom end",
   onAnyAction,
   isListItem,
+  isAuthenticated,
 }: MorePopoverProps) {
   const [isIOS, setIsIOS] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
@@ -133,6 +136,12 @@ export default function MorePopover({
                   sign up for mailing list
                 </Link>
               </div>
+              {isAuthenticated && (
+                <div className="flex items-center justify-center my-6 w-full px-4">
+                  <SignOutButton />
+                </div>
+              )}
+             
               {/* <div className="flex items-center justify-center my-6 px-4">
                 <Link
                   href="/mailing-list?mode=remove"
@@ -162,18 +171,15 @@ export default function MorePopover({
               icon={<FiXCircle size={26} />}
             />
             <div className="text-white text-center">
-              <h2 className="text-xl font-semibold mb-4">Install Po's App</h2>
+              <h2 className="text-xl font-semibold mb-4">install po's app</h2>
               <p className="mb-4">
-                To install the app on your iOS device, tap the "Share" button in
-                Safari (the square with an arrow pointing up), then select "Add
-                to Home Screen".
+                To install the app on your iOS device, tap the "Share" button in Safari (the square with an arrow pointing up), then select "Add to Home Screen".
               </p>
               <p className="mb-4">
                 This will add Po's app to your home screen for easy access.
               </p>
               <p className="italic">
-                If your browser doesn&apos;t offer Add to Home Screen, open this
-                page in Safari and try again.
+                If your browser doesn&apos;t offer Add to Home Screen, open this page in Safari and try again.
               </p>
             </div>
           </div>
