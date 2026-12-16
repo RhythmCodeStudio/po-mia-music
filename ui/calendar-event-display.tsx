@@ -145,9 +145,10 @@ export default function CalendarEventDisplay({
                 href={venueLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-[#ff7f00]">
-                {venueName.toLowerCase()}
+                className="underline decoration-[#ff7f00]"
                 title={`Learn more about ${venueName}`}
+              >
+                {venueName.toLowerCase()}
               </a>
             ) : (
               venueName.toLowerCase()
