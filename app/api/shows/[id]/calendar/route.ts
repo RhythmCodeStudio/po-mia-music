@@ -93,11 +93,11 @@ export async function GET(
     `DTSTAMP:${formatIcsDate(new Date())}`,
     `DTSTART:${formatIcsDate(start)}`,
     `DTEND:${formatIcsDate(end)}`,
+    `SUMMARY:${escapeIcsText(`po mia at ${event.venueName}`)}`,
     `DESCRIPTION:${escapeIcsText(String(event.description ?? ""))}`,
     `LOCATION:${escapeIcsText(location)}`,
     "END:VEVENT",
     "END:VCALENDAR",
-    `SUMMARY:${escapeIcsText(`po mia at ${event.venueName}`)}`,
   ].join("\r\n");
 
   return new Response(calendarFile, {
