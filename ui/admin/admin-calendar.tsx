@@ -51,7 +51,7 @@ export default function AdminCalendar({
           />
         </div>
         {view === "viewEvents" ? (
-        <div className="w-full px-8">
+        <div className="w-full mt-6">
           <CalendarClientContainer
             upComingEvents={upComingEvents}
             pastEvents={pastEvents}
