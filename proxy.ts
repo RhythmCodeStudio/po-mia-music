@@ -32,17 +32,23 @@ export function proxy(request: NextRequest) {
   const isPreview = environment === "preview";
   const isProduction = environment === "production";
   const developmentCspHeader = `
-    font-src 'self' https://fonts.gstatic.com;
-    style-src 'self' 'unsafe-inline';
+    default-src 'self';
+    connect-src 'self' https://api.emailjs.com/ https://vercel.live https://vercel.com https://api.stack-auth.com https://api.stack-auth.com/ https://api.stack-auth.com/api/v1/projects/current https://api.stack-auth.com/health https://app.stack-auth.com https://app.stack-auth.com/ https://va.vercel-scripts.com https://va.vercel-scripts.com/v1/script.debug.js https://1.1.1.1 https://r.stack-auth.com/api/v1/analytics/events/batch https://upload-widget.cloudinary.com/global/all.js https://res.cloudinary.com/;
     script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://upload-widget.cloudinary.com/global/all.js;
-    connect-src 'self' https://api.emailjs.com/ https://vercel.live https://vercel.com https://api.stack-auth.com https://api.stack-auth.com/ https://api.stack-auth.com/api/v1/projects/current https://api.stack-auth.com/health https://app.stack-auth.com https://app.stack-auth.com/ https://va vercel-scripts.com https://va.vercel-scripts.com/v1/script.debug.js https://1.1.1.1 https://r.stack-auth.com/api/v1/analytics/events/batch https://upload-widget.cloudinary.com/global/all.js https://res.cloudinary.com/;
+    style-src 'self' 'unsafe-inline';
     img-src 'self' data: blob: https://swiperjs.com https://res.cloudinary.com/t53x7ri1/;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+    frame-ancestors 'none';
+    font-src 'self' https://fonts.gstatic.com;
     frame-src https://www.youtube.com/ https://www.google.com/ https://maps.google.com/ https://upload-widget.cloudinary.com/;
+    upgrade-insecure-requests;
   `;
   const previewCspHeader = `
     default-src 'self';
-    connect-src 'self' https://api.emailjs.com/ https://vercel.live https://vercel.com https://api.stack-auth.com https://api.stack-auth.com/ https://api.stack-auth.com/api/v1/projects/current https://api.stack-auth.com/health https://app.stack-auth.com https://app.stack-auth.com/;
-    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://va.vercel-scripts.com;
+    connect-src 'self' https://api.emailjs.com/ https://vercel.live https://vercel.com https://api.stack-auth.com https://api.stack-auth.com/ https://api.stack-auth.com/api/v1/projects/current https://api.stack-auth.com/health https://app.stack-auth.com https://app.stack-auth.com/ https://upload-widget.cloudinary.com/global/all.js https://res.cloudinary.com/;
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://va.vercel-scripts.com https://upload-widget.cloudinary.com/global/all.js;
     style-src 'self' 'unsafe-inline' https://vercel.live;
     img-src 'self' data: blob: https://vercel.live https://vercel.com;
     font-src 'self' https://vercel.live https://assets.vercel.com https://fonts.gstatic.com;
@@ -50,13 +56,13 @@ export function proxy(request: NextRequest) {
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
-    frame-src 'self' https://vercel.live https://www.youtube.com/;
+    frame-src 'self' https://vercel.live https://www.youtube.com/ https://www.google.com/ https://maps.google.com/ https://upload-widget.cloudinary.com/;
     upgrade-insecure-requests;
   `;
   const productionCspHeader = `
     default-src 'self';
-    connect-src 'self' https://api.emailjs.com/ https://vercel.live https://vercel.com https://api.stack-auth.com;
-    script-src 'self' 'nonce-${nonce}' https://vercel.live https://va.vercel-scripts.com;
+    connect-src 'self' https://app.stack-auth.com https://api.emailjs.com/ https://vercel.live https://vercel.com https://api.stack-auth.com https://upload-widget.cloudinary.com/global/all.js https://res.cloudinary.com/;
+    script-src 'self' 'nonce-${nonce}' https://vercel.live https://va.vercel-scripts.com https://upload-widget.cloudinary.com/global/all.js;
     style-src 'self' 'unsafe-inline' https://vercel.live;
     img-src 'self' data: blob: https://vercel.live https://vercel.com;
     font-src 'self' https://vercel.live/ https://assets.vercel.com https://fonts.gstatic.com;
@@ -64,7 +70,7 @@ export function proxy(request: NextRequest) {
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
-    frame-src 'self' https://vercel.live https://www.youtube.com/;
+    frame-src 'self' https://vercel.live https://www.youtube.com/ https://www.google.com/ https://maps.google.com/ https://upload-widget.cloudinary.com/;
     upgrade-insecure-requests;
   `;
 
