@@ -292,7 +292,7 @@ export default function CalendarEventForm({
         text={mode === "edit" ? "edit event" : "add a new event"}
       />
       <form onSubmit={handleFormSubmit} className="w-full max-w-3xl mx-auto">
-        <div className="relative mx-auto w-50 h-70.75 overflow-hidden rounded-3xl border-2 border-border-default shadow-md shadow-white bg-gray-800/40">
+        <div className="relative mx-auto w-50 h-50 overflow-hidden rounded-3xl border-2 border-border-default shadow-md shadow-white bg-gray-800/40">
           {image ? (
             <Image
               src={image}
@@ -300,7 +300,7 @@ export default function CalendarEventForm({
               fill
               sizes="200px"
               className="object-cover"
-              unoptimized
+              // unoptimized
             />
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-gray-100">
