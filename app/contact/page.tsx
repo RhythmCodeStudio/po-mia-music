@@ -4,7 +4,7 @@ import Image from "next/image";
 import ContactFormContainer from "../../ui/contact-form-container";
 import MailingListSignUpForm from "../../ui/mailing-list-form";
 import Heading from "../../ui/heading";
-import Toaster from "@/ui/toaster";
+// import Toaster from "@/ui/toaster";
 // import IconLinkGroup from "../../ui/icon-link-group";
 import IconLinkGroupClientContainer from "@/ui/icon-link-group-client-container";
 import FadeInOnScroll from "@/ui/fade-in-on-scroll";
@@ -73,7 +73,7 @@ export default async function Contact() {
           </div>
         </FadeInOnScroll>
       </div>
-      <Toaster toastId="default" />
+      {/* <Toaster toastId="default" /> */}
     </section>
   );
 }

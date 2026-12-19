@@ -7,7 +7,7 @@ import Heading from "../../ui/heading";
 import IconLinkGroupClientContainer from "@/ui/icon-link-group-client-container";
 import FadeInOnScroll from "@/ui/fade-in-on-scroll";
 import HashScrollHandler from "@/ui/hash-scroll-handler";
-import Toaster from "@/ui/toaster";
+// import Toaster from "@/ui/toaster";
 import InstallAppButton from "@/ui/install-app-button";
 // import data
 // import link data
@@ -69,11 +69,11 @@ export default async function Music() {
           />
         </div>
       </FadeInOnScroll>
-      <Toaster
+      {/* <Toaster
         toastId="install-app-toast"
         message="Install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}
-      />
+      /> */}
     </div>
   );
 }

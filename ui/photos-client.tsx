@@ -3,7 +3,7 @@
 import Heading from "@/ui/heading";
 import PhotoGallery from "@/ui/photo-gallery";
 import FadeInOnScroll from "@/ui/fade-in-on-scroll";
-import Toaster from "@/ui/toaster";
+// import Toaster from "@/ui/toaster";
 // import useIsMobile
 import { useIsMobile } from "@/utils/useIsMobile";
 
@@ -21,7 +21,7 @@ export default function PhotosClient() {
           <PhotoGallery showNavigation={!isMobile} />
         </div>
       </FadeInOnScroll>
-      <Toaster toastId="default"/>
+      {/* <Toaster toastId="default"/> */}
     </div>
   );
 }
