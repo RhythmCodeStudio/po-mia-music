@@ -92,6 +92,10 @@ export default function CalendarEventForm({
     ),
   ];
 
+  const availableVenuesAlphabetical = availableVenues.sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
+
   useEffect(() => {
     if (!venueFormOpen) return;
 
@@ -283,7 +287,7 @@ export default function CalendarEventForm({
           options={[
             { value: "__add_venue__", label: "add a venue" },
             // { value: "", label: "select a venue" },
-            ...availableVenues.map((v) => ({
+            ...availableVenuesAlphabetical.map((v) => ({
               value: v.id,
               label: `${v.name} (${v.city}, ${v.state})`,
             })),
