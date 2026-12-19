@@ -21,6 +21,8 @@ import Button from "../button";
 import Heading from "../heading";
 // import from utils
 import { getDayOfWeek } from "@/utils/utils";
+// import from headless ui
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 
 interface CalendarEventFormProps {
   venues: Venue[];
@@ -395,67 +397,6 @@ export default function CalendarEventForm({
           handleChange={(e) => handleChange(e, setCost)}
           setStateVariable={setCost}
         />
-        {/* <FormInput
-          label="venue name"
-          name="venueName"
-          inputType="input"
-          type="text"
-          placeholder=""
-          value={venueName}
-          required={true}
-          autoComplete="off"
-          errorMessage={errors.venueName || ""}
-          handleChange={(e) => handleChange(e, setVenueName)}
-          setStateVariable={setVenueName}
-        />
-        <FormInput
-          label="street address"
-          name="venueStreetAddress"
-          inputType="input"
-          type="text"
-          placeholder=""
-          value={venueStreetAddress}
-          required={true}
-          autoComplete="off"
-          errorMessage={errors.venueStreetAddress || ""}
-          handleChange={(e) => handleChange(e, setVenueStreetAddress)}
-          setStateVariable={setVenueStreetAddress}
-        />
-        <FormInput
-          label="city"
-          name="venueCity"
-          inputType="input"
-          type="text"
-          placeholder=""
-          value={venueCity}
-          required={true}
-          autoComplete="off"
-          errorMessage={errors.venueCity || ""}
-          handleChange={(e) => handleChange(e, setVenueCity)}
-          setStateVariable={setVenueCity}
-        />
-        <StateAutoComplete
-          value={venueState}
-          errorMessage={venueStateErrorMessage}
-          onChange={(nextValue) => {
-            setVenueState(nextValue);
-            setVenueStateErrorMessage("");
-          }}
-          onErrorMessageChange={setVenueStateErrorMessage}
-        />
-        <FormInput
-          label="zip code"
-          name="venueZip"
-          inputType="input"
-          type="text"
-          placeholder=""
-          value={venueZip}
-          required={true}
-          autoComplete="off"
-          errorMessage={errors.venueZip || ""}
-          handleChange={(e) => handleChange(e, setVenueZip)}
-          setStateVariable={setVenueZip}
-        /> */}
         <FormInput
           label="description"
           name="description"
@@ -469,19 +410,6 @@ export default function CalendarEventForm({
           handleChange={(e) => handleChange(e, setDescription)}
           setStateVariable={setDescription}
         />
-        {/* <FormInput
-          label="venue link"
-          name="venueLink"
-          inputType="input"
-          type="text"
-          placeholder=""
-          value={venueLink}
-          required={false}
-          autoComplete="off"
-          errorMessage=""
-          handleChange={(e) => handleChange(e, setVenueLink)}
-          setStateVariable={setVenueLink}
-        /> */}
         <FormInput
           label="ticket link"
           name="ticketLink"
@@ -527,25 +455,33 @@ export default function CalendarEventForm({
         </div>
       </form>
       {venueFormOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-8">
-          <div className="rainbow-gradient rounded-2xl p-6 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <VenueForm
-              mode="create"
-              venueId=""
-              initialName=""
-              initialStreetAddress=""
-              initialCity=""
-              initialState=""
-              initialZip=""
-              onCreated={(created) => {
-                setCreatedVenues((previous) => [...previous, created]);
-                setVenue(created);
-                setErrors((previous) => ({ ...previous, venue: "" }));
-              }}
-              onClose={() => setVenueFormOpen(false)}
-            />
+        <Dialog
+          open={venueFormOpen}
+          onClose={() => setVenueFormOpen(false)}
+          className="relative z-60">
+          <div className="fixed inset-0 flex items-center justify-center bg-black/60 px-8">
+            <DialogPanel className="rainbow-gradient rounded-2xl p-6 max-w-4xl w-full max-h-[90vh] overflow-y-auto overscroll-contain">
+              <DialogTitle className="text-center text-2xl">
+                Add a venue
+              </DialogTitle>
+              <VenueForm
+                mode="create"
+                venueId=""
+                initialName=""
+                initialStreetAddress=""
+                initialCity=""
+                initialState=""
+                initialZip=""
+                onCreated={(created) => {
+                  setCreatedVenues((previous) => [...previous, created]);
+                  setVenue(created);
+                  setErrors((previous) => ({ ...previous, venue: "" }));
+                }}
+                onClose={() => setVenueFormOpen(false)}
+              />
+            </DialogPanel>
           </div>
-        </div>
+        </Dialog>
       )}
     </div>
   );
