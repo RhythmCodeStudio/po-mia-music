@@ -39,7 +39,7 @@ export default function Loading() {
   return (
     <section className="w-full flex-1 min-h-0 flex items-center justify-center">
       <div className="mx-auto w-full max-w-7xl p-4 flex items-center justify-center">
-        <div className="relative flex h-60 w-60 items-center justify-center">
+        <div className="relative flex h-40 w-40 items-center justify-center">
           <div className="absolute inset-0 animate-spin rounded-full border-4 border-border-default shadow-md shadow-white rainbow-gradient" />
           <Image
             src="/logos/pomia-horizontal-logo-colorful.png"

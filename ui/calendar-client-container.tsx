@@ -5,7 +5,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 // import defintions
-import type { CalendarEvent } from "@/defintions/definitions";
+import type { CalendarEvent, Venue } from "@/defintions/definitions";
 // import components
 import CalendarEventDisplay from "./calendar-event-display";
 import Button from "./button";
@@ -17,6 +17,7 @@ interface CalendarClientContainerProps {
   pastEvents?: CalendarEvent[];
   numberOfEventsToShow?: number;
   showViewToggle?: boolean;
+  venues: Venue[];
 }
 
 export default function CalendarClientContainer({
@@ -24,6 +25,7 @@ export default function CalendarClientContainer({
   pastEvents = [],
   numberOfEventsToShow,
   showViewToggle = true,
+  venues = [],
 }: CalendarClientContainerProps) {
   const [view, setView] = useState<"upcoming" | "past">("upcoming");
   const pathname = usePathname();
@@ -71,14 +73,13 @@ export default function CalendarClientContainer({
               <CalendarEventDisplay
                 id={String(event.id)}
                 key={event.id}
+                venueId={event.venueId}
                 image={event.image}
                 imagePublicId={event.imagePublicId}
                 // title={event.title}
-                date={
-                  typeof event.date === "string"
-                    ? event.date
-                    : event.date?.toISOString().slice(0, 10)
-                }
+                date={typeof event.date === "string"
+                  ? event.date
+                  : event.date?.toISOString().slice(0, 10)}
                 dayOfWeek={event.dayOfWeek}
                 time={event.time}
                 cost={event.cost ?? ""}
@@ -91,7 +92,8 @@ export default function CalendarClientContainer({
                 ticketLink={event.ticketLink}
                 moreInfoLink={event.moreInfoLink}
                 venueLink={event.venueLink}
-                eventLink={event.eventLink}
+                eventLink={event.eventLink} 
+                venues={venues}
               />
             ))
           ) : (
@@ -112,6 +114,7 @@ export default function CalendarClientContainer({
               <CalendarEventDisplay
                 id={String(event.id)}
                 key={event.id}
+                venueId={event.venueId}
                 image={event.image}
                 imagePublicId={event.imagePublicId}
                 date={
@@ -127,11 +130,12 @@ export default function CalendarClientContainer({
                 venueCity={event.venueCity}
                 venueState={event.venueState}
                 venueZip={event.venueZip}
+                venueLink={event.venueLink}
                 description={event.description}
                 ticketLink={event.ticketLink}
                 moreInfoLink={event.moreInfoLink}
-                venueLink={event.venueLink}
                 eventLink={event.eventLink}
+                venues={[]}
               />
             ))
           : null}

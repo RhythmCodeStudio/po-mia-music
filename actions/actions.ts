@@ -2,7 +2,7 @@
 import { neon } from "@neondatabase/serverless";
 import { auth } from "@/auth/server";
 import { redirect } from "next/navigation";
-import { CalendarEvent } from "@/defintions/definitions";
+import { CalendarEvent, Venue } from "@/defintions/definitions";
 import { v4 as uuidv4 } from "uuid";
 
 const sql = neon(`${process.env.DATABASE_URL}`);
@@ -43,17 +43,11 @@ export async function removeFromMailingList(email: string) {
 
 // calendar event actions
 export async function createCalendarEvent(event: {
-  // id: string;
-  // title: string;
   date: string;
   dayOfWeek: string;
   time: string;
   cost?: string;
-  venueName: string;
-  venueStreetAddress: string;
-  venueCity: string;
-  venueState: string;
-  venueZip: string;
+  venueId: string;
   description?: string;
   image?: string;
   imagePublicId?: string;
@@ -62,8 +56,9 @@ export async function createCalendarEvent(event: {
   venueLink?: string;
   moreInfoLink?: string;
 }) {
-  const createdAt = new Date();
   const id = uuidv4();
+  const createdAt = new Date();
+
   await sql`
     INSERT INTO calendar_events (
       id,
@@ -71,11 +66,7 @@ export async function createCalendarEvent(event: {
       day_of_week,
       time,
       cost,
-      venue_name,
-      venue_street_address,
-      venue_city,
-      venue_state,
-      venue_zip,
+      venue_id,
       description,
       image,
       image_public_id,
@@ -90,11 +81,7 @@ export async function createCalendarEvent(event: {
       ${event.dayOfWeek},
       ${event.time},
       ${event.cost ?? null},
-      ${event.venueName},
-      ${event.venueStreetAddress},
-      ${event.venueCity},
-      ${event.venueState},
-      ${event.venueZip},
+      ${event.venueId},
       ${event.description ?? null},
       ${event.image ?? null},
       ${event.imagePublicId ?? null},
@@ -108,73 +95,72 @@ export async function createCalendarEvent(event: {
 }
 
 export async function getCalendarEventById(id: string) {
-  const event = await sql`
+  const events = await sql`
     SELECT
-      id,
-      date,
-      day_of_week          AS "dayOfWeek",
-      time,
-      cost,
-      venue_name           AS "venueName",
-      venue_street_address AS "venueStreetAddress",
-      venue_city           AS "venueCity",
-      venue_state          AS "venueState",
-      venue_zip            AS "venueZip",
-      description,
-      image,
-      image_public_id      AS "imagePublicId",
-      ticket_link          AS "ticketLink",
-      event_link           AS "eventLink",
-      venue_link           AS "venueLink",
-      more_info_link       AS "moreInfoLink",
-      created_at           AS "createdAt"
-    FROM calendar_events
-    WHERE id = ${id}
+      e.id,
+      e.date,
+      e.day_of_week AS "dayOfWeek",
+      e.time,
+      e.cost,
+      e.venue_id AS "venueId",
+      v.name AS "venueName",
+      v.street_address AS "venueStreetAddress",
+      v.city AS "venueCity",
+      v.state AS "venueState",
+      v.zip AS "venueZip",
+      e.description,
+      e.image,
+      e.image_public_id AS "imagePublicId",
+      e.ticket_link AS "ticketLink",
+      e.event_link AS "eventLink",
+      e.venue_link AS "venueLink",
+      e.more_info_link AS "moreInfoLink",
+      e.created_at AS "createdAt"
+    FROM calendar_events e
+    JOIN venues v ON v.id = e.venue_id
+    WHERE e.id = ${id}
   `;
-  return event[0] as CalendarEvent | undefined;
+
+  return events[0] as CalendarEvent | undefined;
 }
 
-// get all calendar events
 export async function getCalendarEvents() {
   const events = await sql`
     SELECT
-      id,
-      date,
-      day_of_week          AS "dayOfWeek",
-      time,
-      cost,
-      venue_name           AS "venueName",
-      venue_street_address AS "venueStreetAddress",
-      venue_city           AS "venueCity",
-      venue_state          AS "venueState",
-      venue_zip            AS "venueZip",
-      description,
-      image,
-      image_public_id      AS "imagePublicId",
-      ticket_link          AS "ticketLink",
-      event_link           AS "eventLink",
-      venue_link           AS "venueLink",
-      more_info_link       AS "moreInfoLink",
-      created_at           AS "createdAt"
-    FROM calendar_events
-    ORDER BY date, time
+      e.id,
+      e.date,
+      e.day_of_week AS "dayOfWeek",
+      e.time,
+      e.cost,
+      e.venue_id AS "venueId",
+      v.name AS "venueName",
+      v.street_address AS "venueStreetAddress",
+      v.city AS "venueCity",
+      v.state AS "venueState",
+      v.zip AS "venueZip",
+      e.description,
+      e.image,
+      e.image_public_id AS "imagePublicId",
+      e.ticket_link AS "ticketLink",
+      e.event_link AS "eventLink",
+      e.venue_link AS "venueLink",
+      e.more_info_link AS "moreInfoLink",
+      e.created_at AS "createdAt"
+    FROM calendar_events e
+    JOIN venues v ON v.id = e.venue_id
+    ORDER BY e.date, e.time
   `;
+
   return events as CalendarEvent[];
 }
 
-// update calendar event by id
 export async function updateCalendarEvent(event: {
   id: string;
-  // title: string;
   date: string;
   dayOfWeek: string;
   time: string;
   cost?: string;
-  venueName: string;
-  venueStreetAddress: string;
-  venueCity: string;
-  venueState: string;
-  venueZip: string;
+  venueId: string;
   description?: string;
   image?: string;
   imagePublicId?: string;
@@ -190,11 +176,7 @@ export async function updateCalendarEvent(event: {
       day_of_week = ${event.dayOfWeek},
       time = ${event.time},
       cost = ${event.cost ?? null},
-      venue_name = ${event.venueName},
-      venue_street_address = ${event.venueStreetAddress},
-      venue_city = ${event.venueCity},
-      venue_state = ${event.venueState},
-      venue_zip = ${event.venueZip},
+      venue_id = ${event.venueId},
       description = ${event.description ?? null},
       image = ${event.image ?? null},
       image_public_id = ${event.imagePublicId ?? null},
@@ -210,6 +192,95 @@ export async function updateCalendarEvent(event: {
 export async function deleteCalendarEvent(id: string) {
   await sql`
     DELETE FROM calendar_events
+    WHERE id = ${id}
+  `;
+}
+
+// venue management
+
+type VenueInput = Omit<Venue, "id" | "createdAt" | "updatedAt">;
+type VenueRow = Omit<Venue, "website"> & { website: string | null };
+
+export async function createVenue(venue: VenueInput) {
+  const id = uuidv4();
+  const createdAt = new Date();
+
+  await sql`
+    INSERT INTO venues (
+      id, name, street_address, city, state, zip, website, created_at, updated_at
+    ) VALUES (
+      ${id},
+      ${venue.name},
+      ${venue.streetAddress},
+      ${venue.city},
+      ${venue.state},
+      ${venue.zip},
+      ${venue.website ?? null},
+      ${createdAt},
+      ${createdAt}
+    )
+  `;
+}
+
+export async function getVenueById(id: string) {
+  const venues = await sql`
+    SELECT
+      id,
+      name,
+      street_address AS "streetAddress",
+      city,
+      state,
+      zip,
+      website,
+      created_at AS "createdAt",
+      updated_at AS "updatedAt"
+    FROM venues
+    WHERE id = ${id}
+  `;
+
+  const venue = venues[0] as VenueRow | undefined;
+  return venue ? { ...venue, website: venue.website ?? undefined } : undefined;
+}
+
+export async function getVenues() {
+  const venues = await sql`
+    SELECT
+      id,
+      name,
+      street_address AS "streetAddress",
+      city,
+      state,
+      zip,
+      website,
+      created_at AS "createdAt",
+      updated_at AS "updatedAt"
+    FROM venues
+  `;
+
+  return (venues as VenueRow[]).map((venue) => ({
+    ...venue,
+    website: venue.website ?? undefined,
+  }));
+}
+
+export async function updateVenue(venue: VenueInput & Pick<Venue, "id">) {
+  await sql`
+    UPDATE venues
+    SET
+      name = ${venue.name},
+      street_address = ${venue.streetAddress},
+      city = ${venue.city},
+      state = ${venue.state},
+      zip = ${venue.zip},
+      website = ${venue.website ?? null},
+      updated_at = ${new Date()}
+    WHERE id = ${venue.id}
+  `;
+}
+
+export async function deleteVenue(id: string) {
+  await sql`
+    DELETE FROM venues
     WHERE id = ${id}
   `;
 }

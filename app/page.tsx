@@ -87,6 +87,7 @@ export default async function Home() {
             <div className="w-full max-w-2xl px-8 mt-8 mx-auto flex justify-center items-center">
               <CalendarEventDisplay
                 id={nextEvent?.id}
+                venueId={nextEvent.venueId}
                 image={nextEvent?.image}
                 imagePublicId={nextEvent?.imagePublicId}
                 date={

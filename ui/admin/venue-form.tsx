@@ -1,0 +1,221 @@
+"use client";
+// import from react
+import { useEffect, useState } from "react";
+// import types
+import type { Venue } from "@/defintions/definitions";
+// import actions
+import { createVenue, updateVenue } from "@/actions/actions";
+// import components
+import Button from "@/ui/button";
+import FormInput from "@/ui/form-input";
+
+interface VenueFormProps {
+  mode: "create" | "update";
+  venueId: string;
+  initialName: string;
+  initialStreetAddress: string;
+  initialCity: string;
+  initialState: string;
+  initialZip: string;
+  initialWebsite?: string;
+  onClose: () => void;
+}
+
+export default function VenueForm({
+  mode,
+  venueId,
+  initialName,
+  initialStreetAddress,
+  initialCity,
+  initialState,
+  initialZip,
+  initialWebsite,
+  onClose,
+}: VenueFormProps) {
+  const [name, setName] = useState(initialName || "");
+  const [streetAddress, setStreetAddress] = useState(
+    initialStreetAddress || "",
+  );
+  const [city, setCity] = useState(initialCity || "");
+  const [state, setState] = useState(initialState || "");
+  const [zip, setZip] = useState(initialZip || "");
+  const [website, setWebsite] = useState(initialWebsite || "");
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+
+  useEffect(() => {
+    setErrors({});
+  }, [name, streetAddress, city, state, zip, website]);
+
+  useEffect(() => {
+    setName(initialName || "");
+    setStreetAddress(initialStreetAddress || "");
+    setCity(initialCity || "");
+    setState(initialState || "");
+    setZip(initialZip || "");
+    setWebsite(initialWebsite || "");
+  }, [
+    initialName,
+    initialStreetAddress,
+    initialCity,
+    initialState,
+    initialZip,
+    initialWebsite,
+  ]);
+
+  const validate = () => {
+    const newErrors: { [key: string]: string } = {};
+    if (!name) newErrors.name = "Name is required";
+    if (!streetAddress) newErrors.streetAddress = "Street address is required";
+    if (!city) newErrors.city = "City is required";
+    if (!state) newErrors.state = "State is required";
+    if (!zip) newErrors.zip = "Zip code is required";
+    return newErrors;
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    setStateVariable: React.Dispatch<React.SetStateAction<string>>,
+  ) => {
+    const value = e.target.value;
+    setStateVariable(value);
+  };
+
+  const handleCancel = async () => {
+    onClose();
+  };
+
+  const handleVenueFormSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const newErrors = validate();
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+    // Submit form logic here
+    try {
+      if (mode === "create") {
+        await createVenue({
+          name,
+          streetAddress,
+          city,
+          state,
+          zip,
+          website: website || undefined,
+        });
+      } else if (mode === "update") {
+        await updateVenue({
+          id: venueId,
+          name,
+          streetAddress,
+          city,
+          state,
+          zip,
+          website: website || undefined,
+        });
+      }
+      onClose();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  return (
+    <form onSubmit={handleVenueFormSubmit}>
+      <FormInput
+        label="Name"
+        name="name"
+        inputType="input"
+        type="text"
+        placeholder=""
+        value={name}
+        required={true}
+        autoComplete="off"
+        errorMessage={errors.name || ""}
+        handleChange={(e) => handleChange(e, setName)}
+        setStateVariable={setName}
+      />
+      <FormInput
+        label="Street Address"
+        name="streetAddress"
+        inputType="input"
+        type="text"
+        placeholder=""
+        value={streetAddress}
+        required={true}
+        autoComplete="off"
+        errorMessage={errors.streetAddress || ""}
+        handleChange={(e) => handleChange(e, setStreetAddress)}
+        setStateVariable={setStreetAddress}
+      />
+      <FormInput
+        label="City"
+        name="city"
+        inputType="input"
+        type="text"
+        placeholder=""
+        value={city}
+        required={true}
+        autoComplete="off"
+        errorMessage={errors.city || ""}
+        handleChange={(e) => handleChange(e, setCity)}
+        setStateVariable={setCity}
+      />
+      <FormInput
+        label="State"
+        name="state"
+        inputType="input"
+        type="text"
+        placeholder=""
+        value={state}
+        required={true}
+        autoComplete="off"
+        errorMessage={errors.state || ""}
+        handleChange={(e) => handleChange(e, setState)}
+        setStateVariable={setState}
+      />
+      <FormInput
+        label="Zip"
+        name="zip"
+        inputType="input"
+        type="text"
+        placeholder=""
+        value={zip}
+        required={true}
+        autoComplete="off"
+        errorMessage={errors.zip || ""}
+        handleChange={(e) => handleChange(e, setZip)}
+        setStateVariable={setZip}
+      />
+      <FormInput
+        label="Website"
+        name="website"
+        inputType="input"
+        type="text"
+        placeholder=""
+        value={website}
+        required={false}
+        autoComplete="off"
+        errorMessage={errors.website || ""}
+        handleChange={(e) => handleChange(e, setWebsite)}
+        setStateVariable={setWebsite}
+      />
+      <div className="flex justify-center gap-6">
+        <Button
+          type="submit"
+          label={mode === "update" ? "update venue" : "create venue"}
+          ariaLabel={mode === "update" ? "update venue" : "create venue"}
+          className="w-30 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
+          labelClassName="text-shadow-black-background-black"
+        />
+        <Button
+          type="button"
+          label="cancel"
+          onClick={handleCancel}
+          ariaLabel="cancel"
+          className="w-30 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
+          labelClassName="text-shadow-black-background-black"
+        />
+      </div>
+    </form>
+  );
+}

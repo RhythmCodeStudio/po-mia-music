@@ -1,6 +1,8 @@
 "use client";
 // import from react
 import { useState } from "react";
+// import types
+import type { Venue } from "@/defintions/definitions";
 // import from next
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -19,25 +21,27 @@ import { MdEdit } from "react-icons/md";
 import { MdDelete } from "react-icons/md";
 import { MdOutlineContentCopy } from "react-icons/md";
 
-interface CalendarEventProps {
+interface CalendarEventDisplayProps {
   id: string;
   // title: string;
   date: string;
   dayOfWeek: string;
   time: string;
   cost: string;
+  venueId: string;
   venueName: string;
   venueStreetAddress: string;
   venueCity: string;
   venueState: string;
   venueZip: string;
+  venueLink?: string;
   image?: string;
   imagePublicId?: string;
   description?: string;
   ticketLink?: string;
-  venueLink?: string;
   eventLink?: string;
   moreInfoLink?: string;
+  venues?: Venue[];
 }
 
 export default function CalendarEventDisplay({
@@ -47,6 +51,7 @@ export default function CalendarEventDisplay({
   dayOfWeek,
   time,
   cost,
+  venueId,
   venueName,
   venueStreetAddress,
   venueCity,
@@ -59,7 +64,8 @@ export default function CalendarEventDisplay({
   venueLink,
   eventLink,
   moreInfoLink,
-}: CalendarEventProps) {
+  venues = [],
+}: CalendarEventDisplayProps) {
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [duplicateModalOpen, setDuplicateModalOpen] = useState(false);
   const formattedDate = formatDate(date);
@@ -230,24 +236,21 @@ export default function CalendarEventDisplay({
               &times;
             </button>
             <CalendarEventForm
-              mode="edit"
+              mode="update"
               eventId={id}
+              initialVenueId={venueId}
               initialImage={image}
               initialImagePublicId={imagePublicId}
               initialDate={date}
               initialTime={time}
               initialCost={cost}
-              initialVenueName={venueName}
-              initialVenueStreetAddress={venueStreetAddress}
-              initialVenueCity={venueCity}
-              initialVenueState={venueState}
-              initialVenueZip={venueZip}
               initialDescription={description}
               initialTicketLink={ticketLink}
               initialEventLink={eventLink}
               initialVenueLink={venueLink}
               initialMoreInfoLink={moreInfoLink}
               onClose={handleModalToggle}
+              venues={venues}
             />
           </div>
         </div>
@@ -270,17 +273,14 @@ export default function CalendarEventDisplay({
               initialDate={date}
               initialTime={time}
               initialCost={cost}
-              initialVenueName={venueName}
-              initialVenueStreetAddress={venueStreetAddress}
-              initialVenueCity={venueCity}
-              initialVenueState={venueState}
-              initialVenueZip={venueZip}
+              initialVenueId={venueId}
               initialDescription={description}
               initialTicketLink={ticketLink}
               initialEventLink={eventLink}
               initialVenueLink={venueLink}
               initialMoreInfoLink={moreInfoLink}
               onClose={() => setDuplicateModalOpen(false)}
+              venues={venues}
             />
           </div>
         </div>

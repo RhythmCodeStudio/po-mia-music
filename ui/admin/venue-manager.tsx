@@ -1,0 +1,136 @@
+"use client";
+// import from next
+import Link from "next/link";
+import { useState } from "react";
+// import definitions
+import type { Venue } from "@/defintions/definitions";
+// import actions
+import {
+  getVenues,
+  createVenue,
+  updateVenue,
+  deleteVenue,
+  getVenueById,
+} from "@/actions/actions";
+// import components
+import Button from "@/ui/button";
+import Heading from "@/ui/heading";
+import VenueForm from "@/ui/admin/venue-form";
+// import from react icons
+import { MdEdit } from "react-icons/md";
+import { MdDelete, MdClose } from "react-icons/md";
+
+interface VenueManagerProps {
+  venues: Venue[];
+}
+
+export default function VenueManager({ venues }: VenueManagerProps) {
+  const [venueFormModalOpen, setVenueFormModalOpen] = useState(false);
+  const [formMode, setFormMode] = useState<"create" | "update">("create");
+  const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
+  const venuesAlphabetical = [...venues].sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
+
+  const handleAddModeToggle = () => setVenueFormModalOpen(!venueFormModalOpen);
+
+  const handleDeleteVenue = (venueId: string) => {
+    deleteVenue(venueId);
+  };
+
+  return (
+    <section>
+      <Heading
+        headingLevel={4}
+        className="text-2xl text-center"
+        text="venue manager"
+      />
+      <div className="flex justify-center">
+        <Button
+          onClick={() => {
+            setFormMode("create");
+            setVenueFormModalOpen(true);
+          }}
+          ariaLabel="add"
+          label="Add Venue"
+        />
+      </div>
+
+      <div className="p-2 -mt-4">
+        {venues.length === 0 && (
+          <p className="mt-6 text-center">
+            No venues available. Please add a venue.
+          </p>
+        )}
+        {venuesAlphabetical.map((venue) => (
+          <div
+            key={venue.id}
+            className="border mt-4 p-2 m-2 text-sm grid grid-cols-2">
+            <div className="p-1">
+              <Heading headingLevel={5} className="text-lg" text={venue.name} />
+              <p>{venue.streetAddress}</p>
+              <p>
+                {venue.city}, {venue.state} {venue.zip}
+              </p>
+              <p>
+                <a
+                  href={venue.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline">
+                  website
+                </a>
+              </p>
+            </div>
+
+            <div className="flex justify-end self-end gap-2 p-1">
+              <Button
+                onClick={() => {
+                  setFormMode("update");
+                  setSelectedVenue(venue);
+                  setVenueFormModalOpen(true);
+                }}
+                ariaLabel="edit"
+                icon={<MdEdit size={20} />}
+              />
+              <Button
+                ariaLabel="delete"
+                icon={<MdDelete size={20} />}
+                onClick={() => handleDeleteVenue(venue.id)}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      {venueFormModalOpen && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 px-8 md:px-0">
+    <div className="rainbow-gradient rounded-2xl shadow-2xl p-6 max-w-4xl w-full relative max-h-[90vh] overflow-y-auto">
+      <Button
+        onClick={() => {
+          setVenueFormModalOpen(false);
+          setSelectedVenue(null);
+        }}
+        ariaLabel="close"
+        icon={<MdClose size={20} />}
+        className="absolute top-4 right-4"
+      />
+      <VenueForm
+        mode={formMode}
+        venueId={selectedVenue?.id ?? ""}
+        initialName={selectedVenue?.name ?? ""}
+        initialStreetAddress={selectedVenue?.streetAddress ?? ""}
+        initialCity={selectedVenue?.city ?? ""}
+        initialState={selectedVenue?.state ?? ""}
+        initialZip={selectedVenue?.zip ?? ""}
+        initialWebsite={selectedVenue?.website ?? ""}
+        onClose={() => {
+          setVenueFormModalOpen(false);
+          setSelectedVenue(null);
+        }}
+      />
+    </div>
+  </div>
+)}
+    </section>
+  );
+}

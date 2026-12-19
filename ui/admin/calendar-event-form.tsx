@@ -7,12 +7,12 @@ import { useRouter } from "next/navigation";
 // import from cloudinary
 import { CldUploadWidget } from "next-cloudinary";
 import { removeCalendarEventImage } from "@/actions/cloudinary";
+// import types
+import type { Venue } from "@/defintions/definitions";
 // import actions
-import {
-  createCalendarEvent,
-  updateCalendarEvent,
-} from "../../actions/actions";
+import { createCalendarEvent, updateCalendarEvent } from "@/actions/actions";
 // import components
+import Select from "../select";
 import FormInput from "../form-input";
 import FormPickerInput from "../form-picker-input";
 import StateAutoComplete from "../state-auto-complete";
@@ -22,16 +22,13 @@ import Heading from "../heading";
 import { getDayOfWeek } from "@/utils/utils";
 
 interface CalendarEventFormProps {
-  mode: "create" | "edit";
+  venues: Venue[];
+  mode: "create" | "update";
   eventId: string;
+  initialVenueId?: string;
   initialDate: string;
   initialTime: string;
   initialCost: string;
-  initialVenueName: string;
-  initialVenueStreetAddress: string;
-  initialVenueCity: string;
-  initialVenueState: string;
-  initialVenueZip: string;
   initialDescription?: string;
   initialImage?: string;
   initialImagePublicId?: string;
@@ -43,16 +40,13 @@ interface CalendarEventFormProps {
 }
 
 export default function CalendarEventForm({
+  venues,
   mode,
   eventId,
   initialDate,
   initialTime,
   initialCost,
-  initialVenueName,
-  initialVenueStreetAddress,
-  initialVenueCity,
-  initialVenueState,
-  initialVenueZip,
+  initialVenueId,
   initialDescription,
   initialImage,
   initialImagePublicId,
@@ -62,6 +56,7 @@ export default function CalendarEventForm({
   initialMoreInfoLink,
   onClose,
 }: CalendarEventFormProps) {
+  console.log("venues", venues);
   const router = useRouter();
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageUploadError, setImageUploadError] = useState("");
@@ -70,13 +65,9 @@ export default function CalendarEventForm({
   const dayOfWeek = getDayOfWeek(date);
   const [time, setTime] = useState(initialTime || "");
   const [cost, setCost] = useState(initialCost || "");
-  const [venueName, setVenueName] = useState(initialVenueName || "");
-  const [venueStreetAddress, setVenueStreetAddress] = useState(
-    initialVenueStreetAddress || "",
+  const [venue, setVenue] = useState<Venue | null>(
+    venues.find((v) => v.id === initialVenueId) || null,
   );
-  const [venueCity, setVenueCity] = useState(initialVenueCity || "");
-  const [venueState, setVenueState] = useState(initialVenueState || "");
-  const [venueZip, setVenueZip] = useState(initialVenueZip || "");
   const [description, setDescription] = useState(initialDescription || "");
   const [image, setImage] = useState(initialImage || "");
   const [imagePublicId, setImagePublicId] = useState(
@@ -94,11 +85,6 @@ export default function CalendarEventForm({
     setDate(initialDate || "");
     setTime(initialTime || "");
     setCost(initialCost || "");
-    setVenueName(initialVenueName || "");
-    setVenueStreetAddress(initialVenueStreetAddress || "");
-    setVenueCity(initialVenueCity || "");
-    setVenueState(initialVenueState || "");
-    setVenueZip(initialVenueZip || "");
     setDescription(initialDescription || "");
     setImage(initialImage || "");
     setImagePublicId(initialImagePublicId || "");
@@ -110,11 +96,6 @@ export default function CalendarEventForm({
     initialDate,
     initialTime,
     initialCost,
-    initialVenueName,
-    initialVenueStreetAddress,
-    initialVenueCity,
-    initialVenueState,
-    initialVenueZip,
     initialDescription,
     initialImage,
     initialImagePublicId,
@@ -138,12 +119,7 @@ export default function CalendarEventForm({
     if (!date) newErrors.date = "Date is required";
     if (!time) newErrors.time = "Time is required";
     // if (!cost) newErrors.cost = "Cost is required";
-    if (!venueName) newErrors.venueName = "Venue name is required";
-    if (!venueStreetAddress)
-      newErrors.venueStreetAddress = "Street address is required";
-    if (!venueCity) newErrors.venueCity = "City is required";
-    if (!venueState) newErrors.venueState = "State is required";
-    if (!venueZip) newErrors.venueZip = "Zip code is required";
+    if (!venue) newErrors.venue = "Venue is required";
     return newErrors;
   };
 
@@ -174,7 +150,6 @@ export default function CalendarEventForm({
         return;
       }
     }
-
     onClose();
   };
 
@@ -188,19 +163,20 @@ export default function CalendarEventForm({
       return;
     }
 
+    if (!venue) {
+      setErrors({ ...validationErrors, venue: "Select a venue" });
+      return;
+    }
+
     try {
-      if (mode === "edit") {
+      if (mode === "update") {
         await updateCalendarEvent({
           id: eventId,
           date: date,
           dayOfWeek,
           time: time,
           cost: cost,
-          venueName,
-          venueStreetAddress,
-          venueCity,
-          venueState,
-          venueZip,
+          venueId: venue.id,
           description,
           ticketLink,
           eventLink,
@@ -243,11 +219,7 @@ export default function CalendarEventForm({
           dayOfWeek,
           time: time,
           cost: cost,
-          venueName,
-          venueStreetAddress,
-          venueCity,
-          venueState,
-          venueZip,
+          venueId: venue.id,
           description,
           ticketLink,
           eventLink,
@@ -259,11 +231,11 @@ export default function CalendarEventForm({
         setDate("");
         setTime("");
         setCost("");
-        setVenueName("");
-        setVenueStreetAddress("");
-        setVenueCity("");
-        setVenueState("");
-        setVenueZip("");
+        // setVenueName("");
+        // setVenueStreetAddress("");
+        // setVenueCity("");
+        // setVenueState("");
+        // setVenueZip("");
         setDescription("");
         setImage("");
         setImagePublicId("");
@@ -289,14 +261,24 @@ export default function CalendarEventForm({
       <Heading
         headingLevel={2}
         className="text-center text-2xl font-bold"
-        text={mode === "edit" ? "edit event" : "add a new event"}
+        text={mode === "update" ? "edit event" : "add a new event"}
       />
       <form onSubmit={handleFormSubmit} className="w-full max-w-3xl mx-auto">
+        <Select
+          label="Venue"
+          placeholder="Select a venue"
+          value={venue?.id ?? ""}
+          options={venues.map((venue) => ({ value: venue.id, label: venue.name + " (" + venue.city + ", " + venue.state + ")" }))}
+          onChange={(id) => {
+            setVenue(venues.find((venue) => venue.id === id) ?? null);
+          }}
+        />
+        {errors.venue && <p className="text-red-200 text-xs">{errors.venue}</p>}
         <div className="relative mx-auto w-50 h-50 overflow-hidden rounded-3xl border-2 border-border-default shadow-md shadow-white bg-gray-800/40">
           {image ? (
             <Image
               src={image}
-              alt="Event image preview"
+              alt="event image preview"
               fill
               sizes="200px"
               className="object-cover"
@@ -392,7 +374,7 @@ export default function CalendarEventForm({
           handleChange={(e) => handleChange(e, setCost)}
           setStateVariable={setCost}
         />
-        <FormInput
+        {/* <FormInput
           label="venue name"
           name="venueName"
           inputType="input"
@@ -452,7 +434,7 @@ export default function CalendarEventForm({
           errorMessage={errors.venueZip || ""}
           handleChange={(e) => handleChange(e, setVenueZip)}
           setStateVariable={setVenueZip}
-        />
+        /> */}
         <FormInput
           label="description"
           name="description"
@@ -466,7 +448,7 @@ export default function CalendarEventForm({
           handleChange={(e) => handleChange(e, setDescription)}
           setStateVariable={setDescription}
         />
-        <FormInput
+        {/* <FormInput
           label="venue link"
           name="venueLink"
           inputType="input"
@@ -478,7 +460,7 @@ export default function CalendarEventForm({
           errorMessage=""
           handleChange={(e) => handleChange(e, setVenueLink)}
           setStateVariable={setVenueLink}
-        />
+        /> */}
         <FormInput
           label="ticket link"
           name="ticketLink"
@@ -508,8 +490,8 @@ export default function CalendarEventForm({
         <div className="flex justify-center gap-6">
           <Button
             type="submit"
-            label={mode === "edit" ? "update event" : "create event"}
-            ariaLabel={mode === "edit" ? "update event" : "create event"}
+            label={mode === "update" ? "update event" : "create event"}
+            ariaLabel={mode === "update" ? "update event" : "create event"}
             className="w-30 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
             labelClassName="text-shadow-black-background-black"
           />

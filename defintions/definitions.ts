@@ -1,25 +1,3 @@
-export type CalendarEvent = {
-  id: string;
-  // title: string;
-  date: Date;
-  dayOfWeek: string;
-  time: string;
-  cost?: string;
-  venueName: string;
-  venueStreetAddress: string;
-  venueCity: string;
-  venueState: string;
-  venueZip: string;
-  description?: string;
-  image?: string;
-  imagePublicId?: string;
-  ticketLink?: string;
-  eventLink?: string;
-  venueLink?: string;
-  moreInfoLink?: string;
-  createdAt: Date;
-};
-
 export type Song = {
   id: string;
   title: string;
@@ -53,4 +31,39 @@ export type StreamingLink = {
   label: string;
   url: string;
   icon: string;
+};
+
+export type Venue = {
+  id: string;
+  name: string;
+  streetAddress: string;
+  city: string;
+  state: string;
+  zip: string;
+  website?: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type CalendarEvent = {
+  id: string;
+  // title: string;
+  date: Date;
+  dayOfWeek: string;
+  time: string;
+  cost?: string;
+  venueId: string;
+  venueName: string;
+  venueStreetAddress: string;
+  venueCity: string;
+  venueState: string;
+  venueZip: string;
+  description?: string;
+  image?: string;
+  imagePublicId?: string;
+  ticketLink?: string;
+  eventLink?: string;
+  venueLink?: string;
+  moreInfoLink?: string;
+  createdAt: Date;
 };

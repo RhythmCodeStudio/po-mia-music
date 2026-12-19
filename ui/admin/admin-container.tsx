@@ -5,25 +5,33 @@ import AdminNotificationPanel from "./admin-notification-panel";
 import AdminCalendar from "./admin-calendar";
 import Messages from "./messages";
 import MusicManager from "./music-manager";
+import VenueManager from "./venue-manager";
 import Button from "../button";
 import Heading from "../heading";
 import clsx from "clsx";
 // import definitions
-// import { CalendarEvent } from "@/lib/definitions";
+import { CalendarEvent, Venue } from "@/defintions/definitions";
 
 interface AdminContainerProps {
   mailingListRows: any[];
   numberOfNotificationSubscriptions?: number;
-  calendarEventRows: any[];
+  calendarEventRows: CalendarEvent[];
+  venueRows: Venue[];
 }
 
 export default function AdminContainer({
   mailingListRows,
   numberOfNotificationSubscriptions,
   calendarEventRows,
+  venueRows,
 }: AdminContainerProps) {
   const [view, setView] = useState<
-    "calendar" | "mailingList" | "messages" | "music" | "notifications" 
+    | "calendar"
+    | "mailingList"
+    | "messages"
+    | "music"
+    | "notifications"
+    | "venues"
   >("calendar");
 
   // Adjust this value based on your shortest panel
@@ -32,8 +40,8 @@ export default function AdminContainer({
   return (
     <section className="bg-black/50 rounded-4xl shadow-lg shadow-white border-2 border-border-default w-full max-w-6xl min-w-[16rem] flex flex-col items-center p-4 pb-8">
       <Heading
-        headingLevel={2}
-        className="text-center text-xl mb-4"
+        headingLevel={3}
+        className="text-center text-3xl mb-4"
         text="admin panel"
       />
       <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 mb-6 justify-center w-full px-6">
@@ -96,11 +104,26 @@ export default function AdminContainer({
           )}
           labelClassName="text-shadow-black-background-black"
         />
+        <Button
+          label="venues"
+          onClick={() => setView("venues")}
+          ariaLabel="View Venues"
+          className={clsx(
+            "text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out ",
+            view === "venues"
+              ? "rainbow-gradient pointer-events-none"
+              : "rainbow-gradient-hover bg-black/50 hover:shadow-lg",
+          )}
+          labelClassName="text-shadow-black-background-black"
+        />
       </div>
       {/* Conditional rendering: only the active panel is mounted */}
       <div className={`w-full ${contentMinHeight} h-auto`}>
         {view === "calendar" && (
-          <AdminCalendar calendarEventRows={calendarEventRows} />
+          <AdminCalendar
+            calendarEventRows={calendarEventRows}
+            venueRows={venueRows}
+          />
         )}
         {view === "mailingList" && <AdminMailingList rows={mailingListRows} />}
         {view === "notifications" && (
@@ -110,6 +133,7 @@ export default function AdminContainer({
         )}
         {view === "messages" && <Messages />}
         {view === "music" && <MusicManager />}
+        {view === "venues" && <VenueManager venues={venueRows} />}
       </div>
     </section>
   );

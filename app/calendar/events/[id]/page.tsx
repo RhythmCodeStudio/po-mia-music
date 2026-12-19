@@ -155,6 +155,7 @@ export default async function CalendarEventPage({
         <div className="w-full max-w-2xl px-8 mt-8 mx-auto flex justify-center items-center">
           <CalendarEventDisplay
             id={event?.id}
+            venueId={event.venueId}
             image={event?.image}
             imagePublicId={event?.imagePublicId}
             date={
