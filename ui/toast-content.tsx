@@ -26,9 +26,14 @@ export default function ToastContent({
       />
 
       <div className="mt-6 flex flex-col items-center text-center text-shadow-black-background-black rounded-2xl">
-        <p>
-          {message ||
-            "subscribe to notifications to stay up to date with the latest from po mia!"}
+         <p>
+          {message || (
+            <>
+              Subscribe to notifications to stay up to date with the latest from
+              <br />
+              <span className="font-indie-flower">po mia</span>.
+            </>
+          )}
         </p>
         <div className="my-2 flex flex-col justify-center items-center">
           {component || (

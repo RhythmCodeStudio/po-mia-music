@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useCallback,useEffect, useRef } from "react";
 import { ToastContainer, toast, Slide } from "react-toastify";
 import ToastContent from "./toast-content";
 import { usePushNotification } from "../context/push-notification-context-provider";
 import { useDismissedToasts } from "../context/dismissed-toasts-context-provider";
+import { useInstallContext } from "@/context/install-context-provider";
 
 interface ToasterProps {
   toastId: string;
@@ -11,7 +12,12 @@ interface ToasterProps {
   component?: React.ReactNode;
 }
 
-const toastMessage = (toastId: string, message?: string, component?: React.ReactNode, onDismiss?: () => void) => {
+const toastMessage = (
+  toastId: string,
+  message?: string,
+  component?: React.ReactNode,
+  onDismiss?: () => void,
+) => {
   toast(<ToastContent message={message} component={component} />, {
     toastId: toastId,
     position: "bottom-center",
@@ -48,33 +54,70 @@ const toastMessage = (toastId: string, message?: string, component?: React.React
 export default function Toaster({ toastId, message, component }: ToasterProps) {
   const { isSubscribed } = usePushNotification();
   const { dismissedToasts, addDismissedToast } = useDismissedToasts();
+  const { canInstall } = useInstallContext();
+
   const shownRef = useRef(false);
+  const interactedRef = useRef(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const maybeShowToast = useCallback(() => {
+    if (shownRef.current) return;
+    if (!interactedRef.current) return;
+    if (isSubscribed !== false) return;
+    if (!canInstall) return;
+    if (dismissedToasts.has(toastId)) return;
+
+    shownRef.current = true;
+    timeoutRef.current = setTimeout(() => {
+      toastMessage(toastId, message, component, () =>
+        addDismissedToast(toastId),
+      );
+    }, 1500);
+  }, [
+    isSubscribed,
+    canInstall,
+    dismissedToasts,
+    toastId,
+    message,
+    component,
+    addDismissedToast,
+  ]);
 
   useEffect(() => {
     if (isSubscribed !== false) return;
 
-    const handler = () => {
-      if (shownRef.current) return;
+    const onFirstInteraction = () => {
+      if (interactedRef.current) return;
+      interactedRef.current = true;
+      maybeShowToast();
 
-      // Check if already dismissed THIS SESSION
-      if (dismissedToasts.has(toastId)) {
-        return;
-      }
-
-      shownRef.current = true;
-      timeoutRef.current = setTimeout(() => {
-        if (isSubscribed === false) {
-          toastMessage(toastId, message, component, () =>
-            addDismissedToast(toastId),
-          );
-        }
-      }, 1500);
+      // Remove all listeners after first trigger
+      window.removeEventListener("pointerdown", onFirstInteraction);
+      window.removeEventListener("wheel", onFirstInteraction);
+      window.removeEventListener("touchstart", onFirstInteraction);
+      window.removeEventListener("keydown", onFirstInteraction);
     };
 
-    window.addEventListener("pointerdown", handler, { once: true });
-    return () => window.removeEventListener("pointerdown", handler);
-  }, [isSubscribed, message, component, toastId, dismissedToasts, addDismissedToast]);
+    window.addEventListener("pointerdown", onFirstInteraction, {
+      passive: true,
+    });
+    window.addEventListener("wheel", onFirstInteraction, { passive: true });
+    window.addEventListener("touchstart", onFirstInteraction, {
+      passive: true,
+    });
+    window.addEventListener("keydown", onFirstInteraction);
+
+    return () => {
+      window.removeEventListener("pointerdown", onFirstInteraction);
+      window.removeEventListener("wheel", onFirstInteraction);
+      window.removeEventListener("touchstart", onFirstInteraction);
+      window.removeEventListener("keydown", onFirstInteraction);
+    };
+  }, [isSubscribed, maybeShowToast]);
+
+  useEffect(() => {
+    maybeShowToast();
+  }, [maybeShowToast]);
 
   useEffect(() => {
     if (isSubscribed && timeoutRef.current) {
