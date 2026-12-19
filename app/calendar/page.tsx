@@ -7,7 +7,8 @@ import Toaster from "../../ui/toaster";
 // import InstallAppButton from "../../ui/install-app-button";
 import FadeInOnScroll from "../../ui/fade-in-on-scroll";
 // import data
-import { getCalendarEvents } from "../../actions/actions";
+import { getCalendarEvents, getVenues } from "../../actions/actions";
+
 // const calendarPageOgImgUrl = "https://www.pomiamusic.com/images/open-graph/calendar-og.png";
 
 export const metadata = {
@@ -54,6 +55,7 @@ export const metadata = {
 
 export default async function Calendar() {
   const events = await getCalendarEvents();
+  const venues = await getVenues();
   // console.log("events:", events);
   // upComingEvents should listed the events in the order of soonest to latest
   const eventsInOrder = events.sort((a, b) => {
@@ -86,6 +88,7 @@ export default async function Calendar() {
           <CalendarClientContainer
             upComingEvents={upComingEvents}
             pastEvents={pastEvents}
+            venues={venues}
           />
         </div>
       </FadeInOnScroll>
