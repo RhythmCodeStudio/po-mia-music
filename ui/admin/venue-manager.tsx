@@ -1,7 +1,7 @@
 "use client";
 // import from next
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 // import definitions
 import type { Venue } from "@/defintions/definitions";
 // import actions
@@ -31,11 +31,25 @@ export default function VenueManager({ venues }: VenueManagerProps) {
     [...venues].sort((a, b) => a.name.localeCompare(b.name)),
   );
 
-  const handleAddModeToggle = () => setVenueFormModalOpen(!venueFormModalOpen);
+  // const handleAddModeToggle = () => setVenueFormModalOpen(!venueFormModalOpen);
 
   const handleDeleteVenue = (venueId: string) => {
     deleteVenue(venueId);
   };
+
+  useEffect(() => {
+  if (!venueFormModalOpen) return;
+
+  const bodyOverflow = document.body.style.overflow;
+  const htmlOverflow = document.documentElement.style.overflow;
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
+
+  return () => {
+    document.body.style.overflow = bodyOverflow;
+    document.documentElement.style.overflow = htmlOverflow;
+  };
+}, [venueFormModalOpen]);
 
   return (
     <section>
@@ -133,7 +147,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
               }}
               ariaLabel="close"
               icon={<MdClose size={20} />}
-              className="absolute top-4 right-4"
+              className="absolute top-4 right-4 icon-shadow"
             />
             <VenueForm
               mode={formMode}

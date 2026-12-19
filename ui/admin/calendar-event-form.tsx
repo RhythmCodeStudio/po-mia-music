@@ -1,6 +1,7 @@
 "use client";
 // import from react
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 // import from next
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -21,8 +22,6 @@ import Button from "../button";
 import Heading from "../heading";
 // import from utils
 import { getDayOfWeek } from "@/utils/utils";
-// import from headless ui
-import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 // import from react icons
 import { MdClose } from "react-icons/md";
 
@@ -93,6 +92,19 @@ export default function CalendarEventForm({
     ),
   ];
 
+  useEffect(() => {
+    if (!venueFormOpen) return;
+
+    const bodyOverflow = document.body.style.overflow;
+    const htmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = bodyOverflow;
+      document.documentElement.style.overflow = htmlOverflow;
+    };
+  }, [venueFormOpen]);
   // update state if initial props change (for editing different events) ---
   useEffect(() => {
     setDate(initialDate || "");
@@ -136,24 +148,12 @@ export default function CalendarEventForm({
     return newErrors;
   };
 
-  // const handleRemoveImage = async () => {
-  //   try {
-  //     await removeCalendarEventImage(eventId, imagePublicId);
-  //     setImage("");
-  //     setImagePublicId("");
-  //   } catch (error) {
-  //     console.error("Image removal failed:", error);
-  //     setImageUploadError("Could not remove the image. Please try again.");
-  //   }
-  // };
-
   const handleCancel = async () => {
     if (image && image !== initialImage) {
       if (!imagePublicId) {
         alert("Cannot remove the uploaded image: its public ID is missing.");
         return;
       }
-
       try {
         const result = await removeCalendarEventImage(imagePublicId, image);
         // console.log("Image cleanup result:", result);
@@ -170,12 +170,10 @@ export default function CalendarEventForm({
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
-
     if (Object.keys(validationErrors).length > 0) {
       // Optionally, scroll to first error or focus
       return;
     }
-
     if (!venue) {
       setErrors({ ...validationErrors, venue: "Select a venue" });
       return;
@@ -456,19 +454,15 @@ export default function CalendarEventForm({
           />
         </div>
       </form>
-      {venueFormOpen && (
-        <Dialog
-          open={venueFormOpen}
-          onClose={() => setVenueFormOpen(false)}
-          className="relative z-60">
-          <div className="fixed inset-0 flex items-center justify-center bg-black/60 px-8 md:px-0">
-            <DialogPanel className="rainbow-gradient rounded-2xl shadow-2xl p-6 max-w-4xl w-full relative max-h-[90vh] overflow-y-auto overscroll-contain">
-              <DialogTitle className="sr-only">Add a venue</DialogTitle>
+      {venueFormOpen &&
+        createPortal(
+          <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 px-8 md:px-0">
+            <div className="rainbow-gradient rounded-2xl shadow-2xl p-6 max-w-4xl w-full relative max-h-[90vh] overflow-y-auto overscroll-contain">
               <Button
                 onClick={() => setVenueFormOpen(false)}
                 ariaLabel="close"
                 icon={<MdClose size={20} />}
-                className="absolute top-4 right-4 icon-shadow"
+                className="absolute top-4 right-4 z-10 icon-shadow"
               />
               <VenueForm
                 mode="create"
@@ -485,10 +479,10 @@ export default function CalendarEventForm({
                 }}
                 onClose={() => setVenueFormOpen(false)}
               />
-            </DialogPanel>
-          </div>
-        </Dialog>
-      )}
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
