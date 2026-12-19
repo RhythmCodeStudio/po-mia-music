@@ -102,7 +102,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
           label="Add Venue"
         />
       </div>
-      <div className="p-2 -mt-4">
+      <div className="p-2 -mt-4 max-w-xl mx-auto">
         {venues.length === 0 && (
           <p className="mt-6 text-center">
             No venues available. Please add a venue.
@@ -134,7 +134,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
         {venuesAlphabetical.map((venue) => (
           <div
             key={venue.id}
-            className="border mt-4 p-2 m-2 text-sm grid grid-cols-2 rounded">
+            className="border mt-4 p-2 m-2 text-sm  rounded relative">
             <div className="p-1">
               <Heading headingLevel={5} className="text-lg" text={venue.name} />
               <p>{venue.streetAddress}</p>
@@ -144,7 +144,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
               <VenueLink link={venue.link} />
             </div>
 
-            <div className="flex justify-end self-end gap-2 p-1">
+            <div className="flex justify-end self-end gap-2 p-1 absolute bottom-2 right-2">
               <Button
                 onClick={() => {
                   setFormMode("update");
