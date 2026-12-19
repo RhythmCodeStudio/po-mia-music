@@ -20,7 +20,7 @@ interface VenueFormProps {
   initialCity: string;
   initialState: string;
   initialZip: string;
-  initialWebsite?: string;
+  initialLink?: string;
   onClose: () => void;
   onCreated?: (venue: Venue) => void;
 }
@@ -33,7 +33,7 @@ export default function VenueForm({
   initialCity,
   initialState,
   initialZip,
-  initialWebsite,
+  initialLink,
   onClose,
   onCreated,
 }: VenueFormProps) {
@@ -45,12 +45,12 @@ export default function VenueForm({
   const [city, setCity] = useState(initialCity || "");
   const [state, setState] = useState(initialState || "");
   const [zip, setZip] = useState(initialZip || "");
-  const [website, setWebsite] = useState(initialWebsite || "");
+  const [link, setLink] = useState(initialLink || "");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
   useEffect(() => {
     setErrors({});
-  }, [name, streetAddress, city, state, zip, website]);
+  }, [name, streetAddress, city, state, zip, link]);
 
   useEffect(() => {
     setName(initialName || "");
@@ -58,14 +58,14 @@ export default function VenueForm({
     setCity(initialCity || "");
     setState(initialState || "");
     setZip(initialZip || "");
-    setWebsite(initialWebsite || "");
+    setLink(initialLink || "");
   }, [
     initialName,
     initialStreetAddress,
     initialCity,
     initialState,
     initialZip,
-    initialWebsite,
+    initialLink,
   ]);
 
   const validate = () => {
@@ -108,7 +108,7 @@ export default function VenueForm({
           city,
           state,
           zip,
-          website: website || undefined,
+          link: link || undefined,
         });
         onCreated?.(createdVenue);
       } else if (mode === "update") {
@@ -119,7 +119,7 @@ export default function VenueForm({
           city,
           state,
           zip,
-          website: website || undefined,
+          link: link || undefined,
         });
       }
       onClose();
@@ -194,12 +194,12 @@ export default function VenueForm({
         inputType="input"
         type="text"
         placeholder=""
-        value={website}
+        value={link}
         required={false}
         autoComplete="off"
-        errorMessage={errors.website || ""}
-        handleChange={(e) => handleChange(e, setWebsite)}
-        setStateVariable={setWebsite}
+        errorMessage={errors.link || ""}
+        handleChange={(e) => handleChange(e, setLink)}
+        setStateVariable={setLink}
       />
       <div className="flex justify-center gap-6">
         <Button

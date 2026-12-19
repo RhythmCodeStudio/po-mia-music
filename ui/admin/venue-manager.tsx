@@ -23,6 +23,40 @@ interface VenueManagerProps {
   venues: Venue[];
 }
 
+function VenueLink({ link }: { link?: string }) {
+  if (!link) return null;
+
+  let url: URL;
+  try {
+    url = new URL(link);
+  } catch {
+    return <p>Invalid venue link</p>;
+  }
+
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    return <p>Invalid venue link</p>;
+  }
+
+  const host = url.hostname.toLowerCase();
+  const isDomain = (domain: string) =>
+    host === domain || host.endsWith(`.${domain}`);
+
+  let label = "website";
+  if (isDomain("instagram.com")) label = "instagram";
+  else if (isDomain("facebook.com") || isDomain("fb.com")) label = "facebook";
+  else if (isDomain("tiktok.com")) label = "tiktok";
+  else if (isDomain("youtube.com") || isDomain("youtu.be")) label = "youtube";
+  else if (isDomain("x.com") || isDomain("twitter.com")) label = "x";
+
+  return (
+    <p>
+      <a href={link} target="_blank" rel="noopener noreferrer" className="underline">
+        {label}
+      </a>
+    </p>
+  );
+}
+
 export default function VenueManager({ venues }: VenueManagerProps) {
   const [venueFormModalOpen, setVenueFormModalOpen] = useState(false);
   const [formMode, setFormMode] = useState<"create" | "update">("create");
@@ -107,15 +141,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
               <p>
                 {venue.city}, {venue.state} {venue.zip}
               </p>
-              <p>
-                <a
-                  href={venue.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline">
-                  website
-                </a>
-              </p>
+              <VenueLink link={venue.link} />
             </div>
 
             <div className="flex justify-end self-end gap-2 p-1">
@@ -157,7 +183,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
               initialCity={selectedVenue?.city ?? ""}
               initialState={selectedVenue?.state ?? ""}
               initialZip={selectedVenue?.zip ?? ""}
-              initialWebsite={selectedVenue?.website ?? ""}
+              initialLink={selectedVenue?.link ?? ""}
               onClose={() => {
                 setVenueFormModalOpen(false);
                 setSelectedVenue(null);

@@ -199,7 +199,7 @@ export async function deleteCalendarEvent(id: string) {
 // venue management
 
 type VenueInput = Omit<Venue, "id" | "createdAt" | "updatedAt">;
-type VenueRow = Omit<Venue, "website"> & { website: string | null };
+type VenueRow = Omit<Venue, "link"> & { link: string | null };
 
 export async function createVenue(venue: VenueInput) {
   const id = uuidv4();
@@ -207,7 +207,7 @@ export async function createVenue(venue: VenueInput) {
 
   await sql`
     INSERT INTO venues (
-      id, name, street_address, city, state, zip, website, created_at, updated_at
+      id, name, street_address, city, state, zip, link, created_at, updated_at
     ) VALUES (
       ${id},
       ${venue.name},
@@ -215,7 +215,7 @@ export async function createVenue(venue: VenueInput) {
       ${venue.city},
       ${venue.state},
       ${venue.zip},
-      ${venue.website ?? null},
+      ${venue.link ?? null},
       ${createdAt},
       ${createdAt}
     )
@@ -232,7 +232,7 @@ export async function getVenueById(id: string) {
       city,
       state,
       zip,
-      website,
+      link AS "link",
       created_at AS "createdAt",
       updated_at AS "updatedAt"
     FROM venues
@@ -240,7 +240,7 @@ export async function getVenueById(id: string) {
   `;
 
   const venue = venues[0] as VenueRow | undefined;
-  return venue ? { ...venue, website: venue.website ?? undefined } : undefined;
+  return venue ? { ...venue, link: venue.link ?? undefined } : undefined;
 }
 
 export async function getVenues() {
@@ -252,7 +252,7 @@ export async function getVenues() {
       city,
       state,
       zip,
-      website,
+      link,
       created_at AS "createdAt",
       updated_at AS "updatedAt"
     FROM venues
@@ -260,7 +260,7 @@ export async function getVenues() {
 
   return (venues as VenueRow[]).map((venue) => ({
     ...venue,
-    website: venue.website ?? undefined,
+    link: venue.link ?? undefined,
   }));
 }
 
@@ -273,7 +273,7 @@ export async function updateVenue(venue: VenueInput & Pick<Venue, "id">) {
       city = ${venue.city},
       state = ${venue.state},
       zip = ${venue.zip},
-      website = ${venue.website ?? null},
+      link = ${venue.link ?? null},
       updated_at = ${new Date()}
     WHERE id = ${venue.id}
   `;

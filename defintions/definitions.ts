@@ -40,7 +40,7 @@ export type Venue = {
   city: string;
   state: string;
   zip: string;
-  website?: string;
+  link?: string;
   createdAt: Date;
   updatedAt: Date;
 };

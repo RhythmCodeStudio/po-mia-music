@@ -8,7 +8,7 @@ export const venues: Venue[] = [
     city: "St. Louis",
     state: "MO",
     zip: "63118",
-    website: "https://www.thevenicecafe.com/",
+    link: "https://www.thevenicecafe.com/",
     createdAt: new Date(),
     updatedAt: new Date(),
   },
@@ -19,7 +19,18 @@ export const venues: Venue[] = [
     city: "St. Louis",
     state: "MO",
     zip: "63118",
-    website: "https://www.offbroadwaystl.com/",
+    link: "https://www.offbroadwaystl.com/",
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    id: "3",
+    name: "",
+    streetAddress: "",
+    city: "St. Louis",
+    state: "MO",
+    zip: "",
+    link: "",
     createdAt: new Date(),
     updatedAt: new Date()
   }
