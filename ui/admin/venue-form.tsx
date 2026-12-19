@@ -9,6 +9,7 @@ import type { Venue } from "@/defintions/definitions";
 import { createVenue, updateVenue } from "@/actions/actions";
 // import components
 import Button from "@/ui/button";
+import Checkbox from "@/ui/checkbox";
 import FormInput from "@/ui/form-input";
 import StateAutoComplete from "@/ui/state-auto-complete";
 
@@ -16,6 +17,7 @@ interface VenueFormProps {
   mode: "create" | "update";
   venueId: string;
   initialName: string;
+  initialIsPrivate?: boolean;
   initialStreetAddress: string;
   initialCity: string;
   initialState: string;
@@ -34,11 +36,13 @@ export default function VenueForm({
   initialState,
   initialZip,
   initialLink,
+  initialIsPrivate,
   onClose,
   onCreated,
 }: VenueFormProps) {
   const router = useRouter();
   const [name, setName] = useState(initialName || "");
+  const [isPrivate, setIsPrivate] = useState(initialIsPrivate || false);
   const [streetAddress, setStreetAddress] = useState(
     initialStreetAddress || "",
   );
@@ -50,10 +54,11 @@ export default function VenueForm({
 
   useEffect(() => {
     setErrors({});
-  }, [name, streetAddress, city, state, zip, link]);
+  }, [name, isPrivate, streetAddress, city, state, zip, link]);
 
   useEffect(() => {
     setName(initialName || "");
+    setIsPrivate(initialIsPrivate || false);
     setStreetAddress(initialStreetAddress || "");
     setCity(initialCity || "");
     setState(initialState || "");
@@ -61,6 +66,7 @@ export default function VenueForm({
     setLink(initialLink || "");
   }, [
     initialName,
+    initialIsPrivate,
     initialStreetAddress,
     initialCity,
     initialState,
@@ -70,11 +76,14 @@ export default function VenueForm({
 
   const validate = () => {
     const newErrors: { [key: string]: string } = {};
+
     if (!name) newErrors.name = "Name is required";
-    if (!streetAddress) newErrors.streetAddress = "Street address is required";
+    if (!isPrivate && !streetAddress.trim())
+      newErrors.streetAddress = "Street address is required";
     if (!city) newErrors.city = "City is required";
     if (!state) newErrors.state = "State is required";
-    if (!zip) newErrors.zip = "Zip code is required";
+    if (!isPrivate && !zip.trim()) newErrors.zip = "Zip code is required";
+
     return newErrors;
   };
 
@@ -104,6 +113,7 @@ export default function VenueForm({
       if (mode === "create") {
         const createdVenue = await createVenue({
           name,
+          isPrivate,
           streetAddress,
           city,
           state,
@@ -115,6 +125,7 @@ export default function VenueForm({
         await updateVenue({
           id: venueId,
           name,
+          isPrivate,
           streetAddress,
           city,
           state,
@@ -132,7 +143,7 @@ export default function VenueForm({
   return (
     <form onSubmit={handleVenueFormSubmit}>
       <FormInput
-        label="Name"
+        label="name"
         name="name"
         inputType="input"
         type="text"
@@ -144,21 +155,29 @@ export default function VenueForm({
         handleChange={(e) => handleChange(e, setName)}
         setStateVariable={setName}
       />
+      <Checkbox
+        label="private venue"
+        name="isPrivate"
+        checked={isPrivate}
+        onChange={(e) => setIsPrivate(e.target.checked)}
+        idPrefix="venue"
+      />
       <FormInput
-        label="Street Address"
+        label="street address"
         name="streetAddress"
         inputType="input"
         type="text"
         placeholder=""
+        disabled={isPrivate}
         value={streetAddress}
-        required={true}
+        required={!isPrivate}
         autoComplete="off"
         errorMessage={errors.streetAddress || ""}
         handleChange={(e) => handleChange(e, setStreetAddress)}
         setStateVariable={setStreetAddress}
       />
       <FormInput
-        label="City"
+        label="city"
         name="city"
         inputType="input"
         type="text"
@@ -176,13 +195,14 @@ export default function VenueForm({
         onChange={(value) => setState(value)}
       />
       <FormInput
-        label="Zip"
+        label="zip"
         name="zip"
         inputType="input"
         type="text"
         placeholder=""
+        disabled={isPrivate}
         value={zip}
-        required={true}
+        required={!isPrivate}
         autoComplete="off"
         errorMessage={errors.zip || ""}
         handleChange={(e) => handleChange(e, setZip)}

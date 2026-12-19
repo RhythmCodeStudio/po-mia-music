@@ -74,6 +74,7 @@ export default function CalendarClientContainer({
                 id={String(event.id)}
                 key={event.id}
                 venueId={event.venueId}
+                isPrivateVenue={event.isPrivate}
                 image={event.image}
                 imagePublicId={event.imagePublicId}
                 // title={event.title}
@@ -115,6 +116,7 @@ export default function CalendarClientContainer({
                 id={String(event.id)}
                 key={event.id}
                 venueId={event.venueId}
+                isPrivateVenue={event.isPrivate}
                 image={event.image}
                 imagePublicId={event.imagePublicId}
                 date={

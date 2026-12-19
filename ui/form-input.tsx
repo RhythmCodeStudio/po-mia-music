@@ -4,6 +4,7 @@ interface FormInputProps {
   name: string;
   type: string;
   placeholder: string;
+  disabled?: boolean;
   value: any;
   required: boolean;
   autoComplete: string;
@@ -26,6 +27,7 @@ export default function FormInput({
   required,
   autoComplete,
   errorMessage,
+  disabled = false,
   idPrefix = "",
   handleChange,
   setStateVariable,
@@ -48,15 +50,17 @@ export default function FormInput({
           maxLength={1000}
           onChange={(e) => handleChange(e, setStateVariable)}
           value={value}
-          required
+          required={required}
           name={name}
           placeholder={placeholder}
+          disabled={disabled}
           id={uniqueInputId}
-          className="shadow-md shadow-black border-2 border-border-default p-2 w-full text-black placeholder-neutral-800 rounded-3xl bg-neutral-100 tracking-wide h-80 resize-none caret-[#ff7f00]"
+          className="shadow-md shadow-black border-2 border-border-default p-2 w-full text-black placeholder-neutral-800 rounded-3xl bg-neutral-100 tracking-wide h-80 resize-none caret-[#ff7f00] disabled:bg-gray-400 disabled:text-gray-700 disabled:cursor-not-allowed"
         />
       ) : (
         <input
-          className="shadow-md shadow-black border-2 border-border-default p-2 w-full text-black placeholder-neutral-800 rounded-3xl bg-neutral-100 tracking-wide h-10 caret-[#ff7f00]"
+          className="shadow-md shadow-black border-2 border-border-default p-2 w-full text-black placeholder-neutral-800 rounded-3xl bg-neutral-100 tracking-wide h-10 caret-[#ff7f00] disabled:bg-gray-400 disabled:text-gray-700 disabled:cursor-not-allowed"
+          disabled={disabled}
           type={type}
           id={uniqueInputId}
           name={name}

@@ -104,6 +104,7 @@ export async function getCalendarEventById(id: string) {
       e.cost,
       e.venue_id AS "venueId",
       v.name AS "venueName",
+      v.is_private AS "isPrivate",
       v.street_address AS "venueStreetAddress",
       v.city AS "venueCity",
       v.state AS "venueState",
@@ -134,6 +135,7 @@ export async function getCalendarEvents() {
       e.cost,
       e.venue_id AS "venueId",
       v.name AS "venueName",
+      v.is_private AS "isPrivate",
       v.street_address AS "venueStreetAddress",
       v.city AS "venueCity",
       v.state AS "venueState",
@@ -207,10 +209,11 @@ export async function createVenue(venue: VenueInput) {
 
   await sql`
     INSERT INTO venues (
-      id, name, street_address, city, state, zip, link, created_at, updated_at
+      id, name, is_private,street_address, city, state, zip, link, created_at, updated_at
     ) VALUES (
       ${id},
       ${venue.name},
+      ${venue.isPrivate},
       ${venue.streetAddress},
       ${venue.city},
       ${venue.state},
@@ -228,6 +231,7 @@ export async function getVenueById(id: string) {
     SELECT
       id,
       name,
+      is_private AS "isPrivate",
       street_address AS "streetAddress",
       city,
       state,
@@ -248,6 +252,7 @@ export async function getVenues() {
     SELECT
       id,
       name,
+      is_private AS "isPrivate",
       street_address AS "streetAddress",
       city,
       state,
@@ -269,6 +274,7 @@ export async function updateVenue(venue: VenueInput & Pick<Venue, "id">) {
     UPDATE venues
     SET
       name = ${venue.name},
+      is_private = ${venue.isPrivate},
       street_address = ${venue.streetAddress},
       city = ${venue.city},
       state = ${venue.state},

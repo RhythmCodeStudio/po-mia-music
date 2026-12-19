@@ -179,6 +179,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
               mode={formMode}
               venueId={selectedVenue?.id ?? ""}
               initialName={selectedVenue?.name ?? ""}
+              initialIsPrivate={selectedVenue?.isPrivate ?? false}
               initialStreetAddress={selectedVenue?.streetAddress ?? ""}
               initialCity={selectedVenue?.city ?? ""}
               initialState={selectedVenue?.state ?? ""}
