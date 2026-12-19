@@ -50,7 +50,11 @@ function VenueLink({ link }: { link?: string }) {
 
   return (
     <p>
-      <a href={link} target="_blank" rel="noopener noreferrer" className="underline">
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline">
         {label}
       </a>
     </p>
@@ -61,9 +65,13 @@ export default function VenueManager({ venues }: VenueManagerProps) {
   const [venueFormModalOpen, setVenueFormModalOpen] = useState(false);
   const [formMode, setFormMode] = useState<"create" | "update">("create");
   const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
-  const [venuesAlphabetical, setVenuesAlphabetical] = useState(
-    [...venues].sort((a, b) => a.name.localeCompare(b.name)),
-  );
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const venuesAlphabetical = venues
+    .filter((venue) =>
+      venue.name.toLowerCase().includes(searchTerm.toLowerCase()),
+    )
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   // const handleAddModeToggle = () => setVenueFormModalOpen(!venueFormModalOpen);
 
@@ -72,18 +80,18 @@ export default function VenueManager({ venues }: VenueManagerProps) {
   };
 
   useEffect(() => {
-  if (!venueFormModalOpen) return;
+    if (!venueFormModalOpen) return;
 
-  const bodyOverflow = document.body.style.overflow;
-  const htmlOverflow = document.documentElement.style.overflow;
-  document.body.style.overflow = "hidden";
-  document.documentElement.style.overflow = "hidden";
+    const bodyOverflow = document.body.style.overflow;
+    const htmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
-  return () => {
-    document.body.style.overflow = bodyOverflow;
-    document.documentElement.style.overflow = htmlOverflow;
-  };
-}, [venueFormModalOpen]);
+    return () => {
+      document.body.style.overflow = bodyOverflow;
+      document.documentElement.style.overflow = htmlOverflow;
+    };
+  }, [venueFormModalOpen]);
 
   return (
     <section>
@@ -119,16 +127,8 @@ export default function VenueManager({ venues }: VenueManagerProps) {
             type="text"
             placeholder="Search venues..."
             className="w-full p-2 pl-9 border rounded"
-            onChange={(e) => {
-              const searchTerm = e.target.value.toLowerCase();
-              const filteredVenues = venues.filter((venue) =>
-                venue.name.toLowerCase().includes(searchTerm),
-              );
-              setSelectedVenue(null);
-              setVenueFormModalOpen(false);
-              setFormMode("create");
-              setVenuesAlphabetical(filteredVenues);
-            }}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
         {venuesAlphabetical.map((venue) => (
@@ -189,6 +189,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
                 setVenueFormModalOpen(false);
                 setSelectedVenue(null);
               }}
+              onCreated={() => setSearchTerm("")}
             />
           </div>
         </div>
