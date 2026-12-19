@@ -23,6 +23,8 @@ import Heading from "../heading";
 import { getDayOfWeek } from "@/utils/utils";
 // import from headless ui
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+// import from react icons
+import { MdClose } from "react-icons/md";
 
 interface CalendarEventFormProps {
   venues: Venue[];
@@ -459,11 +461,15 @@ export default function CalendarEventForm({
           open={venueFormOpen}
           onClose={() => setVenueFormOpen(false)}
           className="relative z-60">
-          <div className="fixed inset-0 flex items-center justify-center bg-black/60 px-8">
-            <DialogPanel className="rainbow-gradient rounded-2xl p-6 max-w-4xl w-full max-h-[90vh] overflow-y-auto overscroll-contain">
-              <DialogTitle className="text-center text-2xl">
-                Add a venue
-              </DialogTitle>
+          <div className="fixed inset-0 flex items-center justify-center bg-black/60 px-8 md:px-0">
+            <DialogPanel className="rainbow-gradient rounded-2xl shadow-2xl p-6 max-w-4xl w-full relative max-h-[90vh] overflow-y-auto overscroll-contain">
+              <DialogTitle className="sr-only">Add a venue</DialogTitle>
+              <Button
+                onClick={() => setVenueFormOpen(false)}
+                ariaLabel="close"
+                icon={<MdClose size={20} />}
+                className="absolute top-4 right-4 icon-shadow"
+              />
               <VenueForm
                 mode="create"
                 venueId=""

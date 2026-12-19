@@ -50,7 +50,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
             setFormMode("create");
             setVenueFormModalOpen(true);
           }}
-          ariaLabel="add"
+          // ariaLabel="add"
           label="Add Venue"
         />
       </div>
@@ -111,11 +111,11 @@ export default function VenueManager({ venues }: VenueManagerProps) {
                   setSelectedVenue(venue);
                   setVenueFormModalOpen(true);
                 }}
-                ariaLabel="edit"
+                ariaLabel={`edit ${venue.name}`}
                 icon={<MdEdit size={20} />}
               />
               <Button
-                ariaLabel="delete"
+                ariaLabel={`delete ${venue.name}`}
                 icon={<MdDelete size={20} />}
                 onClick={() => handleDeleteVenue(venue.id)}
               />
