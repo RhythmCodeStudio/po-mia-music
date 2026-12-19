@@ -1,6 +1,8 @@
 "use client";
 // import from react
 import { useEffect, useState } from "react";
+// import from next
+import { useRouter } from "next/navigation";
 // import types
 import type { Venue } from "@/defintions/definitions";
 // import actions
@@ -8,6 +10,7 @@ import { createVenue, updateVenue } from "@/actions/actions";
 // import components
 import Button from "@/ui/button";
 import FormInput from "@/ui/form-input";
+import StateAutoComplete from "@/ui/state-auto-complete";
 
 interface VenueFormProps {
   mode: "create" | "update";
@@ -19,6 +22,7 @@ interface VenueFormProps {
   initialZip: string;
   initialWebsite?: string;
   onClose: () => void;
+  onCreated?: (venue: Venue) => void;
 }
 
 export default function VenueForm({
@@ -31,7 +35,9 @@ export default function VenueForm({
   initialZip,
   initialWebsite,
   onClose,
+  onCreated,
 }: VenueFormProps) {
+  const router = useRouter();
   const [name, setName] = useState(initialName || "");
   const [streetAddress, setStreetAddress] = useState(
     initialStreetAddress || "",
@@ -84,7 +90,9 @@ export default function VenueForm({
     onClose();
   };
 
-  const handleVenueFormSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleVenueFormSubmit = async (
+    e: React.SubmitEvent<HTMLFormElement>,
+  ) => {
     e.preventDefault();
     const newErrors = validate();
     if (Object.keys(newErrors).length > 0) {
@@ -94,7 +102,7 @@ export default function VenueForm({
     // Submit form logic here
     try {
       if (mode === "create") {
-        await createVenue({
+        const createdVenue = await createVenue({
           name,
           streetAddress,
           city,
@@ -102,6 +110,7 @@ export default function VenueForm({
           zip,
           website: website || undefined,
         });
+        onCreated?.(createdVenue);
       } else if (mode === "update") {
         await updateVenue({
           id: venueId,
@@ -114,6 +123,7 @@ export default function VenueForm({
         });
       }
       onClose();
+      router.refresh();
     } catch (error) {
       console.error(error);
     }
@@ -160,18 +170,10 @@ export default function VenueForm({
         handleChange={(e) => handleChange(e, setCity)}
         setStateVariable={setCity}
       />
-      <FormInput
-        label="State"
-        name="state"
-        inputType="input"
-        type="text"
-        placeholder=""
+      <StateAutoComplete
         value={state}
-        required={true}
-        autoComplete="off"
         errorMessage={errors.state || ""}
-        handleChange={(e) => handleChange(e, setState)}
-        setStateVariable={setState}
+        onChange={(value) => setState(value)}
       />
       <FormInput
         label="Zip"

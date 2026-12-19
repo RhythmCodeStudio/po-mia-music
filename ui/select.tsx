@@ -3,7 +3,7 @@
 import {
   Listbox,
   ListboxButton,
-  ListboxLabel,
+  Label,
   ListboxOption,
   ListboxOptions,
 } from "@headlessui/react";
@@ -14,6 +14,7 @@ interface SelectProps {
   value: string;
   options: { value: string; label: string }[];
   onChange: (value: string) => void;
+  showPlaceholderOption?: boolean
 }
 
 export default function Select({
@@ -22,23 +23,26 @@ export default function Select({
   value,
   options,
   onChange,
+  showPlaceholderOption
 }: SelectProps) {
   const selected = options.find((option) => option.value === value);
 
   return (
     <Listbox value={value} onChange={onChange}>
       <div className="relative flex flex-col w-full">
-        <ListboxLabel className="m-2 text-left text-shadow-black-background-black">
+        <Label className="m-2 text-left text-shadow-black-background-black">
           {label}
-        </ListboxLabel>
+        </Label>
         <ListboxButton className="flex items-center justify-between shadow-md shadow-black border-2 border-border-default p-2 w-full text-black rounded-3xl bg-neutral-100 tracking-wide h-10">
           {selected?.label ?? placeholder}
           <span aria-hidden="true">{"\u25BE"}</span>
         </ListboxButton>
         <ListboxOptions className="absolute top-full z-50 mt-1 max-h-60 w-full overflow-auto rounded-2xl bg-neutral-100 text-black shadow-lg">
-          <ListboxOption value="" className="cursor-pointer p-2 data-focus:bg-neutral-300">
-            {placeholder}
-          </ListboxOption>
+          {showPlaceholderOption && (
+            <ListboxOption value="" className="cursor-pointer p-2 data-focus:bg-neutral-300">
+              {placeholder}
+            </ListboxOption>
+          )}
           {options.map((option) => (
             <ListboxOption
               key={option.value}

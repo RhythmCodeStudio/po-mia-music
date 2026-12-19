@@ -12,10 +12,11 @@ import type { Venue } from "@/defintions/definitions";
 // import actions
 import { createCalendarEvent, updateCalendarEvent } from "@/actions/actions";
 // import components
+import VenueForm from "./venue-form";
 import Select from "../select";
 import FormInput from "../form-input";
 import FormPickerInput from "../form-picker-input";
-import StateAutoComplete from "../state-auto-complete";
+// import StateAutoComplete from "../state-auto-complete";
 import Button from "../button";
 import Heading from "../heading";
 // import from utils
@@ -78,7 +79,15 @@ export default function CalendarEventForm({
   const [venueLink, setVenueLink] = useState(initialVenueLink || "");
   const [moreInfoLink, setMoreInfoLink] = useState(initialMoreInfoLink || "");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
-  const [venueStateErrorMessage, setVenueStateErrorMessage] = useState("");
+  const [venueFormOpen, setVenueFormOpen] = useState(false);
+  const [createdVenues, setCreatedVenues] = useState<Venue[]>([]);
+
+  const availableVenues = [
+    ...venues,
+    ...createdVenues.filter(
+      (created) => !venues.some((v) => v.id === created.id),
+    ),
+  ];
 
   // update state if initial props change (for editing different events) ---
   useEffect(() => {
@@ -266,11 +275,23 @@ export default function CalendarEventForm({
       <form onSubmit={handleFormSubmit} className="w-full max-w-3xl mx-auto">
         <Select
           label="Venue"
-          placeholder="Select a venue"
+          placeholder="select or add a venue"
+          showPlaceholderOption={false}
           value={venue?.id ?? ""}
-          options={venues.map((venue) => ({ value: venue.id, label: venue.name + " (" + venue.city + ", " + venue.state + ")" }))}
+          options={[
+            { value: "__add_venue__", label: "add a venue" },
+            // { value: "", label: "select a venue" },
+            ...availableVenues.map((v) => ({
+              value: v.id,
+              label: `${v.name} (${v.city}, ${v.state})`,
+            })),
+          ]}
           onChange={(id) => {
-            setVenue(venues.find((venue) => venue.id === id) ?? null);
+            if (id === "__add_venue__") {
+              setVenueFormOpen(true);
+            } else {
+              setVenue(availableVenues.find((v) => v.id === id) ?? null);
+            }
           }}
         />
         {errors.venue && <p className="text-red-200 text-xs">{errors.venue}</p>}
@@ -505,6 +526,27 @@ export default function CalendarEventForm({
           />
         </div>
       </form>
+      {venueFormOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-8">
+          <div className="rainbow-gradient rounded-2xl p-6 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <VenueForm
+              mode="create"
+              venueId=""
+              initialName=""
+              initialStreetAddress=""
+              initialCity=""
+              initialState=""
+              initialZip=""
+              onCreated={(created) => {
+                setCreatedVenues((previous) => [...previous, created]);
+                setVenue(created);
+                setErrors((previous) => ({ ...previous, venue: "" }));
+              }}
+              onClose={() => setVenueFormOpen(false)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

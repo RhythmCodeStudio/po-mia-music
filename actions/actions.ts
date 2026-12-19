@@ -220,6 +220,7 @@ export async function createVenue(venue: VenueInput) {
       ${createdAt}
     )
   `;
+  return { ...venue, id, createdAt, updatedAt: createdAt };
 }
 
 export async function getVenueById(id: string) {
