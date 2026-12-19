@@ -14,7 +14,8 @@ import ScrollToTopButton from "../ui/scroll-to-top-button";
 // import styles
 import "./globals.css";
 // import context providers
-import { PushNotificationContextProvider } from "../context/push-notification-context-provider";
+import { PushNotificationContextProvider } from "@/context/push-notification-context-provider";
+import { InstallContextProvider } from "@/context/install-context-provider";
 import { DismissedToastsProvider } from "@/context/dismissed-toasts-context-provider";
 // import actions
 import { getSession } from "../actions/actions";
@@ -67,6 +68,7 @@ export default async function RootLayout({
         className={`flex flex-col min-h-screen antialiased rainbow-gradient relative ${indieFlower.variable} ${acme.variable} ${rubik.variable} ${agbalumo.variable}`}>
         <Script src="/pwa-install-listener.js" strategy="beforeInteractive" />
         <StarrySky />
+        <InstallContextProvider>
         <PushNotificationContextProvider>
           <DismissedToastsProvider>
             <Header isAuthenticated={isAuthenticated} />
@@ -81,6 +83,7 @@ export default async function RootLayout({
             <Analytics />
           </DismissedToastsProvider>
         </PushNotificationContextProvider>
+        </InstallContextProvider>
       </body>
     </html>
   );

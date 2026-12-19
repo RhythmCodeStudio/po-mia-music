@@ -30,6 +30,7 @@ interface CalendarEventDisplayProps {
   cost: string;
   venueId: string;
   venueName: string;
+  isPrivateVenue: boolean;
   venueStreetAddress: string;
   venueCity: string;
   venueState: string;
@@ -53,6 +54,7 @@ export default function CalendarEventDisplay({
   cost,
   venueId,
   venueName,
+  isPrivateVenue,
   venueStreetAddress,
   venueCity,
   venueState,
@@ -152,30 +154,32 @@ export default function CalendarEventDisplay({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline decoration-[#ff7f00]"
-                title={`Learn more about ${venueName}`}
-              >
+                title={`Learn more about ${venueName}`}>
                 {venueName.toLowerCase()}
               </a>
             ) : (
               venueName.toLowerCase()
             )}
           </p>
-          <GoogleMapsLink
-            addressLineOne={venueStreetAddress.toLowerCase()}
-            addressLineTwo={""}
-            city={venueCity.toLowerCase()}
-            state={venueState.toLowerCase()}
-            zipCode={Number(venueZip)}
-            className="text-shadow-black-background-black underline decoration-[#ffff00]"
-          />
+          {isPrivateVenue ? (
+            <p>dm for address</p>
+          ) : (
+            <GoogleMapsLink
+              addressLineOne={venueStreetAddress.toLowerCase()}
+              addressLineTwo=""
+              city={venueCity.toLowerCase()}
+              state={venueState.toLowerCase()}
+              zipCode={Number(venueZip)}
+              className="text-shadow-black-background-black underline decoration-[#ffff00]"
+            />
+          )}
           {ticketLink && (
             <a
               href={ticketLink}
               target="_blank"
               rel="noopener noreferrer"
               className="text-shadow-black-background-black underline decoration-[#00ff00]"
-              title={`Get tickets for po mia at ${venueName}`}
-            >
+              title={`Get tickets for po mia at ${venueName}`}>
               tickets
             </a>
           )}
@@ -185,8 +189,7 @@ export default function CalendarEventDisplay({
               target="_blank"
               rel="noopener noreferrer"
               className="text-shadow-black-background-black underline decoration-[#8b00ff]"
-              title={`More info about po mia at ${venueName} on ${date}`}
-            >
+              title={`More info about po mia at ${venueName} on ${date}`}>
               more info
             </a>
           )}

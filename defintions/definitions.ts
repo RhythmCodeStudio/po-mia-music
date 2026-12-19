@@ -41,6 +41,7 @@ export type Venue = {
   state: string;
   zip: string;
   link?: string;
+  isPrivate?: boolean;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -54,6 +55,7 @@ export type CalendarEvent = {
   cost?: string;
   venueId: string;
   venueName: string;
+  isPrivate: boolean;
   venueStreetAddress: string;
   venueCity: string;
   venueState: string;

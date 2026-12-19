@@ -88,6 +88,7 @@ export default async function Home() {
               <CalendarEventDisplay
                 id={nextEvent?.id}
                 venueId={nextEvent.venueId}
+                isPrivateVenue={nextEvent.isPrivate}
                 image={nextEvent?.image}
                 imagePublicId={nextEvent?.imagePublicId}
                 date={

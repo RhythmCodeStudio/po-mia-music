@@ -156,6 +156,7 @@ export default async function CalendarEventPage({
           <CalendarEventDisplay
             id={event?.id}
             venueId={event.venueId}
+            isPrivateVenue={event.isPrivate}
             image={event?.image}
             imagePublicId={event?.imagePublicId}
             date={
