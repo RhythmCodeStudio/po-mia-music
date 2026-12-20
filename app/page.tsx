@@ -3,7 +3,7 @@ import Image from "next/image";
 // import clsx
 import clsx from "clsx";
 // import components
-// import Toaster from "@/ui/toaster";
+import Toaster from "@/ui/toaster";
 import LinkButton from "@/ui/link-button";
 import AudioPlayer from "@/ui/audio-player";
 import MusicSwiperCube from "@/ui/music-swiper-cube";
@@ -150,13 +150,6 @@ export default async function Home() {
         </SlideInOnScroll>
         <FadeInOnScroll>
           <div className="w-full max-w-2xl p-8 ">
-            {/* <PhotoGallery
-              showOptions={false}
-              showPagination={false}
-              showNavigation={false}
-              showCaption={false}
-            /> */}
-
             <Image
               fetchPriority="high"
               src="/images/final-pics/free-4-all.png"
@@ -210,11 +203,11 @@ export default async function Home() {
         </FadeInOnScroll>
       </div>
       {/* <Toaster /> */}
-      {/* <Toaster
+      <Toaster
         toastId="install-app-toast"
         message="install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}
-      /> */}
+      />
     </div>
   );
 }

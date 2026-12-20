@@ -1,6 +1,6 @@
 // import components
 import PhotosClient from "@/ui/photos-client";
-
+import Toaster from "@/ui/toaster";
 
 export const metadata = {
   title: "Photos | Po Mia | St. Louis, Missouri",
@@ -23,6 +23,9 @@ export default function Photos() {
   
 
   return (
-    <PhotosClient />
+    <>
+      <PhotosClient />
+      <Toaster toastId="default" />
+    </>
   );
 }

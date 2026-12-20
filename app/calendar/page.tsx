@@ -3,7 +3,7 @@ import Image from "next/image";
 // import components
 import Heading from "../../ui/heading";
 import CalendarClientContainer from "../../ui/calendar-client-container";
-// import Toaster from "../../ui/toaster";
+import Toaster from "../../ui/toaster";
 // import InstallAppButton from "../../ui/install-app-button";
 import FadeInOnScroll from "../../ui/fade-in-on-scroll";
 // import data
@@ -107,7 +107,7 @@ export default async function Calendar() {
         message="Install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}
       /> */}
-      {/* <Toaster toastId="default" /> */}
+      <Toaster toastId="default" />
     </div>
   );
 }

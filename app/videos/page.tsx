@@ -4,14 +4,10 @@ import Image from "next/image";
 import Heading from "../../ui/heading";
 import YouTubeVideo from "../../ui/youtube-video";
 import FadeInOnScroll from "@/ui/fade-in-on-scroll";
-// import Toaster from "@/ui/toaster";
+import Toaster from "@/ui/toaster";
 import InstallAppButton from "@/ui/install-app-button";
 // import data
 import { youTubeVideos } from "@/lib/video-data";
-
-// function delayLoad(ms: number) {
-//   return new Promise((resolve) => setTimeout(resolve, ms));
-// }
 
 export const metadata = {
   title: "Videos | Po Mia | St. Louis, Missouri",
@@ -32,7 +28,6 @@ export const metadata = {
 };
 
 export default async function Videos() {
-  // await delayLoad(5000);
   return (
     <div className="flex flex-col justify-center items-center w-full">
       <Heading
@@ -64,11 +59,11 @@ export default async function Videos() {
           />
         </div>
       </FadeInOnScroll>
-      {/* <Toaster
+      <Toaster
         toastId="install-app-toast"
         message="Install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}
-      /> */}
+      />
     </div>
   );
 }

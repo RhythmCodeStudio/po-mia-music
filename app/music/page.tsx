@@ -7,15 +7,10 @@ import Heading from "../../ui/heading";
 import IconLinkGroupClientContainer from "@/ui/icon-link-group-client-container";
 import FadeInOnScroll from "@/ui/fade-in-on-scroll";
 import HashScrollHandler from "@/ui/hash-scroll-handler";
-// import Toaster from "@/ui/toaster";
+import Toaster from "@/ui/toaster";
 import InstallAppButton from "@/ui/install-app-button";
-// import data
-// import link data
+// import music link data
 import { musicLinkData } from "@/lib/music-link-data";
-
-// function delayLoad(ms: number) {
-//   return new Promise((resolve) => setTimeout(resolve, ms));
-// }
 
 export const metadata = {
   title: "Music | Po Mia | St. Louis, Missouri",
@@ -36,7 +31,6 @@ export const metadata = {
 };
 
 export default async function Music() {
-  //  await delayLoad(5000);
   return (
     <div className="flex flex-col justify-center items-center">
       <HashScrollHandler />
@@ -69,11 +63,11 @@ export default async function Music() {
           />
         </div>
       </FadeInOnScroll>
-      {/* <Toaster
+      <Toaster
         toastId="install-app-toast"
         message="Install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}
-      /> */}
+      />
     </div>
   );
 }
