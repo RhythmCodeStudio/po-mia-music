@@ -202,12 +202,6 @@ export default async function Home() {
           </Link>
         </FadeInOnScroll>
       </div>
-      {/* <Toaster /> */}
-      <Toaster
-        toastId="install-app-toast"
-        message="install pomiamusic.com on your device for the best experience!"
-        component={<InstallAppButton />}
-      />
     </div>
   );
 }

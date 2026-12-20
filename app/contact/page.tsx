@@ -8,6 +8,7 @@ import IconLinkGroupClientContainer from "@/ui/icon-link-group-client-container"
 import FadeInOnScroll from "@/ui/fade-in-on-scroll";
 // import link data
 import { contactLinkData } from "@/lib/contact-link-data";
+import InstallAppButton from "@/ui/install-app-button";
 
 export const metadata = {
   title: "Contact | Po Mia | St. Louis, Missouri",
@@ -61,7 +62,11 @@ export default async function Contact() {
           </div>
         </FadeInOnScroll>
       </div>
-      <Toaster toastId="default" />
+      {/* <Toaster
+        toastId="install-app-toast"
+        message="Install pomiamusic.com on your device for the best experience!"
+        component={<InstallAppButton />}
+      /> */}
     </section>
   );
 }

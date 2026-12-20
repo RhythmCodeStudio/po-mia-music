@@ -63,11 +63,7 @@ export default async function Music() {
           />
         </div>
       </FadeInOnScroll>
-      <Toaster
-        toastId="install-app-toast"
-        message="Install pomiamusic.com on your device for the best experience!"
-        component={<InstallAppButton />}
-      />
+      <Toaster toastId="default" />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import Toaster from "../../ui/toaster";
 import FadeInOnScroll from "../../ui/fade-in-on-scroll";
 // import data
 import { getCalendarEvents } from "../../actions/actions";
+import InstallAppButton from "@/ui/install-app-button";
 
 // const calendarPageOgImgUrl = "https://www.pomiamusic.com/images/open-graph/calendar-og.png";
 
@@ -103,11 +104,11 @@ export default async function Calendar() {
           />
         </div>
       </FadeInOnScroll>
-      {/* <Toaster
-        message="Install pomiamusic.com on your device for the best experience!"
+      <Toaster
+        toastId="install-app-toast"
+        message="install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}
-      /> */}
-      <Toaster toastId="default" />
+      />
     </div>
   );
 }
