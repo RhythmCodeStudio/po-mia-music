@@ -38,32 +38,8 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
   return (
     <header className={`w-full p-6 pb-0`}>
       <div className="flex justify-between items-center">
-        {/* <div className="h-auto w-34 lg:hidden">
-          {isHome ? (
-            <Image
-              className="w-full h-auto"
-              src="/logos/pomia-horizontal-logo-colorful.png"
-              width={1400}
-              height={460}
-              alt="Po Mia Logo"
-              priority
-            />
-          ) : (
-            <Link href="/" className="block">
-              <Image
-                className="w-full h-auto"
-                src="/logos/pomia-horizontal-logo-colorful.png"
-                width={1400}
-                height={460}
-                alt="Po Mia Logo"
-                priority
-              />
-            </Link>
-          )}
-        </div> */}
         <div className="hidden lg:flex items-center w-full justify-end font-indie-flower tracking-widest font-semibold text-xl pt-2">
           <DesktopNav navListItems={navListItemData} isAuthenticated={isAuthenticated} />
-          {/* <PushNotificationSubscriptionManager renderedAs="icon" /> */}
         </div>
         <div className="flex lg:hidden w-full font-indie-flower tracking-widest">
           <MobileNav navListItems={navListItemData} isAuthenticated={isAuthenticated} />
@@ -83,14 +59,6 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
               className="w-full h-auto mb-12"
               loading="eager"
             />
-            {/* <div className="w-30 lg:w-36 h-auto absolute -top-18 lg:-top-20 -right-8 lg:-right-8">
-              <Image
-                src="/images/po-tiny-guitar-no-bg-png.png"
-                width={1184}
-                height={1776}
-                alt="Po sitting playing an acoustic guitar"
-              />
-            </div> */}
           </>
         ) : (
           <Link href="/" aria-label="Go to home">
@@ -116,15 +84,6 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
             </div>
           </Link>
         )}
-        {/* Guitar image */}
-        {/* <div className="w-30 lg:w-36 h-auto absolute -top-18 lg:-top-20 -right-8 lg:-right-8">
-          <Image
-            src="/images/po-tiny-guitar-no-bg-png.png"
-            width={1184}
-            height={1776}
-            alt=""
-          />
-        </div> */}
       </div>
     </header>
   );

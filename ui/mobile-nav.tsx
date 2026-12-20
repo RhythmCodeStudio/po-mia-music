@@ -124,7 +124,7 @@ export default function MobileNav({ navListItems, isAuthenticated }: MobileMenuP
                       onClick={item.onClick ? item.onClick : toggleMenu}
                     />
                   ))}
-                <MorePopover anchor="top" onAnyAction={toggleMenu} />
+                <MorePopover anchor="top" onAnyAction={toggleMenu} isListItem isAuthenticated={isAuthenticated} />
               </ul>
             </nav>
             {/* <div className="flex justify-center items-center w-full p-6 mt-4">
