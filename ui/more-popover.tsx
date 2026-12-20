@@ -133,7 +133,7 @@ export default function MorePopover({
                     if (onAnyAction) onAnyAction(); // <-- close mobile menu if provided
                   }}
                   className="rainbow-gradient p-1 rounded-full  border-2 border-border-default shadow-white shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#174054] cursor-pointer w-full max-w-xs transform transition-transform duration-200 active:scale-95 text-shadow-black-background-black text-center font-medium tracking-wider">
-                  sign up for mailing list
+                  mailing list
                 </Link>
               </div>
               {isAuthenticated && (
