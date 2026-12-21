@@ -7,22 +7,26 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import {
+  takeInstallPrompt,
+  type InstallPromptEvent,
+} from "@/utils/pwa-install";
 
 type InstallChoice = {
   outcome: "accepted" | "dismissed";
   platform: string;
 };
 
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<InstallChoice>;
-}
+// interface BeforeInstallPromptEvent extends Event {
+//   prompt: () => Promise<void>;
+//   userChoice: Promise<InstallChoice>;
+// }
 
 interface InstallContextType {
   isIOS: boolean;
   isStandalone: boolean;
   canInstall: boolean;
-  deferredPrompt: BeforeInstallPromptEvent | null;
+  deferredPrompt: InstallPromptEvent | null;
   promptInstall: () => Promise<InstallChoice | null>;
 }
 
@@ -36,7 +40,7 @@ export function InstallContextProvider({
   const [isIOS, setIsIOS] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
   const [deferredPrompt, setDeferredPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
+    useState<InstallPromptEvent | null>(null);
 
   useLayoutEffect(() => {
     const ios =
@@ -56,34 +60,31 @@ export function InstallContextProvider({
       setDeferredPrompt(null);
     };
 
-    const handleBeforeInstallPrompt = (event: Event) => {
-      // console.log("beforeinstallprompt event fired");
-      const e = event as BeforeInstallPromptEvent;
-      e.preventDefault();
-      setDeferredPrompt(e);
+    const syncPrompt = () => {
+      setDeferredPrompt(window.deferredPWAInstallPrompt);
     };
+
+    syncPrompt();
+    window.addEventListener("pwa-install-changed", syncPrompt);
 
     media.addEventListener("change", handleDisplayModeChange);
     window.addEventListener("appinstalled", handleAppInstalled);
-    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    // window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 
     return () => {
       media.removeEventListener("change", handleDisplayModeChange);
       window.removeEventListener("appinstalled", handleAppInstalled);
-      window.removeEventListener(
-        "beforeinstallprompt",
-        handleBeforeInstallPrompt,
-      );
+      window.removeEventListener("pwa-install-changed", syncPrompt);
     };
   }, []);
 
   const promptInstall = async (): Promise<InstallChoice | null> => {
-    if (!deferredPrompt) return null;
-    await deferredPrompt.prompt();
-    const choice = await deferredPrompt.userChoice;
-    setDeferredPrompt(null);
-    return choice;
-  };
+  const prompt = takeInstallPrompt();
+  if (!prompt) return null;
+
+  await prompt.prompt();
+  return prompt.userChoice;
+};
 
   const value = useMemo<InstallContextType>(
     () => ({

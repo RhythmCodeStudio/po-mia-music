@@ -105,6 +105,7 @@ export default async function Calendar() {
         </div>
       </FadeInOnScroll>
       <Toaster
+        kind="install"
         toastId="install-app-toast"
         message="install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}

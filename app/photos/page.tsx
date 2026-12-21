@@ -24,6 +24,7 @@ export default function Photos() {
     <>
       <PhotosClient />
       <Toaster
+        kind="install"
         toastId="install-app-toast"
         message="Install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}

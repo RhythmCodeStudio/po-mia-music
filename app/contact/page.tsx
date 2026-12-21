@@ -63,6 +63,7 @@ export default async function Contact() {
         </FadeInOnScroll>
       </div>
       {/* <Toaster
+        kind="install"
         toastId="install-app-toast"
         message="Install pomiamusic.com on your device for the best experience!"
         component={<InstallAppButton />}

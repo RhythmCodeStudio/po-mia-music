@@ -1,5 +1,5 @@
 "use client";
-import { useCallback,useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { ToastContainer, toast, Slide } from "react-toastify";
 import ToastContent from "./toast-content";
 import { usePushNotification } from "../context/push-notification-context-provider";
@@ -10,6 +10,7 @@ interface ToasterProps {
   toastId: string;
   message?: string;
   component?: React.ReactNode;
+  kind?: "install" | "subscription";
 }
 
 const toastMessage = (
@@ -51,10 +52,17 @@ const toastMessage = (
   });
 };
 
-export default function Toaster({ toastId, message, component }: ToasterProps) {
+export default function Toaster({
+  toastId,
+  message,
+  component,
+  kind = "subscription",
+}: ToasterProps) {
   const { isSubscribed } = usePushNotification();
   const { dismissedToasts, addDismissedToast } = useDismissedToasts();
   const { canInstall } = useInstallContext();
+
+  const eligible = kind === "install" ? canInstall : isSubscribed === false;
 
   const shownRef = useRef(false);
   const interactedRef = useRef(false);
@@ -63,12 +71,12 @@ export default function Toaster({ toastId, message, component }: ToasterProps) {
   const maybeShowToast = useCallback(() => {
     if (shownRef.current) return;
     if (!interactedRef.current) return;
-    if (isSubscribed !== false) return;
-    if (!canInstall) return;
+    if (!eligible) return;
     if (dismissedToasts.has(toastId)) return;
 
     shownRef.current = true;
     timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
       toastMessage(toastId, message, component, () =>
         addDismissedToast(toastId),
       );
@@ -84,7 +92,7 @@ export default function Toaster({ toastId, message, component }: ToasterProps) {
   ]);
 
   useEffect(() => {
-    if (isSubscribed !== false) return;
+    if (!eligible) return;
 
     const onFirstInteraction = () => {
       if (interactedRef.current) return;
@@ -113,18 +121,29 @@ export default function Toaster({ toastId, message, component }: ToasterProps) {
       window.removeEventListener("touchstart", onFirstInteraction);
       window.removeEventListener("keydown", onFirstInteraction);
     };
-  }, [isSubscribed, maybeShowToast]);
+  }, [eligible, maybeShowToast]);
 
   useEffect(() => {
     maybeShowToast();
   }, [maybeShowToast]);
 
   useEffect(() => {
-    if (isSubscribed && timeoutRef.current) {
+    if (!eligible && timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
+      shownRef.current = false;
     }
-  }, [isSubscribed]);
+  }, [eligible]);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+        shownRef.current = false;
+      }
+    };
+  }, []);
 
   return (
     <ToastContainer
