@@ -64,6 +64,14 @@ export function InstallContextProvider({
       setDeferredPrompt(window.deferredPWAInstallPrompt);
     };
 
+    const handleBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      window.deferredPWAInstallPrompt = event as InstallPromptEvent;
+      window.dispatchEvent(new Event("pwa-install-changed"));
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+
     syncPrompt();
     window.addEventListener("pwa-install-changed", syncPrompt);
 
@@ -75,16 +83,17 @@ export function InstallContextProvider({
       media.removeEventListener("change", handleDisplayModeChange);
       window.removeEventListener("appinstalled", handleAppInstalled);
       window.removeEventListener("pwa-install-changed", syncPrompt);
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     };
   }, []);
 
   const promptInstall = async (): Promise<InstallChoice | null> => {
-  const prompt = takeInstallPrompt();
-  if (!prompt) return null;
+    const prompt = takeInstallPrompt();
+    if (!prompt) return null;
 
-  await prompt.prompt();
-  return prompt.userChoice;
-};
+    await prompt.prompt();
+    return prompt.userChoice;
+  };
 
   const value = useMemo<InstallContextType>(
     () => ({

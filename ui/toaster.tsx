@@ -82,8 +82,7 @@ export default function Toaster({
       );
     }, 1500);
   }, [
-    isSubscribed,
-    canInstall,
+    eligible,
     dismissedToasts,
     toastId,
     message,
