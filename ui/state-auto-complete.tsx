@@ -61,6 +61,7 @@ type StateAutocompleteProps = {
   errorMessage: string;
   onChange: (value: string) => void;
   onErrorMessageChange?: (message: string) => void;
+  required?: boolean;
 };
 
 export default function StateAutocomplete({
@@ -68,6 +69,7 @@ export default function StateAutocomplete({
   errorMessage,
   onChange,
   onErrorMessageChange,
+  required,
 }: StateAutocompleteProps) {
   const [showSuggestions, setShowSuggestions] = useState(false);
 
@@ -97,15 +99,16 @@ export default function StateAutocomplete({
   return (
     <div className="flex flex-col justify-start w-full relative">
       <label
-        className="m-2 text-left text-base text-shadow-black"
+        className="m-2 text-left text-shadow-black"
         htmlFor="show-request-form-state">
-        state
+        state{required ? <span className="text-sm">* (required)</span> : ""}
       </label>
       <input
         id="show-request-form-state"
         type="text"
         name="state"
         placeholder="type or choose a state"
+        required={required}
         value={value}
         onFocus={() => setShowSuggestions(true)}
         onBlur={() => {

@@ -71,7 +71,6 @@ export default async function CalendarEventPage({
   });
   // const eventLink = event?.event_link;
 
-  console.log("event:", event);
   if (!event) {
     return <div>Event not found</div>;
   }

@@ -147,7 +147,7 @@ export default function VenueForm({
         name="name"
         inputType="input"
         type="text"
-        placeholder=""
+        placeholder="venue name"
         value={name}
         required={true}
         autoComplete="off"
@@ -167,7 +167,7 @@ export default function VenueForm({
         name="streetAddress"
         inputType="input"
         type="text"
-        placeholder=""
+        placeholder="venue street address"
         disabled={isPrivate}
         value={streetAddress}
         required={!isPrivate}
@@ -181,7 +181,7 @@ export default function VenueForm({
         name="city"
         inputType="input"
         type="text"
-        placeholder=""
+        placeholder="venue city"
         value={city}
         required={true}
         autoComplete="off"
@@ -193,13 +193,14 @@ export default function VenueForm({
         value={state}
         errorMessage={errors.state || ""}
         onChange={(value) => setState(value)}
+        required={true}
       />
       <FormInput
         label="zip"
         name="zip"
         inputType="input"
         type="text"
-        placeholder=""
+        placeholder="venue zip code"
         disabled={isPrivate}
         value={zip}
         required={!isPrivate}
@@ -209,11 +210,11 @@ export default function VenueForm({
         setStateVariable={setZip}
       />
       <FormInput
-        label="Website"
-        name="website"
+        label="link"
+        name="link"
         inputType="input"
         type="text"
-        placeholder=""
+        placeholder="website, instagram, etc."
         value={link}
         required={false}
         autoComplete="off"

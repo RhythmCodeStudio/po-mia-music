@@ -97,11 +97,12 @@ export default function VenueManager({ venues }: VenueManagerProps) {
     <section>
       <Heading
         headingLevel={4}
-        className="text-2xl text-center"
+        className="text-2xl text-center text-shadow-black"
         text="venue manager"
       />
       <div className="flex justify-center">
         <Button
+        className="text-shadow-black"
           onClick={() => {
             setFormMode("create");
             setVenueFormModalOpen(true);
@@ -131,10 +132,11 @@ export default function VenueManager({ venues }: VenueManagerProps) {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
+        <ul>
         {venuesAlphabetical.map((venue) => (
-          <div
+          <li
             key={venue.id}
-            className="border mt-4 p-2 m-2 text-sm  rounded relative">
+            className="border mt-4 p-2 m-2 text-sm text-shadow-black rounded relative bg-black/50">
             <div className="p-1">
               <Heading headingLevel={5} className="text-lg" text={venue.name} />
               <p>{venue.streetAddress}</p>
@@ -160,8 +162,9 @@ export default function VenueManager({ venues }: VenueManagerProps) {
                 onClick={() => handleDeleteVenue(venue.id)}
               />
             </div>
-          </div>
+          </li>
         ))}
+        </ul>
       </div>
       {venueFormModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 px-8 md:px-0">

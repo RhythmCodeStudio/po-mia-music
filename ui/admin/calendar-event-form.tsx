@@ -60,7 +60,7 @@ export default function CalendarEventForm({
   initialMoreInfoLink,
   onClose,
 }: CalendarEventFormProps) {
-  console.log("venues", venues);
+  // console.log("venues", venues);
   const router = useRouter();
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageUploadError, setImageUploadError] = useState("");

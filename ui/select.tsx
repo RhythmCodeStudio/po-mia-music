@@ -14,6 +14,7 @@ interface SelectProps {
   value: string;
   options: { value: string; label: string }[];
   onChange: (value: string) => void;
+  required?: boolean;
   showPlaceholderOption?: boolean
 }
 
@@ -23,7 +24,8 @@ export default function Select({
   value,
   options,
   onChange,
-  showPlaceholderOption
+  showPlaceholderOption,
+  required
 }: SelectProps) {
   const selected = options.find((option) => option.value === value);
 
