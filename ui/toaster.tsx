@@ -15,14 +15,17 @@ interface ToasterProps {
 
 const toastMessage = (
   toastId: string,
+  kind: "install" | "subscription",
   message?: string,
   component?: React.ReactNode,
   onDismiss?: () => void,
 ) => {
+  let openedAt = 0;
   toast(<ToastContent message={message} component={component} />, {
     toastId: toastId,
     position: "bottom-center",
-    autoClose: 7000,
+    autoClose: 8000,
+    // autoClose: kind === "subscription" ? 15000 : 7000,
     hideProgressBar: false,
     closeOnClick: false,
     pauseOnHover: true,
@@ -30,7 +33,15 @@ const toastMessage = (
     closeButton: false,
     progress: undefined,
     transition: Slide,
-    onClose: () => {
+    onOpen: () => {
+      openedAt = performance.now();
+      console.log("Toast opened", toastId);
+    },
+    onClose: (reason) => {
+      console.log("Toast closed", toastId, {
+        elapsedMs: performance.now() - openedAt,
+        reason,
+      });
       onDismiss?.();
     },
     style: {
@@ -77,7 +88,7 @@ export default function Toaster({
     shownRef.current = true;
     timeoutRef.current = setTimeout(() => {
       timeoutRef.current = null;
-      toastMessage(toastId, message, component, () =>
+      toastMessage(toastId, kind, message, component, () =>
         addDismissedToast(toastId),
       );
     }, 1500);
@@ -85,6 +96,7 @@ export default function Toaster({
     eligible,
     dismissedToasts,
     toastId,
+    kind,
     message,
     component,
     addDismissedToast,
