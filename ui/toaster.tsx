@@ -15,12 +15,11 @@ interface ToasterProps {
 
 const toastMessage = (
   toastId: string,
-  kind: "install" | "subscription",
   message?: string,
   component?: React.ReactNode,
   onDismiss?: () => void,
 ) => {
-  let openedAt = 0;
+  // let openedAt = 0;
   toast(<ToastContent message={message} component={component} />, {
     toastId: toastId,
     position: "bottom-center",
@@ -33,15 +32,16 @@ const toastMessage = (
     closeButton: false,
     progress: undefined,
     transition: Slide,
-    onOpen: () => {
-      openedAt = performance.now();
-      console.log("Toast opened", toastId);
-    },
-    onClose: (reason) => {
-      console.log("Toast closed", toastId, {
-        elapsedMs: performance.now() - openedAt,
-        reason,
-      });
+    // onOpen: () => {
+    //   openedAt = performance.now();
+    //   console.log("Toast opened", toastId);
+    // },
+    // onClose: (reason) => {
+    onClose: () => {
+      // console.log("Toast closed", toastId, {
+      //   elapsedMs: performance.now() - openedAt,
+      //   reason,
+      // });
       onDismiss?.();
     },
     style: {
@@ -72,13 +72,10 @@ export default function Toaster({
   const { isSubscribed } = usePushNotification();
   const { dismissedToasts, addDismissedToast } = useDismissedToasts();
   const { canInstall } = useInstallContext();
-
   const eligible = kind === "install" ? canInstall : isSubscribed === false;
-
   const shownRef = useRef(false);
   const interactedRef = useRef(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
   const maybeShowToast = useCallback(() => {
     if (shownRef.current) return;
     if (!interactedRef.current) return;
@@ -88,7 +85,7 @@ export default function Toaster({
     shownRef.current = true;
     timeoutRef.current = setTimeout(() => {
       timeoutRef.current = null;
-      toastMessage(toastId, kind, message, component, () =>
+      toastMessage(toastId, message, component, () =>
         addDismissedToast(toastId),
       );
     }, 1500);
@@ -96,7 +93,6 @@ export default function Toaster({
     eligible,
     dismissedToasts,
     toastId,
-    kind,
     message,
     component,
     addDismissedToast,
@@ -109,7 +105,6 @@ export default function Toaster({
       if (interactedRef.current) return;
       interactedRef.current = true;
       maybeShowToast();
-
       // Remove all listeners after first trigger
       window.removeEventListener("pointerdown", onFirstInteraction);
       window.removeEventListener("wheel", onFirstInteraction);
