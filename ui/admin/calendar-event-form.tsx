@@ -400,8 +400,7 @@ export default function CalendarEventForm({
           errorMessage={errors.date || ""}
           handleChange={(e) => handleChange(e, setDate)}
         />
-        {dayOfWeek && <p className="text-sm text-gray-400">{dayOfWeek}</p>}
-
+        {/* {dayOfWeek && <p className="text-sm text-gray-400">{dayOfWeek}</p>} */}
         <FormPickerInput
           type="time"
           label="time"
