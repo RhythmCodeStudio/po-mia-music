@@ -35,22 +35,22 @@ type ModeConfig = {
 
 const MODE_CONFIG: Record<MailingListMode, ModeConfig> = {
   "sign-up": {
-    heading: "Mailing List Sign-Up",
-    submitLabel: "Sign Up",
-    submittedLabel: "Thank you for signing up!",
-    errorMessage: "An error occurred while signing up. Please try again later.",
+    heading: "mailing list sign-up",
+    submitLabel: "sign up",
+    submittedLabel: "thank you for signing up!",
+    errorMessage: "an error occurred while signing up. Please try again later.",
     toggleMode: "remove",
-    toggleLabel: "Unsubscribe from Mailing List",
+    toggleLabel: "unsubscribe from mailing list",
     action: signUpForMailingList,
   },
   remove: {
-    heading: "Unsubscribe from Mailing List",
-    submitLabel: "Unsubscribe",
-    submittedLabel: "Thank you! Sign up again at any time!",
+    heading: "unsubscribe from mailing list",
+    submitLabel: "unsubscribe",
+    submittedLabel: "thank you! sign up again at any time!",
     errorMessage:
-      "An error occurred while unsubscribing. Please try again later.",
+      "an error occurred while unsubscribing. please try again later.",
     toggleMode: "sign-up",
-    toggleLabel: "Sign Up for Mailing List",
+    toggleLabel: "sign up for mailing list",
     action: removeFromMailingList,
   },
 };
@@ -85,7 +85,7 @@ export default function MailingListForm({
     setEmail(value);
     setEmailErrorMessage(
       value && !validateEmail(value)
-        ? "Please enter a valid email address."
+        ? "please enter a valid email address."
         : "",
     );
   };
@@ -96,7 +96,7 @@ export default function MailingListForm({
     const trimmedEmail = email.trim();
     const isEmailValid = validateEmail(trimmedEmail);
     if (!isEmailValid) {
-      setEmailErrorMessage("Please enter a valid email address.");
+      setEmailErrorMessage("please enter a valid email address.");
       return;
     }
 
@@ -106,9 +106,7 @@ export default function MailingListForm({
       setEmail("");
     } catch (err) {
       console.error("Error performing mailing list action:", err);
-      showErrorToast(
-        "An error occurred while performing the action. Please try again later.",
-      );
+      showErrorToast(config.errorMessage);
     }
   };
 
@@ -116,11 +114,7 @@ export default function MailingListForm({
     <>
       <div className="flex flex-col items-stretch w-full p-4 lg:p-8 bg-black/50 border-border-default border-2 shadow-white shadow-lg rounded-4xl max-w-lg">
         <Heading
-          text={
-            mode === "sign-up"
-              ? "mailing list sign-up"
-              : "unsubscribe from mailing list"
-          }
+          text={config.heading}
           headingLevel={2}
           className="text-xl lg:text-2xl font-semibold text-shadow-black-background-black mb-4 text-center font-indie-flower"
         />
@@ -141,8 +135,7 @@ export default function MailingListForm({
             errorMessage={emailErrorMessage}
             setStateVariable={setEmail}
           />
-          {/* {emailErrorMessage && <p className="text-red-500">{emailErrorMessage}</p>} */}
-          <button
+          {/* <button
             type="submit"
             disabled={!isFormValid || submitted}
             className={clsx(
@@ -154,15 +147,22 @@ export default function MailingListForm({
               },
             )}>
             <span className="z-50 font-semibold text-white tracking-wideest">
-              {submitted
-                ? mode === "sign-up"
-                  ? "thank you for signing up!"
-                  : "thank you! sign up again at any time!"
-                : mode === "sign-up"
-                  ? "sign up"
-                  : "unsubscribe"}
+              {submitted ? config.submittedLabel : config.submitLabel}
             </span>
-          </button>
+          </button> */}
+          <Button
+            type="submit"
+            disabled={!isFormValid || submitted}
+            label={submitted ? config.submittedLabel : config.submitLabel}
+            labelClassName="z-50 font-semibold text-white tracking-wideest"
+            className={clsx(
+              "z-50 border-2 border-border-default p-1 px-4 rounded-full text-sm rainbow-gradient text-shadow-black-background-black transition duration-700 ease-in-out tracking-widest will-change-transform mx-auto disabled:cursor-not-allowed",
+              {
+                "border-green-500 hover:border-border-default opacity-100 hover:scale-105 active:scale-95 shadow-lg shadow-white":
+                  isFormValid && !submitted,
+              },
+            )}
+          />
         </form>
         <ToastContainer />
       </div>

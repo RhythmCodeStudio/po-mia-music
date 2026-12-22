@@ -5,6 +5,8 @@ import {
   ComboboxOptions,
 } from "@headlessui/react";
 import { useEffect, useId, useState } from "react";
+// import from react icons
+import { MdClose } from "react-icons/md";
 
 interface AutoCompleteProps {
   options: string[];
@@ -47,8 +49,7 @@ export default function AutoComplete({
         onChange(selected);
         setQuery("");
       }}
-      immediate
-    >
+      immediate>
       <div className="flex w-full flex-col justify-start">
         <label
           htmlFor={inputId}
@@ -63,14 +64,28 @@ export default function AutoComplete({
         </label>
 
         <div className="relative w-full">
-          <ComboboxInput
-            id={inputId}
-            required={required}
-            displayValue={(selected: string) => selected}
-            placeholder={placeholder}
-            onChange={(event) => setQuery(event.target.value)}
-            className="shadow-md shadow-black border-2 border-border-default p-2 w-full text-black placeholder-neutral-800 rounded-3xl bg-neutral-100 tracking-wide h-10 caret-[#ff7f00]"
-          />
+          <div className="relative">
+            <ComboboxInput
+              id={inputId}
+              required={required}
+              displayValue={(selected: string) => selected}
+              placeholder={placeholder}
+              onChange={(event) => setQuery(event.target.value)}
+              className="shadow-md shadow-black border-2 border-border-default p-2 pr-10 w-full text-black placeholder-neutral-800 rounded-3xl bg-neutral-100 tracking-wide h-10 caret-[#ff7f00]"
+            />
+            {value && (
+              <button
+                type="button"
+                aria-label={`clear ${label}`}
+                onClick={() => {
+                  setQuery("");
+                  onChange("");
+                }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-black">
+                <MdClose size={20} aria-hidden="true" />
+              </button>
+            )}
+          </div>
           <ComboboxOptions className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-2xl border-2 border-border-default bg-black shadow-md shadow-white">
             {filteredOptions.map((option) => (
               <ComboboxOption

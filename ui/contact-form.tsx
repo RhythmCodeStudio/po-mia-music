@@ -66,27 +66,27 @@ export default function ContactForm({
     if (name === "email") {
       setEmailErrorMessage(
         value && !validateEmail(value)
-          ? "Please enter a valid email address."
+          ? "please enter a valid email address."
           : "",
       );
     }
     if (name === "name") {
       setNameErrorMessage(
         value && !validateName(value)
-          ? "Name can only contain letters and spaces."
+          ? "name can only contain letters and spaces."
           : "",
       );
     }
     if (name === "phone") {
       setPhoneErrorMessage(
         value && !validatePhone(value)
-          ? "Please enter a valid phone number."
+          ? "please enter a valid phone number."
           : "",
       );
     }
     if (name === "message") {
       setMessageErrorMessage(
-        value && !validateMessage(value) ? "Please enter a valid message." : "",
+        value && !validateMessage(value) ? "please enter a valid message." : "",
       );
     }
   };
@@ -155,7 +155,7 @@ export default function ContactForm({
         // });
       } catch (error) {
         setDeliveryErrorMessage(
-          "There was an error delivering your message. Please email me at pomiamusic@gmail.com.",
+          "there was an error delivering your message. please email me at pomiamusic@gmail.com.",
         );
         toast.error(
           <div className="p-2">
@@ -183,7 +183,7 @@ export default function ContactForm({
     } else if (errors.length === 1) {
       // One field is invalid
       if (errors[0] === "email")
-        showErrorToast("Please enter a valid email address.");
+        showErrorToast("please enter a valid email address.");
       if (errors[0] === "name") showErrorToast("Please enter a name.");
       if (errors[0] === "phone")
         showErrorToast("Please enter a valid phone number.");

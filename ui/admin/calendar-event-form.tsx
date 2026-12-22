@@ -267,7 +267,7 @@ export default function CalendarEventForm({
     } catch (err) {
       console.error("Error saving calendar event:", err);
       alert(
-        "An error occurred while saving the event. Please try again later.",
+        "an error occurred while saving the event. Please try again later.",
       );
     }
   };
@@ -303,27 +303,27 @@ export default function CalendarEventForm({
         />
         {errors.venue && <p className="text-red-200 text-xs">{errors.venue}</p>} */}
         <AutoComplete
-  options={[
-    "add a venue",
-    ...availableVenuesAlphabetical.map(
-      (venue) => `${venue.name} (${venue.city}, ${venue.state})`,
-    ),
-  ]}
-  value={venue ? `${venue.name} (${venue.city}, ${venue.state})` : ""}
-  onChange={(value) => {
-    if (value === "add a venue") {
-      setVenueFormOpen(true);
-      return;
-    }
+          options={[
+            "add a venue",
+            ...availableVenuesAlphabetical.map(
+              (venue) => `${venue.name} (${venue.city}, ${venue.state})`,
+            ),
+          ]}
+          value={venue ? `${venue.name} (${venue.city}, ${venue.state})` : ""}
+          onChange={(value) => {
+            if (value === "add a venue") {
+              setVenueFormOpen(true);
+              return;
+            }
 
-    const selectedVenue = availableVenuesAlphabetical.find(
-      (v) => `${v.name} (${v.city}, ${v.state})` === value,
-    );
-    setVenue(selectedVenue ?? null);
-  }}
-  label="venue"
-  placeholder="select or add a venue"
-/>
+            const selectedVenue = availableVenuesAlphabetical.find(
+              (v) => `${v.name} (${v.city}, ${v.state})` === value,
+            );
+            setVenue(selectedVenue ?? null);
+          }}
+          label="venue"
+          placeholder="select or add a venue"
+        />
         <div className="relative mx-auto w-50 h-50 overflow-hidden rounded-3xl border-2 border-border-default shadow-md shadow-white bg-gray-800/40">
           {image ? (
             <Image
