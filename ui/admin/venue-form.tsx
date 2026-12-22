@@ -12,7 +12,7 @@ import Button from "@/ui/button";
 import Checkbox from "@/ui/checkbox";
 import FormInput from "@/ui/form-input";
 import StateAutoComplete from "@/ui/state-auto-complete";
-
+import AutoComplete from "@/ui/auto-complete";
 interface VenueFormProps {
   mode: "create" | "update";
   venueId: string;
@@ -189,11 +189,69 @@ export default function VenueForm({
         handleChange={(e) => handleChange(e, setCity)}
         setStateVariable={setCity}
       />
-      <StateAutoComplete
+      {/* <StateAutoComplete
         value={state}
         errorMessage={errors.state || ""}
         onChange={(value) => setState(value)}
         required={true}
+      /> */}
+      <AutoComplete
+        options={[
+          "Alabama",
+          "Alaska",
+          "Arizona",
+          "Arkansas",
+          "California",
+          "Colorado",
+          "Connecticut",
+          "Delaware",
+          "Florida",
+          "Georgia",
+          "Hawaii",
+          "Idaho",
+          "Illinois",
+          "Indiana",
+          "Iowa",
+          "Kansas",
+          "Kentucky",
+          "Louisiana",
+          "Maine",
+          "Maryland",
+          "Massachusetts",
+          "Michigan",
+          "Minnesota",
+          "Mississippi",
+          "Missouri",
+          "Montana",
+          "Nebraska",
+          "Nevada",
+          "New Hampshire",
+          "New Jersey",
+          "New Mexico",
+          "New York",
+          "North Carolina",
+          "North Dakota",
+          "Ohio",
+          "Oklahoma",
+          "Oregon",
+          "Pennsylvania",
+          "Rhode Island",
+          "South Carolina",
+          "South Dakota",
+          "Tennessee",
+          "Texas",
+          "Utah",
+          "Vermont",
+          "Virginia",
+          "Washington",
+          "West Virginia",
+          "Wisconsin",
+          "Wyoming",
+        ]}
+        value={state}
+        onChange={(value) => setState(value)}
+        label="state"
+        placeholder="state"
       />
       <FormInput
         label="zip"
@@ -227,7 +285,7 @@ export default function VenueForm({
           type="submit"
           label={mode === "update" ? "update venue" : "create venue"}
           ariaLabel={mode === "update" ? "update venue" : "create venue"}
-          className="w-30 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
+          className="w-40 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
           labelClassName="text-shadow-black-background-black"
         />
         <Button
@@ -235,7 +293,7 @@ export default function VenueForm({
           label="cancel"
           onClick={handleCancel}
           ariaLabel="cancel"
-          className="w-30 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
+          className="w-40 mt-4 text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover bg-black/50 hover:shadow-lg"
           labelClassName="text-shadow-black-background-black"
         />
       </div>

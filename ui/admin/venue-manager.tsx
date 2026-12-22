@@ -100,15 +100,16 @@ export default function VenueManager({ venues }: VenueManagerProps) {
         className="text-2xl text-center text-shadow-black"
         text="venue manager"
       />
-      <div className="flex justify-center">
+      <div className="flex justify-center mt-4 mb-6">
         <Button
-        className="text-shadow-black"
+          className="text-white rounded-full border-border-default border-2 shadow-white shadow-md px-4 py-1 active:scale-95 transition duration-200 ease-in-out rainbow-gradient-hover"
+          labelClassName="text-shadow-black-background-black"
           onClick={() => {
             setFormMode("create");
             setVenueFormModalOpen(true);
           }}
           // ariaLabel="add"
-          label="Add Venue"
+          label="add venue"
         />
       </div>
       <div className="p-2 -mt-4 max-w-xl mx-auto">
@@ -133,37 +134,41 @@ export default function VenueManager({ venues }: VenueManagerProps) {
           />
         </div>
         <ul>
-        {venuesAlphabetical.map((venue) => (
-          <li
-            key={venue.id}
-            className="border mt-4 p-2 m-2 text-sm text-shadow-black rounded relative bg-black/50">
-            <div className="p-1">
-              <Heading headingLevel={5} className="text-lg" text={venue.name} />
-              <p>{venue.streetAddress}</p>
-              <p>
-                {venue.city}, {venue.state} {venue.zip}
-              </p>
-              <VenueLink link={venue.link} />
-            </div>
+          {venuesAlphabetical.map((venue) => (
+            <li
+              key={venue.id}
+              className="border mt-4 p-2 m-2 text-sm text-shadow-black rounded relative bg-black/50">
+              <div className="p-1">
+                <Heading
+                  headingLevel={5}
+                  className="text-lg"
+                  text={venue.name}
+                />
+                <p>{venue.streetAddress}</p>
+                <p>
+                  {venue.city}, {venue.state} {venue.zip}
+                </p>
+                <VenueLink link={venue.link} />
+              </div>
 
-            <div className="flex justify-end self-end gap-2 p-1 absolute bottom-2 right-2">
-              <Button
-                onClick={() => {
-                  setFormMode("update");
-                  setSelectedVenue(venue);
-                  setVenueFormModalOpen(true);
-                }}
-                ariaLabel={`edit ${venue.name}`}
-                icon={<MdEdit size={20} />}
-              />
-              <Button
-                ariaLabel={`delete ${venue.name}`}
-                icon={<MdDelete size={20} />}
-                onClick={() => handleDeleteVenue(venue.id)}
-              />
-            </div>
-          </li>
-        ))}
+              <div className="flex justify-end self-end gap-2 p-1 absolute bottom-2 right-2">
+                <Button
+                  onClick={() => {
+                    setFormMode("update");
+                    setSelectedVenue(venue);
+                    setVenueFormModalOpen(true);
+                  }}
+                  ariaLabel={`edit ${venue.name}`}
+                  icon={<MdEdit size={20} />}
+                />
+                <Button
+                  ariaLabel={`delete ${venue.name}`}
+                  icon={<MdDelete size={20} />}
+                  onClick={() => handleDeleteVenue(venue.id)}
+                />
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
       {venueFormModalOpen && (

@@ -18,6 +18,7 @@ import Select from "../select";
 import FormInput from "../form-input";
 import FormPickerInput from "../form-picker-input";
 // import StateAutoComplete from "../state-auto-complete";
+import AutoComplete from "../auto-complete";
 import Button from "../button";
 import Heading from "../heading";
 // import from utils
@@ -279,7 +280,7 @@ export default function CalendarEventForm({
         text={mode === "update" ? "edit event" : "add a new event"}
       />
       <form onSubmit={handleFormSubmit} className="w-full max-w-3xl mx-auto">
-        <Select
+        {/* <Select
           label="Venue"
           placeholder="select or add a venue"
           showPlaceholderOption={false}
@@ -300,7 +301,29 @@ export default function CalendarEventForm({
             }
           }}
         />
-        {errors.venue && <p className="text-red-200 text-xs">{errors.venue}</p>}
+        {errors.venue && <p className="text-red-200 text-xs">{errors.venue}</p>} */}
+        <AutoComplete
+  options={[
+    "add a venue",
+    ...availableVenuesAlphabetical.map(
+      (venue) => `${venue.name} (${venue.city}, ${venue.state})`,
+    ),
+  ]}
+  value={venue ? `${venue.name} (${venue.city}, ${venue.state})` : ""}
+  onChange={(value) => {
+    if (value === "add a venue") {
+      setVenueFormOpen(true);
+      return;
+    }
+
+    const selectedVenue = availableVenuesAlphabetical.find(
+      (v) => `${v.name} (${v.city}, ${v.state})` === value,
+    );
+    setVenue(selectedVenue ?? null);
+  }}
+  label="venue"
+  placeholder="select or add a venue"
+/>
         <div className="relative mx-auto w-50 h-50 overflow-hidden rounded-3xl border-2 border-border-default shadow-md shadow-white bg-gray-800/40">
           {image ? (
             <Image
