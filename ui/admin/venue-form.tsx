@@ -44,11 +44,11 @@ export default function VenueForm({
   const [name, setName] = useState(initialName || "");
   const [isPrivate, setIsPrivate] = useState(initialIsPrivate || false);
   const [streetAddress, setStreetAddress] = useState(
-    initialStreetAddress || "",
+    initialIsPrivate ? "" : initialStreetAddress || "",
   );
+  const [zip, setZip] = useState(initialIsPrivate ? "" : initialZip || "");
   const [city, setCity] = useState(initialCity || "");
   const [state, setState] = useState(initialState || "");
-  const [zip, setZip] = useState(initialZip || "");
   const [link, setLink] = useState(initialLink || "");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
@@ -59,10 +59,10 @@ export default function VenueForm({
   useEffect(() => {
     setName(initialName || "");
     setIsPrivate(initialIsPrivate || false);
-    setStreetAddress(initialStreetAddress || "");
+    setStreetAddress(initialIsPrivate ? "" : initialStreetAddress || "");
     setCity(initialCity || "");
     setState(initialState || "");
-    setZip(initialZip || "");
+    setZip(initialIsPrivate ? "" : initialZip || "");
     setLink(initialLink || "");
   }, [
     initialName,
@@ -159,7 +159,15 @@ export default function VenueForm({
         label="private venue"
         name="isPrivate"
         checked={isPrivate}
-        onChange={(e) => setIsPrivate(e.target.checked)}
+        onChange={(e) => {
+          const checked = e.target.checked;
+          setIsPrivate(checked);
+
+          if (checked) {
+            setStreetAddress("");
+            setZip("");
+          }
+        }}
         idPrefix="venue"
       />
       <FormInput

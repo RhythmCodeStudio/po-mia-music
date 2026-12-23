@@ -1,6 +1,7 @@
 "use server";
 import { neon } from "@neondatabase/serverless";
 import { auth } from "@/auth/server";
+import { requireAdmin } from "@/auth/admin";
 import { redirect } from "next/navigation";
 import { CalendarEvent, Venue } from "@/defintions/definitions";
 import { v4 as uuidv4 } from "uuid";
@@ -27,18 +28,19 @@ export async function signUpForMailingList(email: string) {
   `;
 }
 
-export async function getMailingList() {
-  const entries = await sql`
-    SELECT * FROM mailing_list
-  `;
-  return entries;
-}
-
 export async function removeFromMailingList(email: string) {
   await sql`
     DELETE FROM mailing_list
     WHERE email = ${email}
   `;
+}
+
+export async function getMailingList() {
+  await requireAdmin();
+  const entries = await sql`
+    SELECT * FROM mailing_list
+  `;
+  return entries;
 }
 
 // calendar event actions
@@ -56,6 +58,7 @@ export async function createCalendarEvent(event: {
   venueLink?: string;
   moreInfoLink?: string;
 }) {
+  await requireAdmin();
   const id = uuidv4();
   const createdAt = new Date();
 
@@ -105,10 +108,10 @@ export async function getCalendarEventById(id: string) {
       e.venue_id AS "venueId",
       v.name AS "venueName",
       v.is_private AS "isPrivate",
-      v.street_address AS "venueStreetAddress",
       v.city AS "venueCity",
       v.state AS "venueState",
-      v.zip AS "venueZip",
+      CASE WHEN v.is_private THEN '' ELSE v.street_address END AS "venueStreetAddress",
+      CASE WHEN v.is_private THEN '' ELSE v.zip END AS "venueZip",
       e.description,
       e.image,
       e.image_public_id AS "imagePublicId",
@@ -136,10 +139,10 @@ export async function getCalendarEvents() {
       e.venue_id AS "venueId",
       v.name AS "venueName",
       v.is_private AS "isPrivate",
-      v.street_address AS "venueStreetAddress",
       v.city AS "venueCity",
       v.state AS "venueState",
-      v.zip AS "venueZip",
+      CASE WHEN v.is_private THEN '' ELSE v.street_address END AS "venueStreetAddress",
+      CASE WHEN v.is_private THEN '' ELSE v.zip END AS "venueZip",
       e.description,
       e.image,
       e.image_public_id AS "imagePublicId",
@@ -171,6 +174,7 @@ export async function updateCalendarEvent(event: {
   venueLink?: string;
   moreInfoLink?: string;
 }) {
+  await requireAdmin();
   await sql`
     UPDATE calendar_events
     SET
@@ -192,6 +196,7 @@ export async function updateCalendarEvent(event: {
 
 // delete calendar event by id
 export async function deleteCalendarEvent(id: string) {
+  await requireAdmin();
   await sql`
     DELETE FROM calendar_events
     WHERE id = ${id}
@@ -204,8 +209,12 @@ type VenueInput = Omit<Venue, "id" | "createdAt" | "updatedAt">;
 type VenueRow = Omit<Venue, "link"> & { link: string | null };
 
 export async function createVenue(venue: VenueInput) {
+  await requireAdmin();
   const id = uuidv4();
   const createdAt = new Date();
+
+  const streetAddress = venue.isPrivate ? "" : venue.streetAddress;
+  const zip = venue.isPrivate ? "" : venue.zip;
 
   await sql`
     INSERT INTO venues (
@@ -214,10 +223,10 @@ export async function createVenue(venue: VenueInput) {
       ${id},
       ${venue.name},
       ${venue.isPrivate},
-      ${venue.streetAddress},
+      ${streetAddress},
       ${venue.city},
       ${venue.state},
-      ${venue.zip},
+      ${zip},
       ${venue.link ?? null},
       ${createdAt},
       ${createdAt}
@@ -227,6 +236,7 @@ export async function createVenue(venue: VenueInput) {
 }
 
 export async function getVenueById(id: string) {
+  await requireAdmin();
   const venues = await sql`
     SELECT
       id,
@@ -248,6 +258,7 @@ export async function getVenueById(id: string) {
 }
 
 export async function getVenues() {
+  await requireAdmin();
   const venues = await sql`
     SELECT
       id,
@@ -270,15 +281,18 @@ export async function getVenues() {
 }
 
 export async function updateVenue(venue: VenueInput & Pick<Venue, "id">) {
+  const streetAddress = venue.isPrivate ? "" : venue.streetAddress;
+  const zip = venue.isPrivate ? "" : venue.zip;
+  await requireAdmin();
   await sql`
     UPDATE venues
     SET
       name = ${venue.name},
       is_private = ${venue.isPrivate},
-      street_address = ${venue.streetAddress},
+      street_address = ${streetAddress},
       city = ${venue.city},
       state = ${venue.state},
-      zip = ${venue.zip},
+      zip = ${zip},
       link = ${venue.link ?? null},
       updated_at = ${new Date()}
     WHERE id = ${venue.id}
@@ -286,6 +300,7 @@ export async function updateVenue(venue: VenueInput & Pick<Venue, "id">) {
 }
 
 export async function deleteVenue(id: string) {
+  await requireAdmin();
   await sql`
     DELETE FROM venues
     WHERE id = ${id}

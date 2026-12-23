@@ -3,6 +3,7 @@
 import webpush from "web-push";
 import type { PushSubscription } from "web-push";
 // import { getSubscriptions, saveSubscription, removeSubscription } from "@/lib/push-notification-subscriptions";
+import { requireAdmin } from "@/auth/admin";
 import {
   getSubscriptionsFromDB,
   removeSubscriptionFromDB,
@@ -14,21 +15,8 @@ webpush.setVapidDetails(
   process.env.VAPID_PRIVATE_KEY!,
 );
 
-// let subscription: PushSubscription | null = null
-// let subscriptions: PushSubscription[] = [];
-
-// save for potential server-side subscription management
-// export async function subscribeUserServerSide(endpoint: string) {
-//   saveSubscription(endpoint);
-//   return { success: true };
-// }
-// save for potential server-side subscription management
-// export async function unsubscribeUserServerSide(endpoint: string) {
-//   removeSubscription(endpoint);
-//   return { success: true };
-// }
-
 export async function sendNotification(title: string, message: string, url?: string) {
+  await requireAdmin();
   // const subscriptions = getSubscriptions();
   const subscriptions = await getSubscriptionsFromDB();
   if (subscriptions.length === 0) {

@@ -1,6 +1,7 @@
 "use server";
 import { createHash } from "node:crypto";
 import { auth } from "@/auth/server";
+import { requireAdmin } from "@/auth/admin";
 import { cloudinary } from "@/config/cloudinary-server";
 import { neon } from "@neondatabase/serverless";
 
@@ -30,50 +31,11 @@ export async function getCloudinaryUploadSignature() {
   };
 }
 
-// export async function removeCalendarEventImage(
-//   eventId: string | null,
-//   publicId: string,
-// ) {
-//   const session = await auth.getSession();
-
-//   if (!session?.data?.user?.id) {
-//     throw new Error("Unauthorized");
-//   }
-
-//   if (!publicId.startsWith("the-long-emergency/events/")) {
-//     throw new Error("Missing or invalid event image public ID");
-//   }
-
-//   const result = await cloudinary.uploader.destroy(publicId, {
-//     resource_type: "image",
-//     invalidate: true,
-//   });
-
-//   if (result.result !== "ok" && result.result !== "not found") {
-//     throw new Error(`Cloudinary deletion failed: ${result.result}`);
-//   }
-
-//   if (eventId) {
-//     const sql = neon(process.env.NEON_DATABASE_URL!);
-
-//     await sql`
-//       UPDATE calendar_events
-//       SET image = NULL, image_public_id = NULL
-//       WHERE id = ${eventId}
-//         AND image_public_id = ${publicId}
-//     `;
-//   }
-// }
-
 export async function removeCalendarEventImage(
   publicId: string,
   imageUrl: string,
 ) {
-  const session = await auth.getSession();
-
-  if (!session?.data?.user?.id) {
-    throw new Error("Unauthorized");
-  }
+  await requireAdmin();
 
   if (!publicId.startsWith("pomiamusic.com/calendar-events/") || !imageUrl) {
     throw new Error("Missing or invalid event image information");

@@ -1,26 +1,29 @@
 export const dynamic = "force-dynamic";
-
-// import data
+// import from next
+import { notFound, redirect } from "next/navigation";
+// import admin check
+import { getAdminAccess } from "@/auth/admin";
+// import actions
 import { getSubscriptionsFromDB } from "@/lib/notification-subscriptions-db";
-import { getMailingList, getCalendarEvents, getVenues } from "@/actions/actions";
+import {
+  getMailingList,
+  getCalendarEvents,
+  getVenues,
+} from "@/actions/actions";
 // import components
 import Heading from "@/ui/heading";
 import AdminContainer from "@/ui/admin/admin-container";
 
 export default async function AdminPage() {
-  const subsctiptions = await getSubscriptionsFromDB();
-  const numberOfSubscriptions = subsctiptions.length;
-  // const calendarEvents = await getCalendarEvents();
+  const access = await getAdminAccess();
+
+  if (access === "unauthenticated") redirect("/auth/sign-in");
+  if (access === "forbidden") notFound();
+
+  const subscriptions = await getSubscriptionsFromDB();
 
   return (
-    <div className=" w-full">
-      {/* {!user && (
-        <div className="flex justify-center my-12">
-          <SignIn automaticRedirect={true} firstTab="password" />
-        </div>
-      )} */}
-
-      {/* {user && ( */}
+    <div className="w-full">
       <div className="flex flex-col justify-center items-center w-full">
         <Heading
           text="welcome back po"
@@ -30,13 +33,12 @@ export default async function AdminPage() {
         <div className="w-full flex justify-center p-8">
           <AdminContainer
             mailingListRows={await getMailingList()}
-            numberOfNotificationSubscriptions={numberOfSubscriptions}
+            numberOfNotificationSubscriptions={subscriptions.length}
             calendarEventRows={await getCalendarEvents()}
             venueRows={await getVenues()}
           />
         </div>
       </div>
-      {/* )} */}
     </div>
   );
 }
