@@ -14,7 +14,6 @@ import type { Venue } from "@/defintions/definitions";
 import { createCalendarEvent, updateCalendarEvent } from "@/actions/actions";
 // import components
 import VenueForm from "./venue-form";
-import Select from "../select";
 import FormInput from "../form-input";
 import FormPickerInput from "../form-picker-input";
 // import StateAutoComplete from "../state-auto-complete";
@@ -280,28 +279,6 @@ export default function CalendarEventForm({
         text={mode === "update" ? "edit event" : "add a new event"}
       />
       <form onSubmit={handleFormSubmit} className="w-full max-w-3xl mx-auto">
-        {/* <Select
-          label="Venue"
-          placeholder="select or add a venue"
-          showPlaceholderOption={false}
-          value={venue?.id ?? ""}
-          options={[
-            { value: "__add_venue__", label: "add a venue" },
-            // { value: "", label: "select a venue" },
-            ...availableVenuesAlphabetical.map((v) => ({
-              value: v.id,
-              label: `${v.name} (${v.city}, ${v.state})`,
-            })),
-          ]}
-          onChange={(id) => {
-            if (id === "__add_venue__") {
-              setVenueFormOpen(true);
-            } else {
-              setVenue(availableVenues.find((v) => v.id === id) ?? null);
-            }
-          }}
-        />
-        {errors.venue && <p className="text-red-200 text-xs">{errors.venue}</p>} */}
         <AutoComplete
           options={[
             "add a venue",

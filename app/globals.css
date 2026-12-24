@@ -33,6 +33,7 @@ body {
   /* color: var(--foreground); */
   color: white;
   font-family: var(--font-acme), Arial, Helvetica, sans-serif;
+  text-transform: lowercase;
 }
 
 h1, h2, h3, h4, h5, h6 {

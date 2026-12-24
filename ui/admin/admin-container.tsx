@@ -3,7 +3,7 @@ import { useState } from "react";
 import AdminMailingList from "./admin-mailing-list";
 import AdminNotificationPanel from "./admin-notification-panel";
 import AdminCalendar from "./admin-calendar";
-import Messages from "./messages";
+// import Messages from "./messages";
 import MusicManager from "./music-manager";
 import VenueManager from "./venue-manager";
 import Button from "../button";
@@ -28,7 +28,7 @@ export default function AdminContainer({
   const [view, setView] = useState<
     | "calendar"
     | "mailingList"
-    | "messages"
+    // | "messages"
     | "music"
     | "notifications"
     | "venues"
@@ -131,7 +131,7 @@ export default function AdminContainer({
             numberOfSubscriptions={numberOfNotificationSubscriptions}
           />
         )}
-        {view === "messages" && <Messages />}
+        {/* {view === "messages" && <Messages />} */}
         {view === "music" && <MusicManager />}
         {view === "venues" && <VenueManager venues={venueRows} />}
       </div>

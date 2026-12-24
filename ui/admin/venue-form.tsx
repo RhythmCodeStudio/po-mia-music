@@ -11,7 +11,6 @@ import { createVenue, updateVenue } from "@/actions/actions";
 import Button from "@/ui/button";
 import Checkbox from "@/ui/checkbox";
 import FormInput from "@/ui/form-input";
-import StateAutoComplete from "@/ui/state-auto-complete";
 import AutoComplete from "@/ui/auto-complete";
 interface VenueFormProps {
   mode: "create" | "update";
