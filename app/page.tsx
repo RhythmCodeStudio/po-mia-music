@@ -59,11 +59,10 @@ export default async function Home() {
       <div className="grid w-full max-w-2xl px-8 mx-auto">
         <Image
           fetchPriority="high"
-          src="/images/final-pics/cut-outs/po-guitar-crop.png"
+          src="/images/final-webp/po-guitar-crop.webp"
           alt="po with their custom branded guitar"
           width={2664}
           height={1902}
-          priority
           loading="eager"
           className="col-start-1 row-start-1 z-20 justify-self-end w-7/8 px-2"
         />
@@ -152,7 +151,7 @@ export default async function Home() {
           <div className="w-full max-w-2xl p-8 ">
             <Image
               fetchPriority="high"
-              src="/images/final-pics/free-4-all.png"
+              src="/images/final-webp/free-4-all.webp"
               alt="guitar future bright"
               width={2664}
               height={1902}
