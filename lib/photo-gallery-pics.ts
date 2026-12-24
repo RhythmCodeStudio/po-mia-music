@@ -1,7 +1,7 @@
 export const photoGalleryPics = [
   {
     id: 1,
-    src: "/images/final-webp/free-4-all.webp",
+    src: "/images/photo-gallery-pics/free-4-all.webp",
     alt: "po performing at Free 4 All 2025 in St. Louis, MO",
     width: 939,
     height: 939,
@@ -9,7 +9,7 @@ export const photoGalleryPics = [
   },
   {
     id: 2,
-    src: "/images/final-webp/guitar-future-bright.webp",
+    src: "/images/photo-gallery-pics/guitar-future-bright.webp",
     alt: "po posing seated with their custom po mia rainbow guitar in front of a red background",
     width: 1708,
     height: 1366,
@@ -17,7 +17,7 @@ export const photoGalleryPics = [
   },
   {
     id: 8,
-    src: "/images/final-webp/headshot.webp",
+    src: "/images/photo-gallery-pics/headshot.webp",
     alt: "po mia headshot",
     width: 3998,
     height: 3998,
@@ -25,7 +25,7 @@ export const photoGalleryPics = [
   },
   {
     id: 3,
-    src: "/images/final-webp/guitar-headstock.webp",
+    src: "/images/photo-gallery-pics/guitar-headstock.webp",
     alt: "po mia posing in front of a red background with the headstock of their custom rainbow guitar pointed at the camera",
     width: 5454,
     height: 5454,
@@ -33,7 +33,7 @@ export const photoGalleryPics = [
   },
   {
     id: 9,
-    src: "/images/final-webp/heavy-anchor.webp",
+    src: "/images/photo-gallery-pics/heavy-anchor.webp",
     alt: "po mia performing at the Heavy Anchor in St. Louis, MO",
     width: 4344,
     height: 5784,
@@ -41,7 +41,7 @@ export const photoGalleryPics = [
   },
   {
     id: 4,
-    src: "/images/final-webp/guitar-logo.webp",
+    src: "/images/photo-gallery-pics/guitar-logo.webp",
     alt: "po mia standing in front of a red background showing the back of their custom rainbow guitar revealing the po mia logo",
     width: 5369,
     height: 5369,
@@ -49,7 +49,7 @@ export const photoGalleryPics = [
   },
   {
     id: 10,
-    src: "/images/final-webp/kaleidoscope-po.webp",
+    src: "/images/photo-gallery-pics/kaleidoscope-po.webp",
     alt: "po mia in a kaleidoscope effect photo",
     width: 2912,
     height: 4368,
@@ -57,7 +57,7 @@ export const photoGalleryPics = [
   },
   {
     id: 5,
-    src: "/images/final-webp/guitar-playing.webp",
+    src: "/images/photo-gallery-pics/guitar-playing.webp",
     alt: "po mia playing their custom rainbow guitar in front of a red background",
     width: 5234,
     height: 7328,
@@ -65,7 +65,7 @@ export const photoGalleryPics = [
   },
   {
     id: 11,
-    src: "/images/final-webp/po-slso.webp",
+    src: "/images/photo-gallery-pics/po-slso.webp",
     alt: "po mia seated and laughing",
     width: 1667,
     height: 2500,
@@ -73,7 +73,7 @@ export const photoGalleryPics = [
   },
   {
     id: 7,
-    src: "/images/final-webp/guitar-smiling.webp",
+    src: "/images/photo-gallery-pics/guitar-smiling.webp",
     alt: "po mia smiling while playing their custom rainbow guitar in front of a red background",
     width: 5101,
     height: 7142,
@@ -81,7 +81,7 @@ export const photoGalleryPics = [
   },
   {
     id: 12,
-    src: "/images/final-webp/po-tiny-guitar.webp",
+    src: "/images/photo-gallery-pics/po-tiny-guitar.webp",
     alt: "po mia seated playing a tiny guitar",
     width: 814,
     height: 1148,
@@ -89,7 +89,7 @@ export const photoGalleryPics = [
   },
   {
     id: 6,
-    src: "/images/final-webp/guitar-pout.webp",
+    src: "/images/photo-gallery-pics/guitar-pout.webp",
     alt: "po mia posing seated and holding their custom rainbow guitar in front of a red background",
     width: 6830,
     height: 5464,

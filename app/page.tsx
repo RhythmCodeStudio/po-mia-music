@@ -151,11 +151,10 @@ export default async function Home() {
           <div className="w-full max-w-2xl p-8 ">
             <Image
               fetchPriority="high"
-              src="/images/final-webp/free-4-all.webp"
+              src="/images/photo-gallery-pics/free-4-all.webp"
               alt="guitar future bright"
               width={2664}
               height={1902}
-              priority
               loading="eager"
               className="rounded-4xl border-2 border-border-default shadow-white shadow-lg"
             />
