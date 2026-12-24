@@ -96,7 +96,7 @@ export default async function Calendar() {
       <FadeInOnScroll>
         <div className="px-8 pt-2 w-full max-w-2xl h-auto">
           <Image
-            src="/images/po-hearts-25.webp"
+            src="/images/po-hearts.webp"
             width={2102}
             height={1401}
             alt=""

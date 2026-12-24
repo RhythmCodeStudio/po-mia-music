@@ -1,4 +1,4 @@
-export const finalPics = [
+export const photoGalleryPics = [
   {
     id: 1,
     src: "/images/final-webp/free-4-all.webp",

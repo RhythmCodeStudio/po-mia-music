@@ -20,19 +20,19 @@ import { bandPics } from "@/lib/band-pics";
 import { soloPics } from "@/lib/solo-pics";
 import { promoPics } from "@/lib/promo-pics";
 import { headshots } from "@/lib/headshots";
-import { finalPics } from "@/lib/final-pics";
+import { photoGalleryPics } from "@/lib/photo-gallery-pics";
 // import components
 import Button from "./button";
 
 interface PhotoGalleryProps {
   showOptions?: boolean; // Whether to show the gallery category buttons
-  // CHANGED: Added showPagination prop
+  // showPagination prop
   showPagination?: boolean; // Whether to show pagination dots
   showNavigation?: boolean; // Whether to show navigation arrows
   showCaption?: boolean; // Whether to show image captions
 }
 
-// CHANGED: Added default value for showPagination prop
+// default value for showPagination prop
 export default function PhotoGallery({
   showOptions,
   showPagination = true,
@@ -40,19 +40,23 @@ export default function PhotoGallery({
   showCaption = true,
 }: PhotoGalleryProps) {
   const [currentPicSet, setCurrentPicSet] = useState<
-    typeof promoPics | typeof bandPics | typeof soloPics | typeof headshots | typeof finalPics
-  >(finalPics);
+    | typeof promoPics
+    | typeof bandPics
+    | typeof soloPics
+    | typeof headshots
+    | typeof photoGalleryPics
+  >(photoGalleryPics);
   const [fullScreenImage, setFullScreenImage] = useState<
     | (typeof promoPics)[number]
     | (typeof bandPics)[number]
     | (typeof soloPics)[number]
     | (typeof headshots)[number]
-    | (typeof finalPics)[number]
+    | (typeof photoGalleryPics)[number]
     | null
   >(null);
   const [activeCategory, setActiveCategory] = useState<
-    "band" | "solo" | "headshots" | "promo" | "final"
-  >("band");
+    "band" | "solo" | "headshots" | "promo" | "gallery"
+  >("gallery");
   const swiperRef = useRef<SwiperType | null>(null);
 
   // Disable scroll and pause autoplay when fullscreen
@@ -83,6 +87,16 @@ export default function PhotoGallery({
     <>
       {showOptions && (
         <div className="flex flex-row justify-center items-center rounded-4xl shadow-white shadow-lg border-2 border-border-default bg-black/50 w-full max-w-[90vw] sm:w-7/12 md:w-6/12 lg:w-5/12 xl:w-4/12 2xl:w-3/12 5xl:w-2/12 xl:max-w-[24rem] mx-auto text-sm md:text-base mt-4 mb-8">
+          <Button
+            label="gallery"
+            onClick={() => {
+              setCurrentPicSet(photoGalleryPics);
+              setActiveCategory("gallery");
+              track("gallery_switch", { gallery: "photo_gallery_photos" });
+            }}
+            className={`m-2 px-2 rounded-4xl text-shadow-black-background-black ${activeCategory === "gallery" ? "rainbow-gradient" : "rainbow-gradient-hover"}`}
+          />
+          <span className="text-shadow-black-background-black">|</span>
           <Button
             label="band"
             onClick={() => {
@@ -125,20 +139,15 @@ export default function PhotoGallery({
           <Button
             label="final pics"
             onClick={() => {
-              setCurrentPicSet(finalPics);
-              setActiveCategory("final");
+              setCurrentPicSet(photoGalleryPics);
+              setActiveCategory("gallery");
               track("gallery_switch", { gallery: "final_pics" });
             }}
-            className={`m-2 px-2 rounded-4xl text-shadow-black-background-black ${activeCategory === "final" ? "rainbow-gradient" : "rainbow-gradient-hover"}`}
+            className={`m-2 px-2 rounded-4xl text-shadow-black-background-black ${activeCategory === "gallery" ? "rainbow-gradient" : "rainbow-gradient-hover"}`}
           />
         </div>
       )}
       <section className="text-center mx-auto w-full flex flex-col justify-center items-center max-w-4xl">
-        {/* <Heading
-        text="Photo Gallery"
-        headingLevel={2}
-        className="font-bold text-4xl sm:text-5xl md:text-6xl text-shadow-black-background-black font-indie-flower tracking-widest mb-6"
-      /> */}
         <Swiper
           autoHeight={true}
           className="photo-swiper"
@@ -146,9 +155,7 @@ export default function PhotoGallery({
           loop={true}
           slidesPerView={"auto"}
           speed={1000}
-          // effect={"fade"}
           navigation={showNavigation}
-          // pagination conditional based on showPagination prop
           pagination={showPagination}
           autoplay={{
             delay: 4800,
@@ -162,10 +169,9 @@ export default function PhotoGallery({
           }
           onSwiper={(swiper) => (swiperRef.current = swiper)}>
           {currentPicSet.map((pic, index) => {
-            
             let imageWidth = pic.width;
             let imageHeight = pic.height;
-          
+
             return (
               <SwiperSlide key={index}>
                 <div
@@ -179,8 +185,8 @@ export default function PhotoGallery({
                     alt={pic.alt || "po mia gallery image"}
                     width={imageWidth}
                     height={imageHeight}
-                    priority
                     className="object-contain w-full h-full"
+                    loading="eager"
                   />
                   {showCaption && (
                     <span className="text-sm mt-1 mb-12 text-shadow-black-background-black">
