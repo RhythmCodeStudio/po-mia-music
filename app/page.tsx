@@ -59,7 +59,7 @@ export default async function Home() {
       <div className="grid w-full max-w-2xl px-8 mx-auto">
         <Image
           fetchPriority="high"
-          src="/images/final-webp/po-guitar-crop.webp"
+          src="/images/po-guitar-crop.webp"
           alt="po with their custom branded guitar"
           width={2664}
           height={1902}
