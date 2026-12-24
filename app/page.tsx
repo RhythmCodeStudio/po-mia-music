@@ -152,9 +152,9 @@ export default async function Home() {
             <Image
               fetchPriority="high"
               src="/images/photo-gallery-pics/free-4-all.webp"
-              alt="guitar future bright"
-              width={2664}
-              height={1902}
+              alt="po performing at free 4 all 2025 in st. louis, mo"
+              width={939}
+              height={939}
               loading="eager"
               className="rounded-4xl border-2 border-border-default shadow-white shadow-lg"
             />

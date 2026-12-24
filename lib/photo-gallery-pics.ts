@@ -2,7 +2,7 @@ export const photoGalleryPics = [
   {
     id: 1,
     src: "/images/photo-gallery-pics/free-4-all.webp",
-    alt: "po performing at Free 4 All 2025 in St. Louis, MO",
+    alt: "po performing at free 4 all 2025 in st. louis, mo",
     width: 939,
     height: 939,
     orientation: "square",
