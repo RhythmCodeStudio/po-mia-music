@@ -2,7 +2,7 @@
 
 [pomiamusic.com](https://pomiamusic.com)
 
-## Developed by RhythmCodeStudio
+## Developed by [RhythmCodeStudio](https://rhythmcodestudio.tech)
 
 ### Description
 
