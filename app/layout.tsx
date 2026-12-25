@@ -19,6 +19,8 @@ import { InstallContextProvider } from "@/context/install-context-provider";
 import { DismissedToastsProvider } from "@/context/dismissed-toasts-context-provider";
 // import actions
 import { getSession } from "../actions/actions";
+// import from auth/admin
+import { getAdminAccess } from "@/auth/admin";
 
 export const metadata: Metadata = {
   title: {
@@ -58,6 +60,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isAdmin = (await getAdminAccess()) === "admin";
   const session = await getSession();
   const isAuthenticated = session?.data?.user?.id ? true : false;
   // console.log("RootLayout session:", session);
@@ -71,7 +74,7 @@ export default async function RootLayout({
         <InstallContextProvider>
         <PushNotificationContextProvider>
           <DismissedToastsProvider>
-            <Header isAuthenticated={isAuthenticated} />
+            <Header isAuthenticated={isAuthenticated} isAdmin={isAdmin} />
             <main className="flex-1 flex flex-col justify-center items-center w-full overflow-x-clip relative">
               <h1 className="sr-only text-4xl lg:text-6xl font-bold text-shadow-black-background-black ">
                 po mia

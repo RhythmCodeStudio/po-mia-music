@@ -7,12 +7,9 @@ import { usePathname } from "next/navigation";
 // import components
 import NavListItem from "./nav-list-item";
 import MorePopover from "./more-popover";
-import SignOutButton from "./sign-out-button";
+// import SignOutButton from "./sign-out-button";
 
-export default function DesktopNav({
-  navListItems,
-  isAuthenticated,
-}: {
+interface DesktopNavProps {
   navListItems: {
     label: string;
     href: string;
@@ -21,7 +18,14 @@ export default function DesktopNav({
     onClick?: () => void;
   }[];
   isAuthenticated: boolean;
-}) {
+  isAdmin: boolean;
+}
+
+export default function DesktopNav({
+  navListItems,
+  isAuthenticated,
+  isAdmin,
+}: DesktopNavProps) {
   // const pathname = usePathname();
   // const isHome = pathname === "/";
   return (
@@ -29,7 +33,7 @@ export default function DesktopNav({
       <nav className="w-full">
         <ul className="w-full flex justify-center items-center max-w-6xl mx-auto py-4 space-x-18">
           {navListItems
-            .filter((item) => item.label !== "admin" || isAuthenticated)
+            .filter((item) => item.label !== "admin" || isAdmin)
             .map((item) => (
               <NavListItem
                 key={item.label}

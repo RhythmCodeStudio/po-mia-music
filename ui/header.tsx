@@ -3,46 +3,39 @@
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-// import from react
-// import { useEffect, useState } from "react";
 // import navList items
 import { navListItemData } from "@/lib/nav-list-item-data";
 // import components
 import MobileNav from "./mobile-nav";
 import DesktopNav from "./desktop-nav";
-// import PushNotificationSubscriptionManager from "./push-notification-subscription-manager";
-// import Heading from "./heading";
 
-export default function Header( { isAuthenticated }: { isAuthenticated: boolean }) {
+interface HeaderProps {
+  isAuthenticated: boolean;
+  isAdmin: boolean;
+}
 
+export default function Header({ isAuthenticated, isAdmin }: HeaderProps) {
   // const [user, setUser] = useState<any>(null);
   // console.log("Header user:", user);
   const pathname = usePathname();
   const isHome = pathname === "/";
-  // const { theme } = useTheme();
-  // const themeObj = themes[theme];
-  // const logoInvert = themeObj.logoInvert;
-
-  // useEffect(() => {
-  //   let isMounted = true;
-  //   async function fetchUser() {
-  //     const u = await app.getUser();
-  //     if (isMounted) setUser(u);
-  //   }
-  //   fetchUser();
-  //   return () => {
-  //     isMounted = false;
-  //   };
-  // }, []);
 
   return (
     <header className={`w-full p-6 pb-0`}>
       <div className="flex justify-between items-center">
         <div className="hidden lg:flex items-center w-full justify-end font-indie-flower tracking-widest font-semibold text-xl pt-2">
-          <DesktopNav navListItems={navListItemData} isAuthenticated={isAuthenticated} />
+          <DesktopNav
+            navListItems={navListItemData}
+            isAuthenticated={isAuthenticated}
+            isAdmin={isAdmin}
+          />
         </div>
         <div className="flex lg:hidden w-full font-indie-flower tracking-widest">
-          <MobileNav navListItems={navListItemData} isAuthenticated={isAuthenticated} />
+          <MobileNav
+            navListItems={navListItemData}
+            isAuthenticated={isAuthenticated}
+            isAdmin={isAdmin}
+          />
         </div>
       </div>
       <div className="relative w-64 lg:w-80 mx-auto mt-12">
@@ -50,12 +43,11 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
         {isHome ? (
           <>
             <Image
+              fetchPriority="high"
               src="/logos/pomia-horizontal-logo-colorful.png"
               alt="Po Mia Music Logo"
               width={2213}
               height={725}
-              // priority
-              // className="w-full h-auto pr-12 lg:pr-16"
               className="w-full h-auto mb-12"
               loading="eager"
             />
@@ -64,11 +56,11 @@ export default function Header( { isAuthenticated }: { isAuthenticated: boolean 
           <Link href="/" aria-label="Go to home">
             <div className="w-full hover:scale-105 hover:-rotate-3 transition-transform duration-300 ease-in-out mt-8 lg:mt-24 mb-12 lg:mb-18">
               <Image
+                fetchPriority="high"
                 src="/logos/pomia-horizontal-logo-colorful.png"
                 alt="Po Mia Music Logo"
                 width={2213}
                 height={725}
-                priority
                 className="w-full h-auto pr-12 lg:pr-16"
                 loading="eager"
               />
