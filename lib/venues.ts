@@ -280,7 +280,16 @@ const venueData: Omit<Venue, "id" | "createdAt" | "updatedAt">[] = [
     zip: "63118",
     link: "https://www.instagram.com/ticktockstl/",
     isPrivate: false
-  }
+  },
+  {
+    name: "CBGB",
+    streetAddress: "3163 Grand Blvd",
+    city: "St. Louis",
+    state: "Missouri",
+    zip: "63118",
+    link: "https://www.facebook.com/p/CBGB-100057530135507/",
+    isPrivate: false
+  },
 ];
 
 export const venues: Venue[] = venueData.map((venue, index) => {

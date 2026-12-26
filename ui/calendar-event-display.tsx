@@ -238,7 +238,6 @@ export default function CalendarEventDisplay({
               initialDescription={description}
               initialTicketLink={ticketLink}
               initialEventLink={eventLink}
-              initialVenueLink={venueLink}
               initialMoreInfoLink={moreInfoLink}
               onClose={handleModalToggle}
               venues={venues}
@@ -268,7 +267,6 @@ export default function CalendarEventDisplay({
               initialDescription={description}
               initialTicketLink={ticketLink}
               initialEventLink={eventLink}
-              initialVenueLink={venueLink}
               initialMoreInfoLink={moreInfoLink}
               onClose={() => setDuplicateModalOpen(false)}
               venues={venues}

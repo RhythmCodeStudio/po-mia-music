@@ -75,7 +75,6 @@ export default function AdminCalendar({
             initialImage=""
             initialTicketLink=""
             initialEventLink=""
-            initialVenueLink=""
             initialMoreInfoLink=""
             onClose={() => setView("viewEvents")}
           />

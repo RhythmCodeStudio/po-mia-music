@@ -55,7 +55,6 @@ export async function createCalendarEvent(event: {
   imagePublicId?: string;
   ticketLink?: string;
   eventLink?: string;
-  venueLink?: string;
   moreInfoLink?: string;
 }) {
   await requireAdmin();
@@ -75,7 +74,6 @@ export async function createCalendarEvent(event: {
       image_public_id,
       ticket_link,
       event_link,
-      venue_link,
       more_info_link,
       created_at
     ) VALUES (
@@ -90,7 +88,6 @@ export async function createCalendarEvent(event: {
       ${event.imagePublicId ?? null},
       ${event.ticketLink ?? null},
       ${event.eventLink ?? null},
-      ${event.venueLink ?? null},
       ${event.moreInfoLink ?? null},
       ${createdAt}
     )
@@ -117,7 +114,7 @@ export async function getCalendarEventById(id: string) {
       e.image_public_id AS "imagePublicId",
       e.ticket_link AS "ticketLink",
       e.event_link AS "eventLink",
-      e.venue_link AS "venueLink",
+      v.link AS "venueLink",
       e.more_info_link AS "moreInfoLink",
       e.created_at AS "createdAt"
     FROM calendar_events e
@@ -148,7 +145,7 @@ export async function getCalendarEvents() {
       e.image_public_id AS "imagePublicId",
       e.ticket_link AS "ticketLink",
       e.event_link AS "eventLink",
-      e.venue_link AS "venueLink",
+      v.link AS "venueLink",
       e.more_info_link AS "moreInfoLink",
       e.created_at AS "createdAt"
     FROM calendar_events e
@@ -171,7 +168,6 @@ export async function updateCalendarEvent(event: {
   imagePublicId?: string;
   ticketLink?: string;
   eventLink?: string;
-  venueLink?: string;
   moreInfoLink?: string;
 }) {
   await requireAdmin();
@@ -188,7 +184,6 @@ export async function updateCalendarEvent(event: {
       image_public_id = ${event.imagePublicId ?? null},
       ticket_link = ${event.ticketLink ?? null},
       event_link = ${event.eventLink ?? null},
-      venue_link = ${event.venueLink ?? null},
       more_info_link = ${event.moreInfoLink ?? null}
     WHERE id = ${event.id}
   `;

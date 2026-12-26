@@ -38,7 +38,6 @@ interface CalendarEventFormProps {
   initialImagePublicId?: string;
   initialTicketLink?: string;
   initialEventLink?: string;
-  initialVenueLink?: string;
   initialMoreInfoLink?: string;
   onClose: () => void;
 }
@@ -56,7 +55,6 @@ export default function CalendarEventForm({
   initialImagePublicId,
   initialTicketLink,
   initialEventLink,
-  initialVenueLink,
   initialMoreInfoLink,
   onClose,
 }: CalendarEventFormProps) {
@@ -79,7 +77,6 @@ export default function CalendarEventForm({
   );
   const [ticketLink, setTicketLink] = useState(initialTicketLink || "");
   const [eventLink, setEventLink] = useState(initialEventLink || "");
-  const [venueLink, setVenueLink] = useState(initialVenueLink || "");
   const [moreInfoLink, setMoreInfoLink] = useState(initialMoreInfoLink || "");
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [venueFormOpen, setVenueFormOpen] = useState(false);
@@ -119,7 +116,6 @@ export default function CalendarEventForm({
     setImagePublicId(initialImagePublicId || "");
     setTicketLink(initialTicketLink || "");
     setEventLink(initialEventLink || "");
-    setVenueLink(initialVenueLink || "");
     setMoreInfoLink(initialMoreInfoLink || "");
   }, [
     initialDate,
@@ -130,7 +126,6 @@ export default function CalendarEventForm({
     initialImagePublicId,
     initialTicketLink,
     initialEventLink,
-    initialVenueLink,
     initialMoreInfoLink,
   ]);
 
@@ -144,10 +139,8 @@ export default function CalendarEventForm({
 
   const validate = () => {
     const newErrors: { [key: string]: string } = {};
-    // if (!eventTitle) newErrors.eventTitle = "Event title is required";
     if (!date) newErrors.date = "Date is required";
     if (!time) newErrors.time = "Time is required";
-    // if (!cost) newErrors.cost = "Cost is required";
     if (!venue) newErrors.venue = "Venue is required";
     return newErrors;
   };
@@ -195,7 +188,6 @@ export default function CalendarEventForm({
           description,
           ticketLink,
           eventLink,
-          venueLink,
           moreInfoLink,
           image: image,
           imagePublicId: imagePublicId,
@@ -238,7 +230,6 @@ export default function CalendarEventForm({
           description,
           ticketLink,
           eventLink,
-          venueLink,
           moreInfoLink,
           image: image,
           imagePublicId: imagePublicId,
@@ -246,17 +237,11 @@ export default function CalendarEventForm({
         setDate("");
         setTime("");
         setCost("");
-        // setVenueName("");
-        // setVenueStreetAddress("");
-        // setVenueCity("");
-        // setVenueState("");
-        // setVenueZip("");
         setDescription("");
         setImage("");
         setImagePublicId("");
         setTicketLink("");
         setEventLink("");
-        setVenueLink("");
         setMoreInfoLink("");
         setErrors({});
         alert("Event created successfully!");
@@ -377,7 +362,6 @@ export default function CalendarEventForm({
           errorMessage={errors.date || ""}
           handleChange={(e) => handleChange(e, setDate)}
         />
-        {/* {dayOfWeek && <p className="text-sm text-gray-400">{dayOfWeek}</p>} */}
         <FormPickerInput
           type="time"
           label="time"
