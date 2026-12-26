@@ -16,6 +16,8 @@ import {
 import Button from "@/ui/button";
 import Heading from "@/ui/heading";
 import VenueForm from "@/ui/admin/venue-form";
+// import from utils
+import { abbreviateState } from "@/utils/utils";
 // import from react icons
 import { MdDelete, MdEdit, MdClose, MdSearch } from "react-icons/md";
 
@@ -146,7 +148,7 @@ export default function VenueManager({ venues }: VenueManagerProps) {
                 />
                 <p>{venue.streetAddress}</p>
                 <p>
-                  {venue.city}, {venue.state} {venue.zip}
+                  {venue.city}, {abbreviateState(venue.state)} {venue.zip}
                 </p>
                 <VenueLink link={venue.link} />
               </div>

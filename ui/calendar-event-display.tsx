@@ -15,7 +15,7 @@ import GoogleMapsLink from "./google-maps-link";
 import Button from "./button";
 import CalendarEventForm from "./admin/calendar-event-form";
 // import from utils
-import { formatDate, formatMonthDay, formatTime } from "../utils/utils";
+import { formatDate, formatMonthDay, formatTime, abbreviateState } from "../utils/utils";
 // import from react icons
 import { MdEdit } from "react-icons/md";
 import { MdDelete } from "react-icons/md";
@@ -156,7 +156,7 @@ export default function CalendarEventDisplay({
               addressLineOne={venueStreetAddress.toLowerCase()}
               addressLineTwo=""
               city={venueCity.toLowerCase()}
-              state={venueState.toLowerCase()}
+              state={abbreviateState(venueState)}
               zipCode={Number(venueZip)}
               className="text-shadow-black-background-black underline decoration-[#ffff00]"
             />
