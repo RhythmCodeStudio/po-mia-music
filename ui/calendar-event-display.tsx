@@ -23,7 +23,6 @@ import { MdOutlineContentCopy } from "react-icons/md";
 
 interface CalendarEventDisplayProps {
   id: string;
-  // title: string;
   date: string;
   dayOfWeek: string;
   time: string;
@@ -47,7 +46,6 @@ interface CalendarEventDisplayProps {
 
 export default function CalendarEventDisplay({
   id,
-  // title,
   date,
   dayOfWeek,
   time,
@@ -75,9 +73,6 @@ export default function CalendarEventDisplay({
   const pathname = usePathname();
   const isAdminPath = pathname.startsWith("/admin");
   const isEventPage = pathname.startsWith("/calendar/events/");
-  // console.log("formattedDate:", formattedDate);
-  // console.log("formattedTime:", formattedTime);
-  // console.log("dayOfWeek:", dayOfWeek);
 
   const handleDelete = async () => {
     if (confirm("Are you sure you want to delete this event?")) {
@@ -140,13 +135,6 @@ export default function CalendarEventDisplay({
           <p className="text-shadow-black-background-black">
             {cost && cost.toLowerCase() !== "free" ? `${cost}` : "free"}
           </p>
-          {/* <Heading
-              text={title}
-              headingLevel={3}
-              className="text-lg md:text-xl font-bold text-shadow-black-background-black underline decoration-[#ff0000] wrap-break-word whitespace-normal min-w-[16rem] max-w-[16rem]"
-            /> */}
-
-          {/* <div className="w-full"> */}
           <p className="text-shadow-black-background-black text-lg">
             {venueLink ? (
               <a

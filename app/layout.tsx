@@ -1,4 +1,3 @@
-
 // import from vercel
 import { Analytics } from "@vercel/analytics/next";
 // import from next
@@ -53,6 +52,10 @@ export const metadata: Metadata = {
     //   },
     // ],
   },
+  // include iphone icon for pwa here
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 export default async function RootLayout({
@@ -72,20 +75,20 @@ export default async function RootLayout({
         <Script src="/pwa-install-listener.js" strategy="beforeInteractive" />
         <StarrySky />
         <InstallContextProvider>
-        <PushNotificationContextProvider>
-          <DismissedToastsProvider>
-            <Header isAuthenticated={isAuthenticated} isAdmin={isAdmin} />
-            <main className="flex-1 flex flex-col justify-center items-center w-full overflow-x-clip relative">
-              <h1 className="sr-only text-4xl lg:text-6xl font-bold text-shadow-black-background-black ">
-                po mia
-              </h1>
-              {children}
-              <ScrollToTopButton />
-            </main>
-            <Footer />
-            <Analytics />
-          </DismissedToastsProvider>
-        </PushNotificationContextProvider>
+          <PushNotificationContextProvider>
+            <DismissedToastsProvider>
+              <Header isAuthenticated={isAuthenticated} isAdmin={isAdmin} />
+              <main className="flex-1 flex flex-col justify-center items-center w-full overflow-x-clip relative">
+                <h1 className="sr-only text-4xl lg:text-6xl font-bold text-shadow-black-background-black ">
+                  po mia
+                </h1>
+                {children}
+                <ScrollToTopButton />
+              </main>
+              <Footer />
+              <Analytics />
+            </DismissedToastsProvider>
+          </PushNotificationContextProvider>
         </InstallContextProvider>
       </body>
     </html>
