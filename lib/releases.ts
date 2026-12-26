@@ -284,12 +284,12 @@ export const releases = [
         url: "https://pomia.bandcamp.com/album/po-logue",
         icon: "SiBandcamp",
       },
-      {
-        name: "Deezer",
-        label: "Listen to 'po logue' on Deezer",
-        url: "https://www.deezer.com/us/album/432610722",
-        icon: "FaDeezer",
-      },
+      // {
+      //   name: "Deezer",
+      //   label: "Listen to 'po logue' on Deezer",
+      //   url: "https://www.deezer.com/us/album/432610722",
+      //   icon: "FaDeezer",
+      // },
       {
         name: "Spotify",
         label: "Listen to 'po logue' on Spotify",
