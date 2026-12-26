@@ -32,7 +32,7 @@ export const releases = [
       {
         name: "Deezer",
         label: "Listen to 'hope is plenty' on Deezer",
-        url: "https://www.deezer.com/us/album/479891812",
+        url: "https://www.deezer.com/us/album/610665692",
         icon: "FaDeezer",
       },
       {
@@ -44,7 +44,7 @@ export const releases = [
       {
         name: "Tidal",
         label: "Listen to 'hope is plenty' on Tidal",
-        url: "https://tidal.com/browse/album/334891752",
+        url: "https://tidal.com/album/hope-is-plenty/372837189",
         icon: "SiTidal",
       },
       {
@@ -108,7 +108,7 @@ export const releases = [
       {
         name: "Deezer",
         label: "Listen to 'REBIRTH' on Deezer",
-        url: "https://www.deezer.com/us/album/432610722",
+        url: "https://www.deezer.com/us/album/442475197",
         icon: "FaDeezer",
       },
       {
@@ -120,7 +120,7 @@ export const releases = [
       {
         name: "Tidal",
         label: "Listen to 'REBIRTH' on Tidal",
-        url: "https://tidal.com/browse/album/306891752",
+        url: "https://tidal.com/album/rebirth/295241276",
         icon: "SiTidal",
       },
       {
@@ -210,7 +210,7 @@ export const releases = [
       {
           name: "Deezer",
           label: "Listen to 'golden tongue' on Deezer",
-          url: "https://www.deezer.com/us/album/432610722",
+          url: "https://www.deezer.com/us/album/367508887",
           icon: "FaDeezer",
       },
       {
@@ -222,7 +222,7 @@ export const releases = [
       {
         name: "Tidal",
         label: "Listen to 'golden tongue' on Tidal",
-        url: "https://tidal.com/browse/album/306891752",
+        url: "https://tidal.com/album/golden-tongue/254646321",
         icon: "SiTidal",
       },
       {
@@ -299,7 +299,7 @@ export const releases = [
       {
         name: "Tidal",
         label: "Listen to 'po logue' on Tidal",
-        url: "https://tidal.com/browse/album/306891752",
+        url: "https://tidal.com/album/po-logue/217389638",
         icon: "SiTidal",
       },
       {
